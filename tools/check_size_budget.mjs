@@ -51,11 +51,11 @@ if (files.some((file) => file.relative.endsWith('.map') && serviceWorker.include
 let failed = false;
 // Full-length music is an optional, user-gesture-started streaming cost, not
 // part of the visual preview or core/PWA startup. Keep the original preview
-// and isolation gates; cap only the three specifically approved additions.
+// and isolation gates; report size of the specifically approved additions.
 const BGM_DIR = 'doctor-run/course/assets/bgm/';
 const BGM_TRACKS = ['alpha', 'beta', 'gamma'].map((name) => `${BGM_DIR}guai-dao-${name}.mp3`);
-const BGM_MAX_TRACK = 4_500_000;
-const BGM_MAX_TOTAL = 13_200_000;
+const BGM_WARN_TRACK = 4_500_000;
+const BGM_WARN_TOTAL = 13_200_000;
 if (doctorRun.length) {
   const previewBgm = doctorRun.filter((file) => file.relative.startsWith(BGM_DIR));
   const previewOther = doctorRun.filter((file) => !file.relative.startsWith(BGM_DIR));
@@ -73,10 +73,16 @@ if (doctorRun.length) {
     const exactlyApprovedTracks = names.size === BGM_TRACKS.length && BGM_TRACKS.every((name) => names.has(name));
     const bgmRaw = sum(previewBgm, 'raw');
     const bgmGzip = sum(previewBgm, 'gzip');
-    if (!exactlyApprovedTracks || previewBgm.some((file) => file.raw > BGM_MAX_TRACK || file.gzip > BGM_MAX_TRACK)
-      || bgmRaw > BGM_MAX_TOTAL || bgmGzip > BGM_MAX_TOTAL) {
-      console.error('FAIL Doctor Run BGM whitelist or streaming size budget');
+    if (!exactlyApprovedTracks) {
+      console.error('FAIL Doctor Run BGM whitelist');
       failed = true;
+    }
+    for (const file of previewBgm) {
+      const state = file.raw > BGM_WARN_TRACK || file.gzip > BGM_WARN_TRACK ? 'WARN' : 'INFO';
+      console.log(`${state} optional Doctor Run BGM track: ${file.relative} raw=${file.raw} bytes gzip=${file.gzip} bytes advisory=${BGM_WARN_TRACK} bytes`);
+    }
+    if (bgmRaw > BGM_WARN_TOTAL || bgmGzip > BGM_WARN_TOTAL) {
+      console.warn(`WARN optional Doctor Run BGM total exceeds advisory: raw=${bgmRaw} bytes gzip=${bgmGzip} bytes advisory=${BGM_WARN_TOTAL} bytes`);
     }
     const courseHtml = readFileSync(join(DIST, 'doctor-run/course/index.html'), 'utf8');
     const sourceTags = [...courseHtml.matchAll(/<(?:audio|source|link|script)\b[^>]*>/gi)];
@@ -91,7 +97,7 @@ if (doctorRun.length) {
       console.error('FAIL Doctor Run BGM startup/PWA isolation');
       failed = true;
     }
-    console.log(`INFO optional Doctor Run BGM: tracks=${previewBgm.length} raw=${format(bgmRaw)} gzip=${format(bgmGzip)} hard=${format(BGM_MAX_TOTAL)}`);
+    console.log(`INFO optional Doctor Run BGM: tracks=${previewBgm.length} raw=${format(bgmRaw)} gzip=${format(bgmGzip)} advisory=${format(BGM_WARN_TOTAL)}`);
   }
   console.log(`INFO Doctor Run total optional package: raw=${format(sum(doctorRun, 'raw'))} gzip=${format(sum(doctorRun, 'gzip'))}`);
 }

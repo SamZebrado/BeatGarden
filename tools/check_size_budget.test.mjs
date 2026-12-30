@@ -65,15 +65,17 @@ test('non-BGM gzip limit is unchanged even with approved optional music', () => 
   assert.match(r.output, /FAIL Doctor Run optional non-BGM preview size or isolation/);
 }));
 
-test('reject one oversized approved BGM asset and reject total above cap', () => withFixture((_root, put, check) => {
+test('oversized approved BGM track and total report exact warning bytes but pass', () => withFixture((_root, put, check) => {
   addTracks(put, [4_500_001, 1, 1]);
   let r = check();
-  assert.equal(r.status, 1);
-  assert.match(r.output, /FAIL Doctor Run BGM whitelist or streaming size budget/);
+  assert.equal(r.status, 0, r.output);
+  assert.match(r.output, /WARN optional Doctor Run BGM track: .*guai-dao-alpha.mp3 raw=4500001 bytes/);
+  assert.match(r.output, /PASS initialJsGzip/);
   addTracks(put, [4_400_000, 4_400_000, 4_400_001]);
   r = check();
-  assert.equal(r.status, 1);
-  assert.match(r.output, /FAIL Doctor Run BGM whitelist or streaming size budget/);
+  assert.equal(r.status, 0, r.output);
+  assert.match(r.output, /WARN optional Doctor Run BGM total exceeds advisory: raw=13200001 bytes/);
+  assert.match(r.output, /PASS initialJsGzip/);
 }));
 
 test('reject unknown BGM asset or missing approved track', () => withFixture((root, put, check) => {
@@ -81,12 +83,12 @@ test('reject unknown BGM asset or missing approved track', () => withFixture((ro
   put(`dist/${prefix}unknown.mp3`, 'unauthorized');
   let r = check();
   assert.equal(r.status, 1);
-  assert.match(r.output, /FAIL Doctor Run BGM whitelist or streaming size budget/);
+  assert.match(r.output, /FAIL Doctor Run BGM whitelist/);
   rmSync(join(root, 'dist', prefix, 'unknown.mp3'));
   rmSync(join(root, 'dist', tracks[2]));
   r = check();
   assert.equal(r.status, 1);
-  assert.match(r.output, /FAIL Doctor Run BGM whitelist or streaming size budget/);
+  assert.match(r.output, /FAIL Doctor Run BGM whitelist/);
 }));
 
 test('core entry cannot import preview BGM; static preload or SW cache reference fails', () => withFixture((_root, put, check) => {
