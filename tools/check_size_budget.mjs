@@ -49,15 +49,51 @@ if (!serviceWorker.includes('modulepreload')) throw new Error('Service worker mu
 if (files.some((file) => file.relative.endsWith('.map') && serviceWorker.includes(file.relative))) throw new Error('Source maps must not be explicitly precached.');
 
 let failed = false;
+// Full-length music is an optional, user-gesture-started streaming cost, not
+// part of the visual preview or core/PWA startup. Keep the original preview
+// and isolation gates; cap only the three specifically approved additions.
+const BGM_DIR = 'doctor-run/course/assets/bgm/';
+const BGM_TRACKS = ['alpha', 'beta', 'gamma'].map((name) => `${BGM_DIR}guai-dao-${name}.mp3`);
+const BGM_MAX_TRACK = 4_500_000;
+const BGM_MAX_TOTAL = 13_200_000;
 if (doctorRun.length) {
-  const previewRaw = sum(doctorRun, 'raw');
-  const previewGzip = sum(doctorRun, 'gzip');
+  const previewBgm = doctorRun.filter((file) => file.relative.startsWith(BGM_DIR));
+  const previewOther = doctorRun.filter((file) => !file.relative.startsWith(BGM_DIR));
+  const previewRaw = sum(previewOther, 'raw');
+  const previewGzip = sum(previewOther, 'gzip');
+  // All of Doctor Run, including BGM, remains forbidden in the core entry.
   const initialContainsPreview = initialFiles.some((file) => doctorRun.includes(file));
   if (previewRaw > 7_000_000 || previewGzip > 2_700_000 || initialContainsPreview) {
-    console.error('FAIL Doctor Run optional preview size or isolation');
+    console.error('FAIL Doctor Run optional non-BGM preview size or isolation');
     failed = true;
   }
-  console.log(`INFO isolated Doctor Run preview: raw=${format(previewRaw)} gzip=${format(previewGzip)}`);
+  console.log(`INFO isolated Doctor Run non-BGM preview: raw=${format(previewRaw)} gzip=${format(previewGzip)}`);
+  if (previewBgm.length) {
+    const names = new Set(previewBgm.map((file) => file.relative));
+    const exactlyApprovedTracks = names.size === BGM_TRACKS.length && BGM_TRACKS.every((name) => names.has(name));
+    const bgmRaw = sum(previewBgm, 'raw');
+    const bgmGzip = sum(previewBgm, 'gzip');
+    if (!exactlyApprovedTracks || previewBgm.some((file) => file.raw > BGM_MAX_TRACK || file.gzip > BGM_MAX_TRACK)
+      || bgmRaw > BGM_MAX_TOTAL || bgmGzip > BGM_MAX_TOTAL) {
+      console.error('FAIL Doctor Run BGM whitelist or streaming size budget');
+      failed = true;
+    }
+    const courseHtml = readFileSync(join(DIST, 'doctor-run/course/index.html'), 'utf8');
+    const sourceTags = [...courseHtml.matchAll(/<(?:audio|source|link|script)\b[^>]*>/gi)];
+    const staticBgm = sourceTags.some(([tag]) => /(?:assets\/bgm\/|guai-dao-(?:alpha|beta|gamma)\.mp3)/i.test(tag));
+    const approvedLocalUrls = BGM_TRACKS.every((name) => courseHtml.includes(name.replace('doctor-run/course/', '')));
+    const noPreload = /\bpreload\s*=\s*["']none["']/.test(courseHtml);
+    const workerExcludesPreview = serviceWorker.includes("requestUrl.pathname.startsWith(scopePath + 'doctor-run/')");
+    const coreTextFiles = coreFiles.filter((file) => /\.(?:html|js|mjs|json|webmanifest)$/.test(file.relative));
+    const bgmReference = /guai-dao-(?:alpha|beta|gamma)\.mp3|doctor-run\/course\/assets\/bgm\//;
+    const coreReferencesBgm = bgmReference.test(serviceWorker) || coreTextFiles.some((file) => bgmReference.test(readFileSync(file.path, 'utf8')));
+    if (staticBgm || !approvedLocalUrls || !noPreload || !workerExcludesPreview || coreReferencesBgm) {
+      console.error('FAIL Doctor Run BGM startup/PWA isolation');
+      failed = true;
+    }
+    console.log(`INFO optional Doctor Run BGM: tracks=${previewBgm.length} raw=${format(bgmRaw)} gzip=${format(bgmGzip)} hard=${format(BGM_MAX_TOTAL)}`);
+  }
+  console.log(`INFO Doctor Run total optional package: raw=${format(sum(doctorRun, 'raw'))} gzip=${format(sum(doctorRun, 'gzip'))}`);
 }
 for (const [name, value] of Object.entries(metrics)) {
   const state = value > HARD[name] ? 'FAIL' : value > WARN[name] ? 'WARN' : 'PASS';
