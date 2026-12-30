@@ -24,12 +24,14 @@ const files = walk(DIST).map((file) => {
   const bytes = readFileSync(file);
   return { path: file, relative: relative(DIST, file), raw: bytes.length, gzip: gzipSync(bytes, { level: 9 }).length };
 });
+const doctorRun = files.filter((file) => file.relative.startsWith('doctor-run/'));
+const coreFiles = files.filter((file) => !file.relative.startsWith('doctor-run/'));
 const byUrl = new Map(files.map((file) => [`/${file.relative}`, file]));
 const index = readFileSync(join(DIST, 'index.html'), 'utf8');
 const initialUrls = extractEntryAssets(index);
 const initialFiles = initialUrls.map(resolveDistAsset);
 const initialJs = initialFiles.filter((file) => file.relative.endsWith('.js'));
-const runtime = files.filter((file) => !file.relative.endsWith('.map'));
+const runtime = coreFiles.filter((file) => !file.relative.endsWith('.map'));
 const lazyJs = runtime.filter((file) => file.relative.endsWith('.js') && !initialFiles.includes(file));
 const shell = ['./', './index.html', './manifest.webmanifest', './icons/beatgarden.svg', './icons/beatgarden-192.png', './icons/beatgarden-512.png'];
 const precacheFiles = [...shell.map(resolveShellAsset), ...initialFiles];
@@ -39,7 +41,7 @@ const metrics = {
   pwaPrecacheGzip: sum(precacheFiles, 'gzip'),
   largestLazyJsGzip: Math.max(0, ...lazyJs.map((file) => file.gzip)),
   runtimeAssetsGzip: sum(runtime, 'gzip'),
-  distRaw: sum(files, 'raw'),
+  distRaw: sum(coreFiles, 'raw'),
 };
 
 const serviceWorker = readFileSync('public/sw.js', 'utf8');
@@ -47,6 +49,16 @@ if (!serviceWorker.includes('modulepreload')) throw new Error('Service worker mu
 if (files.some((file) => file.relative.endsWith('.map') && serviceWorker.includes(file.relative))) throw new Error('Source maps must not be explicitly precached.');
 
 let failed = false;
+if (doctorRun.length) {
+  const previewRaw = sum(doctorRun, 'raw');
+  const previewGzip = sum(doctorRun, 'gzip');
+  const initialContainsPreview = initialFiles.some((file) => doctorRun.includes(file));
+  if (previewRaw > 7_000_000 || previewGzip > 2_700_000 || initialContainsPreview) {
+    console.error('FAIL Doctor Run optional preview size or isolation');
+    failed = true;
+  }
+  console.log(`INFO isolated Doctor Run preview: raw=${format(previewRaw)} gzip=${format(previewGzip)}`);
+}
 for (const [name, value] of Object.entries(metrics)) {
   const state = value > HARD[name] ? 'FAIL' : value > WARN[name] ? 'WARN' : 'PASS';
   if (state === 'FAIL') failed = true;

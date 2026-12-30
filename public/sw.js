@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beatgarden-shell-v5';
+const CACHE_NAME = 'beatgarden-shell-v6';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './icons/beatgarden.svg',
   './icons/beatgarden-192.png', './icons/beatgarden-512.png',
@@ -42,6 +42,9 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
+  // Doctor Run is an independent preview, never overwrite the rhythm game's canonical cached shell.
+  const scopePath = new URL(self.registration.scope).pathname;
+  if (requestUrl.pathname.startsWith(scopePath + 'doctor-run/')) return;
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)

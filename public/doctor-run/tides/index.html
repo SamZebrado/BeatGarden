@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="zh-Hans" data-quality="high">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>研习群岛 · 潮汐手记 02</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#173e39;--muted:#516c63;--line:#d8ded1;--accent:#ae492d;--pri:#12645a;--paper:#fffdf4;--sandy:#f5f0dc;--deep:#0f453e;--serif:"Noto Serif CJK SC","Songti SC","STSong",serif;--sans:"Noto Sans CJK SC","PingFang SC","Microsoft Yahei",sans-serif}
+[hidden]{display:none!important}
+html{background:#f3f1e4;color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 7% 14%,#e8eddf 1%,transparent 58%),radial-gradient(ellipse at 92% 82%,#f0e5ce 0,transparent 48%);overflow-wrap:anywhere}
+main,.bar{width:min(1320px,94%);margin:auto}
+h1,h2,h3,p,ol{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.42}h1{font-size:28px;letter-spacing:.1em}h2{font-size:22px}h3{font-size:20px}strong,b{font-weight:700}
+button,select{font:inherit;font-weight:600;color:inherit;cursor:pointer;border:1px solid var(--line);background:#fffdf4;border-radius:11px;min-height:42px;padding:8px 14px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible{outline:3px solid #e08432;outline-offset:3px}button:not(:disabled):active{filter:brightness(.94)}button:disabled,select:disabled{cursor:default}
+button:disabled:not(.island){opacity:.48}
+svg{display:block}svg.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.mono{font:600 12px/1.35 ui-monospace,monospace;letter-spacing:.05em}
+.muted,.imprint,footer,.mapbar span,.eyebrow,.bio p,.metricName,.sectionTitle span,.below span,.lagrow,.residue p{color:var(--muted);font-size:13px}
+.mast{background:#fffdf4ec;border-bottom:1px solid #d8dfce}
+.bar,.brand,.tools,.tool,.mapbar,.quality,.mentor,.identity,.who,.eyebrow,.tip,.topMetrics,.large,.meter,.lagrow,.sectionTitle,.feedback,.below,footer,.story,.storyBtns,.dialoghead{display:flex;align-items:center}
+.bar,.mapbar,.sectionTitle,.lagrow,.below,footer,.dialoghead{justify-content:space-between}
+.bar{gap:10px;min-height:78px}
+.brand{gap:13px}.logo{width:45px}.imprint{letter-spacing:.07em;border-left:1px solid #cecdbf;padding-left:16px}.imprint i{font-style:normal;color:#ba4828}
+.tools{gap:10px}.tool{gap:7px;border:0;color:var(--deep)}.tool.tour{background:#e3efde;color:#175849}
+main{padding:23px 0 17px}.dashboard{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(373px,1fr);gap:20px;align-items:stretch}
+.student,.chartcard{background:var(--paper);box-shadow:0 6px 20px #3155470b,0 1px 2px #3155470c;border-radius:23px;border:1px solid #cbd5c5;overflow:hidden;min-width:0}
+.chartcard{display:flex;flex-direction:column}.mappanel{background:#a7dfcf;display:flex;flex-direction:column;flex:1}
+.mapbar{padding:18px 22px 3px;gap:10px;background:linear-gradient(#c5ebd8,#a7dfcf)}
+.mapbar h2{font-size:21px;letter-spacing:.05em}.mapbar span{display:block;margin-top:4px;color:#275e55}
+.quality{gap:2px;padding:3px;background:#e6f5dfb8;border-radius:12px;border:1px solid #64a78a77;flex:none}
+.quality span{padding-left:8px;margin:0 5px 0 0;font-weight:600}
+.quality button{font-size:14px;min-width:39px;min-height:36px;border:0;background:transparent;border-radius:9px;padding:3px 10px}
+.quality [aria-pressed=true]{background:#145d53;color:#fffbea}
+.map{position:relative;flex:1;min-height:375px;aspect-ratio:1.93;width:100%;isolation:isolate;background:radial-gradient(ellipse at 13% 55%,#c1e9d700 15%,#74c6c000 58%),radial-gradient(ellipse at 48% 8%,#c8efd670,transparent 52%),linear-gradient(#a7dfcf 0,#8fd5c6 34%,#72c5bb 76%,#67b5b4 100%);overflow:hidden}
+.sea{width:100%;height:100%;position:absolute;inset:0;z-index:-1}.compass{width:7%;position:absolute;left:46.7%;top:41%;transform:rotate(13deg);opacity:.85}.gulls{position:absolute;top:5%;left:48%;width:9%;opacity:.95}.narrow{display:none}
+.island{position:absolute;display:flex;flex-direction:column;align-items:center;width:21.5%;min-height:unset;border:0;border-radius:45%;background:none;padding:0;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;isolation:isolate;transition:filter .16s}
+.land{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 2px #34786c30);transition:transform .23s ease}
+.landtag{display:flex;gap:5px;align-items:center;justify-content:center;position:relative;min-height:30px;background:#fff8dd;border:1px solid #69967c;border-radius:24px;box-shadow:0 2px 0 #225e5c30;color:#183e37;margin-top:-4%;padding:3px 11px;font-size:14px;font-weight:700;white-space:nowrap;line-height:1.45;overflow-wrap:normal}
+.landtag small{font-size:.85em;opacity:.84;padding-left:5px;border-left:1px solid #acae93}
+.landtag i{display:none;width:6px;height:6px;background:#ffda69;border-radius:100%}
+.wake{position:absolute;z-index:-1;bottom:15%;width:104%;height:44%;left:-2%;border-radius:50%;border:2px solid transparent}
+.island[aria-current=true] .landtag{background:#0e5349;color:#fff7dd;border-color:#13453e;box-shadow:0 0 0 2px #ffed9d,0 4px 6px #19514350}
+.island[aria-current=true] .landtag i{display:block}.island[aria-current=true] .wake{background:#ffe18d4d;border-color:#ffefb2;box-shadow:0 0 0 6px #fffbc343}
+.island[aria-pressed=true]:not([aria-current=true]) .landtag{background:#ad452b;color:#fffee6;border-color:#a2381c;box-shadow:0 0 0 2px #fff7d0}
+.island[aria-pressed=true]:not([aria-current=true]) .wake{border:3px dashed #fffadd}
+.ship{left:var(--x,14%);top:var(--y,26%);transform:translate(-248%,10%);width:4.3%;z-index:3;position:absolute;pointer-events:none;transition:top .6s cubic-bezier(.44,.05,.2,1),left .6s cubic-bezier(.44,.05,.2,1)}
+.ship svg{width:100%;filter:drop-shadow(0 3px 1px #116a605e)}
+html[data-quality=low] .detail{display:none}html[data-quality=low] .land,html[data-quality=low] .ship svg{filter:none}
+html[data-quality=low] .map{background:#a7dfcf}html[data-quality=low] .ship{transition:none}
+.mentor{padding:20px 22px 16px;gap:12px 17px;flex-wrap:wrap;border-top:1px solid #599487}
+.seal{width:76px;height:76px;border-radius:50%;background:#efead1;display:grid;place-items:center;overflow:hidden;flex:none}
+.seal svg{width:92%;margin-top:5%}
+.bio{flex:1;min-width:180px}.eyebrow{gap:8px;flex-wrap:wrap;line-height:1.4}
+.eyebrow strong{color:#175f50;font-size:14px}.eyebrow strong.preview{color:#a83b1d}.bio h3{margin:3px 0;font-size:21px}.bio h3 i{font-style:normal;color:#a58b55}.bio p{word-break:keep-all;overflow-wrap:anywhere}
+.visitButtons{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.textual,#logbutton{border:0;background:transparent;color:var(--pri);font-size:14px}
+.textual span{margin-left:8px}
+.primary{background:#155d50;border-color:#155d50;color:#fffceb}
+#travel{background:#ac4225;border-color:#ac4225;color:#fffbea}
+.tip{width:100%;font-size:14px;align-items:baseline;gap:9px;border-top:1px solid var(--line);padding-top:12px;line-height:1.65}
+.dot{width:7px;height:7px;border-radius:50%;background:#d67d40;flex:none}
+.student{padding:20px 23px 17px;display:flex;flex-direction:column}
+.identity{gap:12px}.namebox{flex:1;min-width:0}.who{gap:7px}.who h2{font:500 13px var(--sans);color:var(--muted)}
+.switcher{display:flex;align-items:center;position:relative}
+#slot{appearance:none;padding:0 25px 0 0;min-height:33px;background:transparent;font:800 22px/1.3 var(--serif);border:0;border-radius:4px}
+.switcher span{position:absolute;right:1px;top:1px;color:#2d6052;pointer-events:none;font-size:20px}
+#bird{width:63px;height:63px;border:1px solid #eedba7;border-radius:50%;background:#fbefbe;display:flex;align-items:center;justify-content:center;flex:none}#bird svg{width:106%}
+.saved{display:flex;align-items:center;gap:5px;flex:none;color:#21674f;font-size:12px;padding:4px 8px;border:1px solid #d2e3cd;border-radius:8px;background:#f1f6e9}
+.saved:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.saved.problem{color:#a54025;background:#ffefe0;border-color:#f3d2ae}
+#workbench{display:flex;flex-direction:column;flex:1}
+.topMetrics{margin:17px 0 15px;border-top:1px solid var(--line);padding-top:14px;gap:8%;min-width:0}
+.topMetrics>div{min-width:0}.metricName{font-size:13px;letter-spacing:.05em}.large{margin-top:3px;align-items:baseline;line-height:1.1;flex-wrap:wrap}
+.large b{font-family:Georgia,"Noto Serif CJK SC",serif;font-size:38px;font-weight:600;font-variant-numeric:lining-nums tabular-nums;color:#143d37}
+.large span{font:600 15px var(--sans);padding-left:4px}
+#progress.long{font-size:16px;overflow-wrap:anywhere}
+.condition{font-size:13px;font-weight:700;background:#deecdb;color:#21593d;border-radius:20px;padding:6px 11px;margin-left:auto;text-align:center;flex:none}.condition.slow{background:#fce7cb;color:#913a20}
+.meters{display:grid;gap:10px}.meter{gap:12px;font-size:14px}.meter .title{width:34px;flex:none;font-weight:600}
+.track{height:9px;background:#ececdf;border-radius:20px;flex:1;overflow:hidden}
+.track i{height:100%;display:block;background:var(--tone);border-radius:12px;transition:width .3s ease}
+.meter b{text-align:right;min-width:29px;font-size:16px}
+.change{font-size:12px;width:33px;text-align:right;color:#53695d;font-weight:600}.change.up{color:#187454}.change.down{color:#a44123}
+.residue{margin:17px 0;background:#f1efdf;padding:12px 14px;border-radius:13px}
+.lagrow{gap:11px;font-size:14px;color:var(--ink)}.lagrow>span{font-weight:600}
+#dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;flex:1}
+#dots i{height:8px;background:#dbd8c5;border-radius:3px}
+#dots .on{background:#b75232}.residue p{line-height:1.55;margin-top:6px;min-height:3.1em}
+.sectionTitle{font-size:13px;margin-bottom:11px;gap:10px}.sectionTitle h3{font-size:18px}.sectionTitle span{font-size:13px}
+.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.action{padding:12px 10px;display:flex;flex-direction:column;gap:6px;align-items:center;font-weight:700;background:#f4f6e9;border:1px solid #d4dfcd;min-height:73px}
+.action>span{display:flex;gap:7px;align-items:center;line-height:1.35}
+.action small{font-size:12px;line-height:1.45;font-weight:500}.action svg.icon{width:19px;height:19px}
+.action.work{color:#fff9e7;background:#126052;border-color:#126052}.action.ask{background:#e0eee1;color:#164d40}
+.action.rest{background:#f4f0df;color:#61512c;border-color:#e7ddc4}.action.setback{color:#9b402a;background:#fff7ec;border:1px dashed #dbad93}
+.feedback{align-items:start;margin-top:15px;padding-top:12px;border-top:1px solid var(--line);line-height:1.65;min-height:58px;font-size:13px;color:var(--ink)}
+.warning{padding:12px;background:#ffebcd;border-left:4px solid #b64925;font-size:14px;margin-top:15px;border-radius:6px;color:#873a1f}
+.below{padding:12px 4px 9px;border-bottom:1px solid #d0d7c9;gap:8px}.below strong{font-family:var(--serif);font-size:16px}.below span{margin-left:6px}
+#logbutton{padding-right:0}#count{font-size:14px;color:inherit;margin:0}
+#log{list-style:none;padding:0 4px}#log li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #cecebc;font-size:14px}
+#log b{color:var(--pri)}footer{font-size:12px;gap:12px;margin:17px 4px 0}
+.story{border:1px solid #e6c47f;border-radius:15px;background:#fff0cf;margin-bottom:15px;padding:12px 16px;gap:17px}
+.demoChip{font-size:13px;font-weight:700;color:#923a21;white-space:nowrap}.storyCopy{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.storyCopy span{font-size:14px}.storyBtns{gap:7px}.storyBtns button{padding:7px 13px;font-size:14px;min-height:38px}
+dialog{width:min(535px,94%);max-height:86dvh;padding:0 22px 20px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:#fffdf5;box-shadow:0 22px 80px #0b302a50}
+dialog::backdrop{background:#07383288}
+.dialoghead{padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fffdf5;gap:10px}
+.dialoghead button{font-size:26px;line-height:1;min-width:42px;padding:2px}
+.dialogcopy h3{font-size:18px;margin:19px 0 8px}.dialogcopy p{margin-top:12px;font-size:15px}.dialogcopy small{display:block;margin-top:14px;line-height:1.6;color:var(--muted)}
+.dialogcopy table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;text-align:right;margin-top:12px}
+td,th{border-bottom:1px solid #dde1d2;padding:8px 4px}td:first-child,th:first-child{text-align:left}
+.traits{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:15px;background:#eaf1df;border-radius:10px;padding:12px 0}.traits b{display:block;font-size:21px}
+@media(hover:hover){button:not(:disabled):hover{border-color:#719c83;filter:brightness(.975)}.island:not(:disabled):hover .land{transform:translateY(-4px)}.tool:hover,.textual:hover,#logbutton:hover{background:#e0ebd8}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+@media(min-width:1001px) and (max-width:1220px){
+ main,.bar{width:95%}.dashboard{gap:15px;grid-template-columns:minmax(0,1.65fr) minmax(354px,1fr)}
+ .student{padding:17px}.identity{gap:8px}.mapbar{padding:16px 15px 0}.mapbar h2{font-size:19px}
+ .landtag{font-size:13px;padding:3px 8px}.mentor{padding:18px;gap:13px}.seal{width:62px;height:62px}
+ .mentor.pending .visitButtons{gap:3px}.mentor.pending .visitButtons button{font-size:13px;padding:6px 9px}.bio h3{font-size:18px}.action{font-size:14px;padding-inline:6px}
+}
+@media(min-width:1001px) and (max-height:840px){
+ .bar{min-height:64px}.logo{width:38px}h1{font-size:25px}main{padding-top:15px}.student{padding-block:14px}.topMetrics{margin:12px 0;padding-top:10px}.large b{font-size:34px}
+ #bird{width:54px;height:54px}.residue{margin:12px 0;padding-block:9px}.residue p{min-height:unset}.meters{gap:7px}.action{min-height:67px;padding-block:9px}
+ .feedback{min-height:49px;padding-top:10px;margin-top:11px}.sectionTitle{margin-bottom:8px}.map{min-height:330px;aspect-ratio:2.28}.mapbar{padding-top:12px}
+ .mapbar h2{font-size:19px}.mapbar span{margin-top:2px}.mentor{padding-block:13px;row-gap:8px}.seal{width:60px;height:60px}.tip{padding-top:9px}
+ .island{max-width:155px}.landtag{font-size:13px;min-height:27px}.bio h3{font-size:19px}
+ .below{padding-block:6px}footer{margin-top:12px}
+}
+@media(max-width:1000px){
+ .bar,main{width:min(94%,780px)}.bar{min-height:69px}.imprint{display:none}h1{font-size:26px}.dashboard{grid-template-columns:minmax(0,1fr);gap:13px}
+ main{padding-top:16px}.map{min-height:300px;aspect-ratio:2.16}.mapbar{padding:15px 18px 0}.mapbar h2{font-size:20px}
+ .mentor{padding:14px 17px;gap:9px 14px}.seal{width:60px;height:60px}.bio h3{font-size:19px}.tip{padding-top:8px}
+ .student{padding:15px 18px}.identity{padding-bottom:12px;border-bottom:1px solid var(--line)}
+ #workbench{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px 22px}
+ .topMetrics,.meters,.residue{grid-column:1}.sectionTitle,.actions,.feedback{grid-column:2}
+ .topMetrics{border:0;grid-row:1;margin:0;padding-top:10px;gap:7%}.large b{font-size:32px}.meters{gap:8px;grid-row:2}.meter{gap:8px}
+ .residue{margin:0;grid-row:3}.residue p{min-height:0}.sectionTitle{grid-row:1;align-self:end;margin:0 0 4px}
+ .actions{grid-row:2/4;align-self:start;gap:8px}.action{padding:12px 6px;font-size:14px}
+ .feedback{grid-column:1/3;grid-row:4;min-height:unset;margin-top:0;padding-top:9px}
+ .story{flex-wrap:wrap;gap:8px}.storyBtns{width:100%;justify-content:end}
+ .storyCopy{flex-basis:68%}
+}
+@media(max-width:700px){
+ h1{font-size:23px}.logo{width:38px}.brand{gap:8px}.bar{min-height:60px}
+ .tool{font-size:14px;padding:7px 10px}.tools{gap:3px}.tool .icon{width:19px;height:19px}
+ .map{min-height:265px}.landtag{font-size:13px;padding:3px 7px;min-height:27px}.landtag small{font-size:11px}
+ .student,.chartcard{border-radius:18px}.mapbar h2{font-size:17px}.mapbar span{font-size:12px}
+ .mentor.pending .visitButtons{width:100%}.mentor.pending .visitButtons #cancel{margin-left:0}.mentor.pending .visitButtons .textual{margin-right:auto}
+ .tip{font-size:13px}.seal{width:56px;height:56px}
+ #workbench{grid-template-columns:minmax(0,1fr);gap:10px;display:flex}
+ .topMetrics{padding-top:0;margin:11px 0 0}.topMetrics,.meters,.residue,.actions,.sectionTitle,.feedback{width:100%}
+ .residue{padding:10px 12px}.sectionTitle{margin:3px 0 0}.identity{padding:0 0 10px}#bird{width:49px;height:49px}
+ .actions{grid-template-columns:repeat(2,minmax(0,1fr))}.action{min-height:64px;padding:10px 5px;gap:5px;font-size:15px}
+ .student{padding:15px}.topMetrics{gap:10%}.who h2{font-size:12px}#slot{font-size:19px}
+ .meter{gap:10px}.meter b{font-size:15px}.lagrow{font-size:13px}
+ footer{flex-direction:column;gap:4px;align-items:start}.below{padding:8px 1px}.below span{margin-left:2px}
+}
+@media(max-width:560px){
+ .mast{background:#fffdf7}main,.bar{width:calc(100% - 24px)}main{padding:11px 0}.bar{min-height:55px}.brand{gap:7px}h1{font-size:21px;letter-spacing:.06em}
+ .logo{width:34px}.tools{gap:5px}.tool,.tool.tour{min-height:39px;font-size:13px;padding:7px 8px;gap:4px}
+ .tool .icon{width:17px;height:17px}.mapbar{padding:12px 13px 0;gap:6px;align-items:start}.mapbar h2{font-size:16px;letter-spacing:0}
+ .mapbar>div>span{font-size:11px;line-height:1.45;margin-top:3px}.quality{padding:2px}.quality span{display:none}.quality button{min-height:36px;min-width:36px;padding:2px 6px;font-size:13px}
+ .map{min-height:0;aspect-ratio:1.04}.wide{display:none}.narrow{display:block}.compass{left:45.5%;width:9%;top:43%}.gulls{left:72%;top:39%;width:12%}
+ .island{width:29.5%;left:var(--mx);top:var(--my)}.landtag{margin-top:-5%;font-size:12px;gap:4px;padding:2px 6px;min-height:23px}.landtag small{font-size:11px;padding-left:4px}
+ .ship{width:5.8%;left:var(--mx,17%);top:var(--my,17%);transform:translate(-260%,5%)}
+ .mentor{padding:10px 12px;gap:7px 9px}.seal{width:46px;height:46px}.eyebrow{font-size:11px;gap:5px}.eyebrow strong{font-size:12px}
+ .bio{min-width:133px}.bio h3{font-size:16px;line-height:1.42;margin:2px 0}.bio p{font-size:11.5px}
+ .visitButtons{gap:5px}.visitButtons button{font-size:13px;padding:6px 10px;min-height:39px}.visitButtons .textual{padding-inline:3px}.textual span{margin-left:0}
+ .tip{padding-top:7px;font-size:12.5px;gap:6px;line-height:1.5}.tip .dot{width:5px;height:5px}.dashboard{gap:10px}
+ .student{padding:12px 14px}.identity{gap:9px;padding-bottom:8px}.namebox .muted{font-size:12px}.saved{padding:4px 7px;font-size:11px}
+ .topMetrics{margin-top:8px;gap:9%}.large b{font-size:29px}.large span{font-size:13px}.metricName{font-size:12px}.condition{font-size:12px}
+ .meters{gap:6px}.meter .title{font-size:13px}.residue{padding:8px 10px}.residue p{font-size:12px}.sectionTitle h3{font-size:17px}
+ .sectionTitle span{font-size:12px}.action small{font-size:11.5px}.story{padding:11px 12px}.storyBtns{justify-content:space-between}.storyBtns button{font-size:13px;flex:1;padding:5px 6px}
+ .storyCopy{flex-basis:100%}.storyCopy span{font-size:13px}.story .demoChip{font-size:12px}.dialogcopy p{font-size:14px}.dialogcopy table{font-size:12px}.dialoghead h2{font-size:19px}
+ .below strong{font-size:15px}.below span{font-size:12px}#logbutton{font-size:13px;padding-left:4px}#log li{grid-template-columns:58px 1fr;padding:8px 0;gap:7px;font-size:13px}
+}
+@media(max-width:370px){
+ main,.bar{width:calc(100% - 16px)}h1{font-size:19px}.logo{width:31px}.imprint{display:none}.tools{gap:2px}.tool .icon{display:none}.tool{font-size:12.5px}.tool.tour{font-size:12.5px}
+ .mapbar{padding:11px 9px 0}.mapbar h2{font-size:15px}.mapbar>div:first-child>span{max-width:198px}.quality button{min-width:34px}
+ .landtag{font-size:11.5px;gap:3px;padding-inline:5px}.landtag small{font-size:10px}.island{width:30.5%}.mentor{padding-inline:9px;gap:7px}
+ .seal{width:42px;height:42px}.bio h3{font-size:15px}.bio p{font-size:11px}.eyebrow .mono{font-size:10px}
+ .visitButtons button{font-size:12px}.visitButtons .textual{padding-inline:1px}.textual span{display:none}.student{padding-inline:11px}
+ .action{font-size:14px}.action small{font-size:11px}.sectionTitle h3{font-size:16px}
+}
+
+
+.jumps,.quick{display:none}
+.storyCopy .live{flex-basis:100%;display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap;font-size:13px;margin-top:4px}
+.live b{color:#13584e}
+.storyBtns{flex:none}
+#oldDemo{margin-top:14px}
+#studentTitle{font-size:14px}
+@media(max-width:1000px){
+ .jumps{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;min-height:39px;font-size:13px;font-weight:700;background:#e4efe0;color:#105749;border-color:#bbd2be}
+ .mentor.pending .jumps{display:none}
+ .sectionTitle{flex-wrap:wrap;gap:6px}
+ .sectionTitle h3{font-size:17px}.sectionTitle #workshop{margin-left:auto;font-size:12px}
+ .storyBtns{justify-content:start;flex:1;flex-basis:100%}.storyCopy{flex-basis:70%}
+ .story{row-gap:6px}
+}
+@media(max-width:700px){
+ .visitButtons{flex-direction:column;gap:0;align-items:end}.pending .visitButtons{flex-direction:row;align-items:center;gap:6px}
+ .storyCopy .live{gap:5px 11px;font-size:12.5px}.storyCopy .live span{font-size:inherit}
+ .sectionTitle h3{font-size:16px}.sectionTitle #workshop{font-size:0}
+ .sectionTitle #workshop:after{content:attr(data-current);font-size:12px}
+}
+@media(max-width:370px){
+ .storyCopy .live{gap:3px 8px;letter-spacing:-.01em;font-size:11.5px}.jumps{padding-inline:6px}
+ .visitButtons button{padding-inline:7px}
+ .sectionTitle h3{font-size:15px}
+}
+
+
+/* Sea chart and the island rest stop */
+:root{--foam:#b3e3cf;--sky:#d4edda;--surf:#66b5b0;--mid:#91d5c3;--salt:#1a514d}
+html[data-tide=dawn]{--foam:#b5ded2;--sky:#f0e8c4;--mid:#86bdb7;--surf:#5c9f9f}
+html[data-tide=rain]{--foam:#bad6d3;--sky:#d4dfd9;--mid:#83adba;--surf:#558997}
+.bar{min-height:68px}.tool.tour{background:#165d52;color:#fff9eb}
+main{padding-top:18px}.mapbar{background:linear-gradient(var(--sky),var(--foam));padding:14px 20px 4px}
+.lens{display:inline-flex;padding:3px;gap:2px;background:#e6f5dfb8;border:1px solid #64a78a77;border-radius:12px}
+.lens button{color:#234e44;min-height:35px;line-height:1.4;background:none;border:0;padding:4px 14px;font-size:14px;border-radius:9px}
+.lens button[aria-pressed=true]{background:#15594e;color:#fffdf0}
+.legend{display:flex;align-items:center;gap:7px;justify-content:space-between;background:var(--foam);padding:1px 21px 3px;min-height:34px}
+.legend h2{font:500 14px/1.5 var(--sans);color:#184b45}
+#autoLens{font-size:12px;background:none;min-height:26px;line-height:1.35;border:0;padding:1px 3px;flex:none;text-decoration:underline;color:#254d44}
+.map{background:radial-gradient(ellipse at 45% 0,#f5ffda40,transparent 42%),linear-gradient(var(--foam),var(--mid) 45%,var(--surf));aspect-ratio:2.08;min-height:360px}
+html[data-quality=low] .map{background:var(--foam)}
+html[data-tide=rain][data-quality=high] .map:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(118deg,transparent 0 13px,#d0e5e649 13px 14px,transparent 14px 32px);mask-image:linear-gradient(0deg,#0005,transparent 80%)}
+.mentor{padding:14px 21px 11px;gap:8px 14px}.seal{width:66px;height:66px}.bio h3{font-size:19px}
+.harbor{margin:0 19px 15px;padding:0;border-radius:15px;overflow:hidden;display:flex;align-items:center;gap:14px;background:#edf2e3;border:1px solid #d4ddcc}
+.postcard{width:124px;flex:none;align-self:stretch;position:relative;min-height:76px}
+.postcard svg{position:absolute;inset:0;width:100%;height:100%}
+.nextCopy{flex:1;min-width:0;padding-block:9px;display:grid;gap:4px}
+.nextCopy strong{font:800 16px/1.4 var(--serif)}.nextCopy span{color:#405f57;font-size:13px}
+.planBtn{font-size:14px;margin-right:12px;padding:6px 13px;background:#fffdf6;border-color:#afc4ad;flex:none;color:#135247}
+.student{padding-block:16px}.residue{padding:10px 13px;margin:14px 0}.residue p{min-height:unset}
+.miniLinks{display:flex;justify-content:space-between;gap:7px;margin-top:3px}.miniLinks button{font-size:12px;background:none;color:#145c50;min-height:30px;padding:3px 0;border:0}
+.action{gap:4px;min-height:88px;padding:9px 4px}.action small{font-size:12px}
+.action .consequence{font-size:12px;font-weight:600;line-height:1.4}
+.action.risky .consequence{color:#ffe09d}.action.work:disabled{opacity:.7}
+.feedback{min-height:53px;margin-top:12px;padding-top:10px}
+.callout{padding:11px 13px;background:#f3efdd;border-radius:11px;font-size:14px!important}
+.equation b{font:700 26px Georgia,serif}
+.dialoghead{z-index:1}.dialogcopy .pathList{list-style:none;padding:0;margin-top:10px}
+.pathList li{display:grid;grid-template-columns:1fr 1.6fr 1.15fr .9fr;align-items:center;gap:7px;padding:7px 8px;border-bottom:1px solid var(--line);font-size:14px}
+.pathList strong{text-align:right}.pathList b{color:var(--muted);font-weight:500}
+.pathList li:last-child{background:#e3efdc;font-weight:600;border-radius:9px;border:0}
+.careRows,.alternatives{margin-top:10px;display:grid;gap:9px}.careRows{grid-template-columns:1fr 1fr}
+.carePick,.routePick{text-align:left;display:grid;gap:3px;border:1px solid #bdcfbc;background:#f1f6e9;padding:11px 13px}
+.carePick:disabled{opacity:1!important;cursor:default;background:#f4f2e9}
+.carePick span,.routePick span{font-size:13px;font-weight:500}.carePick small{display:inline;margin:0;font-size:12px}
+.carePick strong,.routePick strong{font:700 16px var(--serif)}.carePick:first-child{background:#f9efda;border-color:#e7d8b0}
+.routePick .endstat{font-weight:700;color:#12574d}.routePick strong{margin-bottom:3px}
+.voyage{padding:13px 18px 15px;margin-bottom:15px;background:var(--paper);border-radius:19px;box-shadow:0 6px 16px #224a4607;border:1px solid #c5d4bc}
+.coursehead,.courseSwitch,.book,.rowBtns,.ticks,.graphlabel,.detour{display:flex;align-items:center}
+.coursehead{gap:12px}.coursehead select{font:800 19px var(--serif);border:0;background:#e3efe0;min-height:40px;padding:4px 13px;color:var(--deep)}
+.coursehead .readOnly{font-size:12px;color:#8b4524;background:#fff0d7;padding:3px 9px;border-radius:7px}
+.seed{font-size:13px;font-variant-numeric:tabular-nums;color:#4b6b5e}
+#returnHome{margin-left:auto;border:0;font-size:14px;min-height:38px;color:#326458}
+.book{gap:28px;align-items:stretch;margin-top:10px}.storyboard{flex:1.15;min-width:0}.storyboard h3{font-size:17px}
+.storyboard .sectionTitle{margin:2px 0 6px}.storyboard p{font-size:14px;color:#224e44;line-height:1.6}.storyboard #weekChange{font-size:13px;color:#57675e;margin:3px 0 10px}
+.rowBtns{gap:8px}.rowBtns button{min-height:38px;padding:6px 12px;font-size:14px}.rowBtns #redirect{background:#faead1;border-color:#edd1a5;color:#894322}
+.graph{flex:1;min-width:0;border-left:1px solid var(--line);padding:3px 0 0 26px;position:relative}
+.graphlabel{font-size:12px;color:#456459;flex-wrap:wrap;gap:5px 15px;line-height:1.5}
+.graphlabel b{font-size:14px;color:var(--ink)}.graphlabel span{display:inline-flex;align-items:center;gap:5px}
+.graphlabel i{width:15px;border-top:3px solid #147264}.graphlabel i.old{border-top:2px dashed #9e7a42}.graphlabel i.trial{border-color:#b64724}
+.graphlabel strong{margin-left:auto;font-size:13px;color:var(--ink)}
+.paper{height:75px;pointer-events:none;margin:3px 0}
+.paper svg{width:100%;height:100%;overflow:visible}
+.candidate{stroke:#147264;stroke-width:2.6}.frozen{stroke:#997340;stroke-dasharray:5 5;stroke-width:1.9}.diverted{stroke:#bb4c27;stroke-width:2.3}
+#seek{display:block;width:100%;margin:0;height:18px;accent-color:#145d52;cursor:pointer}
+.ticks{justify-content:space-between}.ticks button{color:#537264;font-size:12px;min-height:26px;padding:3px;border:0;background:none}
+.ticks button[aria-pressed=true]{color:#93421b;background:#feeacc}
+.detour{gap:14px;border-top:1px solid var(--line);margin-top:9px;padding-top:9px;font-size:14px;justify-content:space-between;color:#8f4123}
+.detour button{min-height:35px;padding:4px 12px;flex:none;font-size:13px}
+@media(min-width:1001px) and (max-width:1220px){
+ .mentor{padding:11px 14px}.harbor{margin:0 13px 13px;gap:10px}.postcard{width:91px}.nextCopy span{font-size:12.5px}.planBtn{padding:6px 9px}
+ .student{padding:16px}.action small,.action .consequence{font-size:11.5px}
+}
+@media(min-width:1001px) and (max-height:840px){
+ .map{min-height:330px;aspect-ratio:2.4}.bar{min-height:61px}main{padding-top:12px}.mapbar{padding:10px 15px 2px}
+ .legend{min-height:30px;padding-inline:16px}.legend h2{font-size:13px}
+ .mentor{padding-block:9px}.seal{width:56px;height:56px}.harbor{margin-bottom:11px}.postcard{min-height:65px}
+ .student{padding-block:11px}.action{min-height:75px;padding:7px 4px;gap:3px}.residue{margin:10px 0;padding:8px 11px}.residue p{margin-top:3px}.miniLinks{margin:0}.miniLinks button{min-height:25px}
+}
+@media(max-width:1000px){
+ .map{min-height:300px;aspect-ratio:2.16}.bar{min-height:65px}.mapbar{padding:12px 15px 3px}.legend{padding-inline:17px}
+ .harbor{margin:0 13px 13px;gap:10px}.postcard{width:97px;min-height:68px}.mentor{padding-inline:15px}.seal{width:58px;height:58px}
+ .sectionTitle{margin-bottom:6px}.residue{margin:0}.action{min-height:85px}.feedback{margin-top:0;min-height:unset}
+ .book{gap:16px}.storyboard{flex:1.12}.rowBtns{gap:4px}.rowBtns button{padding:6px 8px;font-size:13px}
+ .graph{padding-left:14px}.graphlabel{gap:3px 7px}.seed{font-size:12px}.coursehead{gap:8px}
+}
+@media(max-width:700px){
+ .mast .brand{gap:7px}.bar{min-height:58px}.bar,.tools{gap:4px}.tool{gap:4px;padding:7px 8px;font-size:13px}
+ .map{min-height:275px}.mapbar{padding:11px 12px 3px}.legend{padding-inline:14px}.legend h2{font-size:13px}
+ .nextCopy strong{font-size:15px}.nextCopy span{font-size:12px}.mapbar .lens button{padding-inline:11px}
+ .storyboard h3{font-size:16px}.coursehead select{font-size:16px}.voyage{padding:11px 12px;margin-bottom:11px}.book{display:grid;gap:10px}
+ .graph{border:0;border-top:1px solid var(--line);padding:8px 0 0}.paper{height:68px}.ticks button{min-height:32px}
+ #returnHome{display:none}.rowBtns{justify-content:space-between}.rowBtns button{flex:auto}.detour{font-size:12px;gap:6px}
+ .action{min-height:79px}.student{padding-block:13px}
+}
+@media(max-width:560px){
+ main{padding-top:10px}.bar h1{font-size:20px;letter-spacing:.04em}#demo .icon{display:none}
+ .imprint,.tool:not(.tour) .icon{display:none}.tool{padding:6px}.tool.tour{padding-inline:8px}.bar{min-height:54px}
+ .map{min-height:0;aspect-ratio:1.04}.legend{min-height:32px;padding:2px 12px 4px;gap:4px}.legend h2{font:500 12px/1.4 var(--sans)}
+ #autoLens{font-size:11px}.mapbar{padding:9px 10px 1px}
+ .mapbar .lens button{padding-inline:11px;font-size:13px;min-height:34px}
+ .seal{width:48px;height:48px}.bio h3{font-size:16px}.mentor{padding:9px 12px;gap:7px 10px}
+ .harbor{margin:0 10px 10px;gap:8px;padding-right:7px;border-radius:12px;display:grid;grid-template-columns:65px 1fr auto;grid-template-rows:auto auto;row-gap:0}
+ .postcard{width:100%;min-height:66px;grid-row:1/3}.postcard svg{width:100%;height:100%}
+ .nextCopy{display:contents}.nextCopy strong{padding-top:8px;font-size:14px;align-self:center}.nextCopy span{font-size:12px;padding:4px 0 8px;grid-row:2;grid-column:2/4}
+ .planBtn{grid-row:1;grid-column:3;min-height:32px;font-size:12px;margin:5px 0 0;padding:4px 8px;border-radius:8px}
+ .careRows{grid-template-columns:1fr}.pathList li{font-size:13px}.carePick strong,.routePick strong{font-size:15px}
+ .dialogcopy .pathList li{padding:5px 4px}.coursehead{flex-wrap:wrap;gap:5px 7px}.coursehead select{padding:4px 6px;font-size:15px}.coursehead .readOnly{font-size:11px;padding:3px 5px}
+ .seed{font-size:11px}.graphlabel{gap:4px 9px}.storyboard p{font-size:13px}.storyboard #weekChange{font-size:12px}.storyboard .sectionTitle{margin-bottom:4px}
+ .rowBtns button{padding:6px 5px;font-size:12.5px}.paper{height:60px}.graphlabel strong{font-size:12px}
+ .action .consequence{font-size:11px}.miniLinks button{min-height:32px}
+}
+@media(max-width:370px){
+ .bar{gap:1px}.tool .icon{display:none}.logo{width:28px}.bar h1{font-size:18px}.tools{gap:1px}.tool,.tool.tour{padding-inline:5px;font-size:12px}
+ .harbor{grid-template-columns:46px 1fr auto;gap:0 5px;margin-inline:7px}.nextCopy strong{font-size:13px}.nextCopy span{font-size:11.5px}
+ .mentor{padding-inline:8px}.mapbar .lens button{padding-inline:9px}.mapbar{padding-inline:8px}
+ .coursehead .readOnly{font-size:10.5px}.coursehead select{font-size:14px}.rowBtns button{font-size:12px}.voyage{padding-inline:9px}
+ .detour button{padding-inline:6px;font-size:12px}
+}
+
+html[data-replay=yes] .actions button:disabled{opacity:.81;cursor:default}
+html[data-replay=yes] .actions button:disabled.work{opacity:.8}
+html[data-replay=yes] .legend h2{color:#173f3c}
+@media(max-width:560px){
+ .harbor .nextCopy strong{line-height:1.5}.harbor .nextCopy span{padding-top:3px}
+ .dialogcopy .careRows,.dialogcopy .alternatives{padding-bottom:4px}
+}
+#port{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;background:#123f3d;color:#fff4d9;font:600 13px/1.45 system-ui,sans-serif;padding:0 4%}#port a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 0;color:#fff4d9;text-decoration:none}#port a:focus-visible,#transfer summary:focus-visible{outline:2px solid #ffc566}
+#transfer{display:block;background:#fcf5e5;border:1px solid #e2d4b0;color:#344f47;padding:0 15px;margin:6px 0 12px;border-radius:14px;font-size:14px;line-height:1.55}#transfer[hidden],#transfer [hidden]{display:none!important}#transfer summary{font-weight:750;cursor:pointer;padding:11px 0}#transfer p{margin:0 0 9px}#transfer div{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:12px}#transfer button{min-height:44px}#copyInfo{font-weight:650}
+@media(max-width:389px){#port{font-size:12px;padding:0 8px}#transfer{font-size:13px}}</style>
+</head>
+<body><nav id="port" aria-label="博士快跑"><a id="dock" href="../">← 返回竹溪</a><span>潮汐试玩　·　独立记录</span><a id="classic" href="../islands/">原群岛 →</a></nav>
+<header class="mast">
+ <div class="bar">
+  <div class="brand">
+   <svg viewBox="0 0 48 48" class="logo" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="15" fill="#11544e"/><circle cx="33" cy="14" r="6.5" fill="#ffc369"/><path d="M7 17Q15 12 21 20Q26 10 39 10Q26 13 23 25Q18 17 7 17Z" fill="#fdf9e9"/><path d="M6 31Q14 36 21 31T37 30M14 38Q19 41 25 38T37 37" fill="none" stroke="#a7e0c2" stroke-width="2.6" stroke-linecap="round"/></svg>
+   <h1>研习群岛</h1><span class="imprint">博士快跑 <i>·</i> 潮汐手记</span>
+  </div>
+  <div class="tools">
+   <button type="button" class="tool tour" id="routes" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5L8 3 16 6 22 4V19L16 21 8 18 2 20ZM8 3V18M16 6V21"/></svg><span id="routeTitle">三条航线</span></button>
+   <button type="button" class="tool" id="demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5L15 12 10 15.5Z" fill="currentColor"/></svg><span id="demotitle">看示范</span></button>
+   <button type="button" id="help" class="tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4Q8 2 12 5 16 2 21 4V20Q16 18 12 21 8 18 3 20ZM12 5V20"/></svg><span>玩法</span></button>
+  </div>
+ </div>
+</header>
+<main><details id="transfer">
+<summary>从原群岛复制学生　·　可选</summary>
+<p>周制和恢复参数仍在试验。只复制当前选中的同名学生和导师，不改跑道或原群岛。复制后两边各自保存，无法合并。可随时点「原群岛」返回。</p>
+<p id="copyInfo" role="status" aria-live="polite"></p>
+<div><button type="button" id="copyShow">预览原群岛记录</button> <button id="copyConfirm" class="primary" type="button" hidden>确认复制到空槽</button> <button id="copyCancel" type="button" hidden>取消复制</button></div>
+</details>
+ <noscript>请在浏览器中下载并打开这份 HTML，启用本地脚本后即可离线游玩。</noscript>
+ <div id="story" class="story" hidden>
+  <span class="demoChip" id="storyStep"></span>
+  <div class="storyCopy"><strong id="storyTitle"></strong><span id="storyText"></span><div id="live" class="live" role="status"></div></div>
+  <div class="storyBtns"><button id="prev">上一步</button><button id="next" class="primary">下一步</button><button id="leave">退出示范</button></div>
+ </div>
+ <section class="voyage" id="voyage" hidden aria-label="固定航线，独立演示">
+  <div class="coursehead">
+   <label class="courseSwitch"><select id="course" aria-label="选择航线"></select></label>
+   <span class="seed" id="seed"></span><span class="readOnly">试走 · 不写档</span>
+   <button id="returnHome">回到学生 ×</button>
+  </div>
+  <div class="book">
+   <div class="storyboard">
+    <div class="sectionTitle"><h3 id="chapter"></h3><b id="period"></b></div>
+    <p id="weekEvent" role="status"></p>
+    <p id="weekChange"></p>
+    <div class="rowBtns">
+     <button id="earlier">上周</button>
+     <button id="later" class="primary">下一周</button>
+     <button id="pivot">看选择点</button>
+     <button id="redirect">另选行动</button>
+    </div>
+   </div>
+   <div class="graph">
+    <div class="graphlabel"><b>效率</b><span><i></i>02 航线</span><span><i class="old"></i>01 原值</span><span id="trialKey" hidden><i class="trial"></i>改选</span><strong id="numbers"></strong></div>
+    <div class="paper" id="trend"></div>
+    <input type="range" min="0" max="24" value="0" id="seek" aria-label="拖动查看各周状况">
+    <div class="ticks" id="ticks"></div>
+   </div>
+  </div>
+  <div class="detour" id="detour" hidden><span id="detourText"></span><button id="clearChoice">恢复原路线</button></div>
+ </section>
+ <div class="dashboard">
+  <section class="chartcard" aria-labelledby="seaTitle">
+   <div class="mappanel">
+    <div class="mapbar">
+     <div class="lens" role="group" aria-label="岛屿标记">
+       <button data-lens="mentor" aria-pressed="true">导师</button><button data-lens="care" aria-pressed="false">休养</button><button data-lens="yield" aria-pressed="false">推进</button>
+     </div>
+     <div class="quality" role="group" aria-label="地图画质"><span>画质</span><button data-quality="low" aria-pressed="false">低</button><button data-quality="high" aria-pressed="true">高</button></div>
+    </div>
+    <div class="legend"><h2 id="seaTitle">点岛看导师，确认后换岛</h2><button id="autoLens" hidden>自动标记</button></div>
+    <div class="map" id="chart" role="group" aria-label="八岛地图，选岛预览，确认后更换导师"><svg class="sea" viewBox="0 0 800 450" aria-hidden="true" preserveAspectRatio="none" stroke-linecap="round"><g opacity=".63"><ellipse cx="-45" cy="-34" rx="193" ry="114" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="-45" cy="-34" rx="205" ry="124" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="-45" cy="-34" rx="217" ry="134" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="-45" cy="-34" rx="229" ry="144" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="805" cy="478" rx="193" ry="114" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="805" cy="478" rx="205" ry="124" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="805" cy="478" rx="217" ry="134" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="805" cy="478" rx="229" ry="144" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="872" cy="-125" rx="193" ry="114" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="872" cy="-125" rx="205" ry="124" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="872" cy="-125" rx="217" ry="134" fill="none" stroke="#a1e0c7" stroke-width="1"/><ellipse cx="872" cy="-125" rx="229" ry="144" fill="none" stroke="#a1e0c7" stroke-width="1"/></g><g opacity=".55" class="detail"><path d="M765 315q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M561 377h14" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M772 338h8" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M137 254h20" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M282 216q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M599 224h23" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M464 40h15" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M331 262h6" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M532 61q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M415 232h10" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M554 194h9" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M570 48h21" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M639 114q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M579 215h22" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M727 425h16" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M43 224h25" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M407 358q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M780 359h12" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M762 300h25" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M23 362h18" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M295 126q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M369 254h18" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M769 424h14" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M41 358h17" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M110 27q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M301 35h10" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M258 30h20" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M148 140h21" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M21 323q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M616 88h20" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M565 443h20" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M741 294h19" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M395 270q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M299 180h17" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M42 399h8" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M648 162h16" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M365 66q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M356 403h19" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M299 308h13" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M181 436h19" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M294 52q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M87 417h23" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M61 77h16" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M521 337h11" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M585 418q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M271 90h15" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M433 151h18" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M565 11h22" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M515 28q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M734 200h20" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M451 208h6" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M98 438h8" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M459 442q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M597 64h8" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M496 327h21" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M435 241h5" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M395 117q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M434 101h25" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M727 433h23" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M236 102h22" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M21 126q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M208 196h22" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M106 321h13" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M307 75h20" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M539 152q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M232 9h7" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M409 12h8" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M378 379h8" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M292 405q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M349 374h24" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M60 245h20" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M181 117h13" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M51 37q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M636 143h5" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M715 272h20" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M643 373h25" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M74 146q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M82 81h9" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M619 159h13" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M125 264h22" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M503 170q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M228 344h11" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M99 163h11" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M218 37h10" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M25 301q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M423 142h19" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M580 154h17" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M522 354h24" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M87 55q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M661 280h25" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M137 248h7" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M98 426h20" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M58 337q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M603 96h13" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M253 81h15" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M458 42h5" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M471 411q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M369 181h13" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M301 424h17" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M366 83h13" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M661 162q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M98 331h9" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M392 42h5" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M103 251h5" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M684 171q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M107 142h22" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M602 103h23" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M671 218h7" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M497 168q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M771 90h14" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M399 340h24" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M13 357h7" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M154 111q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M773 125h16" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M759 440h6" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M714 428h8" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M21 196q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M160 368h6" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M91 403h14" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M644 78h21" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M130 391q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M651 350h16" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M653 214h8" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M567 16h14" fill="none" stroke="#d6f9e9" stroke-width="1" /><path d="M77 137q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M4 49h10" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M510 267h16" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M302 193h6" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M618 420q4 4 8 0q4 4 8 0" fill="none" stroke="#eefff1" stroke-width="1.45" /><path d="M641 244h11" fill="none" stroke="#d6f9e9" stroke-width="1.7" /><path d="M525 235h18" fill="none" stroke="#d6f9e9" stroke-width="2.2" /><path d="M102 307h9" fill="none" stroke="#d6f9e9" stroke-width="2.2" /></g><path class="ocean-path wide" d="M112 123Q198 55 294 96T489 127Q586 67 678 113Q730 209 670 306Q585 390 478 342T287 308Q189 398 101 321Q49 211 112 123M112 123Q253 175 287 308Q414 282 489 127M478 342Q594 203 678 113" fill="none" stroke-dasharray="3 7" stroke="#eaf9d5" stroke-width="2.5"/><path class="ocean-path narrow" d="M136 78Q264 35 400 78T664 78Q700 172 584 221Q530 284 664 366Q536 414 400 366T136 366Q64 268 216 221Q79 185 136 78M400 78L216 221 400 366 584 221Z" fill="none" stroke-dasharray="5 9" stroke="#eaf9d5" stroke-width="3"/></svg><svg aria-hidden="true" viewBox="0 0 68 68" class="compass" fill="none"><circle cx="34" cy="34" r="23" stroke="#135861" stroke-dasharray="1 3"/><circle cx="34" cy="34" r="20" stroke="#135861"/><path fill="#ffefbd" d="M34 1 L40 29 61 34 39 40 34 67 28 39 7 34 28 29 Z"/><path d="M34 1L34 34 28 29Z M61 34L34 34 40 29Z M34 67L34 34 39 40Z M7 34L34 34 28 39Z" fill="#1a615b"/><path d="M34 1L34 34 40 29Z" fill="#b93b29"/><circle cx="34" cy="34" r="3.5" fill="#154f56"/></svg><svg class="gulls detail" aria-hidden="true" viewBox="0 0 100 50"><path d="M5 12Q20 8 29 21Q33 7 51 7 M48 33Q61 30 69 41Q73 28 87 29 M64 12Q72 7 77 15Q81 6 93 9" stroke="#fffbe0" stroke-width="3" fill="none" stroke-linecap="round"/></svg><button type="button" class="island" data-code="CL-AU" data-name="芦湾岛" style="--x:35.8%;--y:67.3%;--mx:27%;--my:50%;" aria-label="芦湾岛 · 溪鸭导师 CL-AU"><span class="wake"></span><svg class="land" aria-hidden="true" viewBox="0 0 180 137" stroke-linecap="round" stroke-linejoin="round"><path d="M162.2 86.5Q172.3 92.0 164.9 97.9Q157.5 103.9 145.9 107.7Q134.3 111.4 123.7 115.7Q113.1 120.0 98.1 119.0Q83.1 118.0 65.9 119.1Q48.8 120.2 42.3 113.9Q35.9 107.5 30.3 102.5Q24.8 97.5 17.0 91.4Q9.3 85.2 21.3 80.5Q33.2 75.7 44.0 71.8Q54.7 67.9 68.7 66.1Q82.6 64.4 96.9 65.3Q111.2 66.3 126.9 67.6Q142.6 68.9 147.3 75.0Q152.0 81.1 162.2 86.5Z" fill="#73ceba" stroke="none" stroke-width="0" transform="translate(-10.80 -5.04) scale(1.12)"/><path d="M162.2 86.5Q172.3 92.0 164.9 97.9Q157.5 103.9 145.9 107.7Q134.3 111.4 123.7 115.7Q113.1 120.0 98.1 119.0Q83.1 118.0 65.9 119.1Q48.8 120.2 42.3 113.9Q35.9 107.5 30.3 102.5Q24.8 97.5 17.0 91.4Q9.3 85.2 21.3 80.5Q33.2 75.7 44.0 71.8Q54.7 67.9 68.7 66.1Q82.6 64.4 96.9 65.3Q111.2 66.3 126.9 67.6Q142.6 68.9 147.3 75.0Q152.0 81.1 162.2 86.5Z" fill="none" stroke="#e0f5db" stroke-width="1.6" transform="translate(-6.30 -1.44) scale(1.07)"/><path d="M162.2 86.5Q172.3 92.0 164.9 97.9Q157.5 103.9 145.9 107.7Q134.3 111.4 123.7 115.7Q113.1 120.0 98.1 119.0Q83.1 118.0 65.9 119.1Q48.8 120.2 42.3 113.9Q35.9 107.5 30.3 102.5Q24.8 97.5 17.0 91.4Q9.3 85.2 21.3 80.5Q33.2 75.7 44.0 71.8Q54.7 67.9 68.7 66.1Q82.6 64.4 96.9 65.3Q111.2 66.3 126.9 67.6Q142.6 68.9 147.3 75.0Q152.0 81.1 162.2 86.5Z" fill="#3d8c84" stroke="none" stroke-width="0" transform="translate(-0.90 4.08) scale(1.01)"/><path d="M162.2 86.5Q172.3 92.0 164.9 97.9Q157.5 103.9 145.9 107.7Q134.3 111.4 123.7 115.7Q113.1 120.0 98.1 119.0Q83.1 118.0 65.9 119.1Q48.8 120.2 42.3 113.9Q35.9 107.5 30.3 102.5Q24.8 97.5 17.0 91.4Q9.3 85.2 21.3 80.5Q33.2 75.7 44.0 71.8Q54.7 67.9 68.7 66.1Q82.6 64.4 96.9 65.3Q111.2 66.3 126.9 67.6Q142.6 68.9 147.3 75.0Q152.0 81.1 162.2 86.5Z" fill="#dea45c" stroke="none" stroke-width="0" transform="translate(-0.90 0.08) scale(1.01)"/><path d="M162.2 86.5Q172.3 92.0 164.9 97.9Q157.5 103.9 145.9 107.7Q134.3 111.4 123.7 115.7Q113.1 120.0 98.1 119.0Q83.1 118.0 65.9 119.1Q48.8 120.2 42.3 113.9Q35.9 107.5 30.3 102.5Q24.8 97.5 17.0 91.4Q9.3 85.2 21.3 80.5Q33.2 75.7 44.0 71.8Q54.7 67.9 68.7 66.1Q82.6 64.4 96.9 65.3Q111.2 66.3 126.9 67.6Q142.6 68.9 147.3 75.0Q152.0 81.1 162.2 86.5Z" fill="#ffdfa0" stroke="none" stroke-width="0" transform="translate(0.00 -2.00) scale(1)"/><path d="M162.2 86.5Q172.3 92.0 164.9 97.9Q157.5 103.9 145.9 107.7Q134.3 111.4 123.7 115.7Q113.1 120.0 98.1 119.0Q83.1 118.0 65.9 119.1Q48.8 120.2 42.3 113.9Q35.9 107.5 30.3 102.5Q24.8 97.5 17.0 91.4Q9.3 85.2 21.3 80.5Q33.2 75.7 44.0 71.8Q54.7 67.9 68.7 66.1Q82.6 64.4 96.9 65.3Q111.2 66.3 126.9 67.6Q142.6 68.9 147.3 75.0Q152.0 81.1 162.2 86.5Z" fill="#628b4d" stroke="none" stroke-width="0" transform="translate(9.00 3.20) scale(0.9)"/><path d="M162.2 86.5Q172.3 92.0 164.9 97.9Q157.5 103.9 145.9 107.7Q134.3 111.4 123.7 115.7Q113.1 120.0 98.1 119.0Q83.1 118.0 65.9 119.1Q48.8 120.2 42.3 113.9Q35.9 107.5 30.3 102.5Q24.8 97.5 17.0 91.4Q9.3 85.2 21.3 80.5Q33.2 75.7 44.0 71.8Q54.7 67.9 68.7 66.1Q82.6 64.4 96.9 65.3Q111.2 66.3 126.9 67.6Q142.6 68.9 147.3 75.0Q152.0 81.1 162.2 86.5Z" fill="#b9ce73" stroke="none" stroke-width="0" transform="translate(10.80 2.04) scale(0.88)"/><g transform="translate(0 0) scale(1)" class="detail"><path d="M162.2 86.5Q172.3 92.0 164.9 97.9Q157.5 103.9 145.9 107.7Q134.3 111.4 123.7 115.7Q113.1 120.0 98.1 119.0Q83.1 118.0 65.9 119.1Q48.8 120.2 42.3 113.9Q35.9 107.5 30.3 102.5Q24.8 97.5 17.0 91.4Q9.3 85.2 21.3 80.5Q33.2 75.7 44.0 71.8Q54.7 67.9 68.7 66.1Q82.6 64.4 96.9 65.3Q111.2 66.3 126.9 67.6Q142.6 68.9 147.3 75.0Q152.0 81.1 162.2 86.5Z" fill="none" stroke="#c2f5e4" stroke-width="1" transform="translate(-13.50 -3.80) scale(1.15)"/></g><g transform="translate(98 83) scale(0.930 0.512)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#527e5a" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#98ba63" stroke="none" stroke-width="1" /></g><g transform="translate(48 88) scale(0.84)" ><path d="M-2 1 L-2 -13 -10 -24 -7 -24 -1 -18 1 -32 3 -17 12 -23 3 -12 3 1Z" fill="#715336" stroke="none" stroke-width="1" /><circle cx="10" cy="-24" r="11" fill="#4e8248"/><circle cx="-9" cy="-24" r="11" fill="#85a73d"/><circle cx="0" cy="-31" r="13" fill="#85a73d"/><circle cx="8" cy="-29" r="8" fill="#85a73d"/><circle cx="-11" cy="-28" r="8" fill="#c2cf6b"/><circle cx="-5" cy="-36" r="8" fill="#c2cf6b"/><circle cx="4" cy="-36" r="6" fill="#c2cf6b"/><path d="M-6 -20L-2 -16 4 -23" fill="none" stroke="#4e8248" stroke-width="1.8" /></g><g transform="translate(134 88) scale(0.79)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><g transform="translate(92 86) scale(0.75)" ><ellipse cx="0" cy="3" rx="39" ry="5" fill="#648248"/><rect x="-28" y="-27" width="56" height="28" rx="0" fill="#e9ae65"/><rect x="-25" y="-26" width="47" height="22" rx="0" fill="#fff1bd"/><rect x="-7" y="-18" width="14" height="18" rx="0" fill="#833931"/><path d="M-21 -20V-7M-16 -20V-7M16 -20V-7M21 -20V-7" fill="none" stroke="#386681" stroke-width="3" /><path d="M-27 -23V1 M-10 -23V1 M10 -23V1 M27 -23V1" fill="none" stroke="#a24f32" stroke-width="3.5" /><g transform="translate(0 -26) scale(1.0375)" ><path d="M-40 2 Q-12 -1 0 -19 Q12 -1 40 2 L35 6 L-35 6Z" fill="#1d5e60" stroke="none" stroke-width="1" /><path d="M0 -19 Q-5 -5 -11 2 L-40 2 Q-12 -1 0 -19Z" fill="#51877a" stroke="none" stroke-width="1" /><path d="M-41 0 Q-34 5 0 4 Q34 5 41 0" fill="none" stroke="#163e42" stroke-width="2.3" /><path d="M-36 6 L36 6" fill="none" stroke="#f2b95d" stroke-width="2" /></g><rect x="-32" y="-1" width="64" height="4" rx="0" fill="#953d2d"/><path d="M-9 3H9L15 9H-17Z" fill="#f2d28e" stroke="none" stroke-width="1" /></g><ellipse cx="86" cy="104" rx="40" ry="9" fill="#6cb7ac"/><g transform="translate(81 105) scale(0.74)" ><path d="M-34 1 Q0 -23 34 1 L34 5 Q0 -11 -34 6Z" fill="#793c31" stroke="none" stroke-width="1" /><path d="M-34 -2 Q0 -24 34 -2" fill="none" stroke="#ce4935" stroke-width="3" /><path d="M-23 -2v-9M0 -10v-9M23 -2v-9 M-32 -4V-7 M32 -4V-7" fill="none" stroke="#a32e28" stroke-width="2.5" /><path d="M-34 -9 Q0 -28 34 -9" fill="none" stroke="#e26138" stroke-width="2.3" /></g><g transform="translate(40 105) scale(0.8)" ><path d="M0 2L-3 -18 3 -4 7 -26 8 -6 17 -19 14 1Z" fill="#527440" stroke="none" stroke-width="1" /><path d="M3 1L-5 -22M7 2L10 -24M9 -1L18 -15" fill="none" stroke="#d0ba53" stroke-width="1.5" /><path d="M-4 -19l-2 -6M10 -22l1 -6M17 -13l3 -5" fill="none" stroke="#a65d32" stroke-width="3.5" /></g><g transform="translate(120 102) scale(0.72)" ><path d="M0 2L-3 -18 3 -4 7 -26 8 -6 17 -19 14 1Z" fill="#527440" stroke="none" stroke-width="1" /><path d="M3 1L-5 -22M7 2L10 -24M9 -1L18 -15" fill="none" stroke="#d0ba53" stroke-width="1.5" /><path d="M-4 -19l-2 -6M10 -22l1 -6M17 -13l3 -5" fill="none" stroke="#a65d32" stroke-width="3.5" /></g><g class="detail"><ellipse cx="154" cy="101" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="119" cy="114" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="98" cy="122" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="69" cy="116" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="109" cy="115" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="122" cy="118" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="103" cy="122" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="53" cy="111" rx="2" ry="0.65" fill="#b9915b"/><ellipse cx="160" cy="98" rx="3" ry="1.3" fill="#b9915b"/></g></svg><span class="landtag"><i></i>芦湾岛<small>溪鸭</small></span></button><button type="button" class="island" data-code="RS-HD" data-name="石阶岛" style="--x:36.7%;--y:21%;--mx:50%;--my:17.4%;" aria-label="石阶岛 · 松鸦导师 RS-HD"><span class="wake"></span><svg class="land" aria-hidden="true" viewBox="0 0 180 137" stroke-linecap="round" stroke-linejoin="round"><path d="M162.7 85.4Q159.8 92.0 158.1 97.8Q156.4 103.7 149.8 109.5Q143.1 115.3 127.0 116.3Q110.8 117.3 96.2 120.4Q81.6 123.6 68.3 119.7Q55.1 115.9 43.1 112.4Q31.1 108.9 26.9 103.3Q22.6 97.7 20.9 91.9Q19.1 86.0 26.6 81.0Q34.1 76.0 41.4 69.9Q48.8 63.8 65.1 62.0Q81.5 60.2 98.0 61.2Q114.5 62.3 128.9 65.4Q143.4 68.6 154.5 73.6Q165.6 78.7 162.7 85.4Z" fill="#73ceba" stroke="none" stroke-width="0" transform="translate(-10.80 -5.04) scale(1.12)"/><path d="M162.7 85.4Q159.8 92.0 158.1 97.8Q156.4 103.7 149.8 109.5Q143.1 115.3 127.0 116.3Q110.8 117.3 96.2 120.4Q81.6 123.6 68.3 119.7Q55.1 115.9 43.1 112.4Q31.1 108.9 26.9 103.3Q22.6 97.7 20.9 91.9Q19.1 86.0 26.6 81.0Q34.1 76.0 41.4 69.9Q48.8 63.8 65.1 62.0Q81.5 60.2 98.0 61.2Q114.5 62.3 128.9 65.4Q143.4 68.6 154.5 73.6Q165.6 78.7 162.7 85.4Z" fill="none" stroke="#e0f5db" stroke-width="1.6" transform="translate(-6.30 -1.44) scale(1.07)"/><path d="M162.7 85.4Q159.8 92.0 158.1 97.8Q156.4 103.7 149.8 109.5Q143.1 115.3 127.0 116.3Q110.8 117.3 96.2 120.4Q81.6 123.6 68.3 119.7Q55.1 115.9 43.1 112.4Q31.1 108.9 26.9 103.3Q22.6 97.7 20.9 91.9Q19.1 86.0 26.6 81.0Q34.1 76.0 41.4 69.9Q48.8 63.8 65.1 62.0Q81.5 60.2 98.0 61.2Q114.5 62.3 128.9 65.4Q143.4 68.6 154.5 73.6Q165.6 78.7 162.7 85.4Z" fill="#3d8c84" stroke="none" stroke-width="0" transform="translate(-0.90 4.08) scale(1.01)"/><path d="M162.7 85.4Q159.8 92.0 158.1 97.8Q156.4 103.7 149.8 109.5Q143.1 115.3 127.0 116.3Q110.8 117.3 96.2 120.4Q81.6 123.6 68.3 119.7Q55.1 115.9 43.1 112.4Q31.1 108.9 26.9 103.3Q22.6 97.7 20.9 91.9Q19.1 86.0 26.6 81.0Q34.1 76.0 41.4 69.9Q48.8 63.8 65.1 62.0Q81.5 60.2 98.0 61.2Q114.5 62.3 128.9 65.4Q143.4 68.6 154.5 73.6Q165.6 78.7 162.7 85.4Z" fill="#dea45c" stroke="none" stroke-width="0" transform="translate(-0.90 0.08) scale(1.01)"/><path d="M162.7 85.4Q159.8 92.0 158.1 97.8Q156.4 103.7 149.8 109.5Q143.1 115.3 127.0 116.3Q110.8 117.3 96.2 120.4Q81.6 123.6 68.3 119.7Q55.1 115.9 43.1 112.4Q31.1 108.9 26.9 103.3Q22.6 97.7 20.9 91.9Q19.1 86.0 26.6 81.0Q34.1 76.0 41.4 69.9Q48.8 63.8 65.1 62.0Q81.5 60.2 98.0 61.2Q114.5 62.3 128.9 65.4Q143.4 68.6 154.5 73.6Q165.6 78.7 162.7 85.4Z" fill="#ffdfa0" stroke="none" stroke-width="0" transform="translate(0.00 -2.00) scale(1)"/><path d="M162.7 85.4Q159.8 92.0 158.1 97.8Q156.4 103.7 149.8 109.5Q143.1 115.3 127.0 116.3Q110.8 117.3 96.2 120.4Q81.6 123.6 68.3 119.7Q55.1 115.9 43.1 112.4Q31.1 108.9 26.9 103.3Q22.6 97.7 20.9 91.9Q19.1 86.0 26.6 81.0Q34.1 76.0 41.4 69.9Q48.8 63.8 65.1 62.0Q81.5 60.2 98.0 61.2Q114.5 62.3 128.9 65.4Q143.4 68.6 154.5 73.6Q165.6 78.7 162.7 85.4Z" fill="#628b4d" stroke="none" stroke-width="0" transform="translate(9.00 3.20) scale(0.9)"/><path d="M162.7 85.4Q159.8 92.0 158.1 97.8Q156.4 103.7 149.8 109.5Q143.1 115.3 127.0 116.3Q110.8 117.3 96.2 120.4Q81.6 123.6 68.3 119.7Q55.1 115.9 43.1 112.4Q31.1 108.9 26.9 103.3Q22.6 97.7 20.9 91.9Q19.1 86.0 26.6 81.0Q34.1 76.0 41.4 69.9Q48.8 63.8 65.1 62.0Q81.5 60.2 98.0 61.2Q114.5 62.3 128.9 65.4Q143.4 68.6 154.5 73.6Q165.6 78.7 162.7 85.4Z" fill="#abbd7b" stroke="none" stroke-width="0" transform="translate(10.80 2.04) scale(0.88)"/><g transform="translate(0 0) scale(1)" class="detail"><path d="M162.7 85.4Q159.8 92.0 158.1 97.8Q156.4 103.7 149.8 109.5Q143.1 115.3 127.0 116.3Q110.8 117.3 96.2 120.4Q81.6 123.6 68.3 119.7Q55.1 115.9 43.1 112.4Q31.1 108.9 26.9 103.3Q22.6 97.7 20.9 91.9Q19.1 86.0 26.6 81.0Q34.1 76.0 41.4 69.9Q48.8 63.8 65.1 62.0Q81.5 60.2 98.0 61.2Q114.5 62.3 128.9 65.4Q143.4 68.6 154.5 73.6Q165.6 78.7 162.7 85.4Z" fill="none" stroke="#c2f5e4" stroke-width="1" transform="translate(-13.50 -3.80) scale(1.15)"/></g><g transform="translate(60 85) scale(0.744 0.610)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#64816b" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#91aa73" stroke="none" stroke-width="1" /></g><g transform="translate(104 83) scale(0.826 0.793)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#788d77" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#aabb83" stroke="none" stroke-width="1" /><path d="M-15 -54 Q-5 -67 0 -82 L13 -54 L4 -62 -1 -53 -4 -63Z" fill="#f6edcc" stroke="none" stroke-width="1" /></g><g transform="translate(38 90) scale(0.67)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><path d="M53 92H125L138 105H42Z" fill="#be945b" stroke="none" stroke-width="1" /><g transform="translate(90 79) scale(0.86)" ><ellipse cx="0" cy="3" rx="39" ry="5" fill="#648248"/><rect x="-28" y="-27" width="56" height="28" rx="0" fill="#e9ae65"/><rect x="-25" y="-26" width="47" height="22" rx="0" fill="#fff1bd"/><rect x="-7" y="-18" width="14" height="18" rx="0" fill="#833931"/><path d="M-21 -20V-7M-16 -20V-7M16 -20V-7M21 -20V-7" fill="none" stroke="#386681" stroke-width="3" /><path d="M-27 -23V1 M-10 -23V1 M10 -23V1 M27 -23V1" fill="none" stroke="#a24f32" stroke-width="3.5" /><g transform="translate(0 -26) scale(1.0375)" ><path d="M-40 2 Q-12 -1 0 -19 Q12 -1 40 2 L35 6 L-35 6Z" fill="#1d5e60" stroke="none" stroke-width="1" /><path d="M0 -19 Q-5 -5 -11 2 L-40 2 Q-12 -1 0 -19Z" fill="#51877a" stroke="none" stroke-width="1" /><path d="M-41 0 Q-34 5 0 4 Q34 5 41 0" fill="none" stroke="#163e42" stroke-width="2.3" /><path d="M-36 6 L36 6" fill="none" stroke="#f2b95d" stroke-width="2" /></g><rect x="-32" y="-1" width="64" height="4" rx="0" fill="#953d2d"/><path d="M-9 3H9L15 9H-17Z" fill="#f2d28e" stroke="none" stroke-width="1" /></g><g transform="translate(133 91) scale(0.89)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><rect x="77" y="86" width="25" height="4" rx="0" fill="#f6dcaa"/><rect x="76" y="90" width="27" height="4" rx="0" fill="#d7b581"/><rect x="75" y="94" width="29" height="4" rx="0" fill="#f6dcaa"/><rect x="74" y="98" width="31" height="4" rx="0" fill="#d7b581"/><rect x="73" y="102" width="33" height="4" rx="0" fill="#f6dcaa"/><rect x="72" y="106" width="35" height="4" rx="0" fill="#d7b581"/><g class="detail"><ellipse cx="158" cy="104" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="53" cy="111" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="37" cy="105" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="80" cy="117" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="81" cy="122" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="51" cy="111" rx="2" ry="0.65" fill="#b9915b"/><ellipse cx="78" cy="116" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="118" cy="115" rx="2" ry="0.65" fill="#b9915b"/><ellipse cx="129" cy="112" rx="4" ry="1.9500000000000002" fill="#b9915b"/></g></svg><span class="landtag"><i></i>石阶岛<small>松鸦</small></span></button><button type="button" class="island" data-code="WM-LG" data-name="暖巢岛" style="--x:12.8%;--y:72%;--mx:17%;--my:82%;" aria-label="暖巢岛 · 灰雀导师 WM-LG"><span class="wake"></span><svg class="land" aria-hidden="true" viewBox="0 0 180 137" stroke-linecap="round" stroke-linejoin="round"><path d="M155.6 86.2Q155.7 92.0 159.9 98.5Q164.2 105.0 151.0 109.0Q137.8 113.0 125.8 116.9Q113.7 120.8 98.0 120.6Q82.4 120.5 65.4 120.5Q48.4 120.5 35.7 115.8Q23.1 111.2 16.4 105.0Q9.8 98.7 11.0 92.1Q12.2 85.5 17.8 79.2Q23.5 72.9 38.4 69.9Q53.2 66.9 67.7 64.6Q82.1 62.2 98.6 61.9Q115.1 61.5 127.0 66.0Q138.9 70.6 147.2 75.5Q155.5 80.5 155.6 86.2Z" fill="#73ceba" stroke="none" stroke-width="0" transform="translate(-10.80 -5.04) scale(1.12)"/><path d="M155.6 86.2Q155.7 92.0 159.9 98.5Q164.2 105.0 151.0 109.0Q137.8 113.0 125.8 116.9Q113.7 120.8 98.0 120.6Q82.4 120.5 65.4 120.5Q48.4 120.5 35.7 115.8Q23.1 111.2 16.4 105.0Q9.8 98.7 11.0 92.1Q12.2 85.5 17.8 79.2Q23.5 72.9 38.4 69.9Q53.2 66.9 67.7 64.6Q82.1 62.2 98.6 61.9Q115.1 61.5 127.0 66.0Q138.9 70.6 147.2 75.5Q155.5 80.5 155.6 86.2Z" fill="none" stroke="#e0f5db" stroke-width="1.6" transform="translate(-6.30 -1.44) scale(1.07)"/><path d="M155.6 86.2Q155.7 92.0 159.9 98.5Q164.2 105.0 151.0 109.0Q137.8 113.0 125.8 116.9Q113.7 120.8 98.0 120.6Q82.4 120.5 65.4 120.5Q48.4 120.5 35.7 115.8Q23.1 111.2 16.4 105.0Q9.8 98.7 11.0 92.1Q12.2 85.5 17.8 79.2Q23.5 72.9 38.4 69.9Q53.2 66.9 67.7 64.6Q82.1 62.2 98.6 61.9Q115.1 61.5 127.0 66.0Q138.9 70.6 147.2 75.5Q155.5 80.5 155.6 86.2Z" fill="#3d8c84" stroke="none" stroke-width="0" transform="translate(-0.90 4.08) scale(1.01)"/><path d="M155.6 86.2Q155.7 92.0 159.9 98.5Q164.2 105.0 151.0 109.0Q137.8 113.0 125.8 116.9Q113.7 120.8 98.0 120.6Q82.4 120.5 65.4 120.5Q48.4 120.5 35.7 115.8Q23.1 111.2 16.4 105.0Q9.8 98.7 11.0 92.1Q12.2 85.5 17.8 79.2Q23.5 72.9 38.4 69.9Q53.2 66.9 67.7 64.6Q82.1 62.2 98.6 61.9Q115.1 61.5 127.0 66.0Q138.9 70.6 147.2 75.5Q155.5 80.5 155.6 86.2Z" fill="#dea45c" stroke="none" stroke-width="0" transform="translate(-0.90 0.08) scale(1.01)"/><path d="M155.6 86.2Q155.7 92.0 159.9 98.5Q164.2 105.0 151.0 109.0Q137.8 113.0 125.8 116.9Q113.7 120.8 98.0 120.6Q82.4 120.5 65.4 120.5Q48.4 120.5 35.7 115.8Q23.1 111.2 16.4 105.0Q9.8 98.7 11.0 92.1Q12.2 85.5 17.8 79.2Q23.5 72.9 38.4 69.9Q53.2 66.9 67.7 64.6Q82.1 62.2 98.6 61.9Q115.1 61.5 127.0 66.0Q138.9 70.6 147.2 75.5Q155.5 80.5 155.6 86.2Z" fill="#ffdfa0" stroke="none" stroke-width="0" transform="translate(0.00 -2.00) scale(1)"/><path d="M155.6 86.2Q155.7 92.0 159.9 98.5Q164.2 105.0 151.0 109.0Q137.8 113.0 125.8 116.9Q113.7 120.8 98.0 120.6Q82.4 120.5 65.4 120.5Q48.4 120.5 35.7 115.8Q23.1 111.2 16.4 105.0Q9.8 98.7 11.0 92.1Q12.2 85.5 17.8 79.2Q23.5 72.9 38.4 69.9Q53.2 66.9 67.7 64.6Q82.1 62.2 98.6 61.9Q115.1 61.5 127.0 66.0Q138.9 70.6 147.2 75.5Q155.5 80.5 155.6 86.2Z" fill="#628b4d" stroke="none" stroke-width="0" transform="translate(9.00 3.20) scale(0.9)"/><path d="M155.6 86.2Q155.7 92.0 159.9 98.5Q164.2 105.0 151.0 109.0Q137.8 113.0 125.8 116.9Q113.7 120.8 98.0 120.6Q82.4 120.5 65.4 120.5Q48.4 120.5 35.7 115.8Q23.1 111.2 16.4 105.0Q9.8 98.7 11.0 92.1Q12.2 85.5 17.8 79.2Q23.5 72.9 38.4 69.9Q53.2 66.9 67.7 64.6Q82.1 62.2 98.6 61.9Q115.1 61.5 127.0 66.0Q138.9 70.6 147.2 75.5Q155.5 80.5 155.6 86.2Z" fill="#e4c676" stroke="none" stroke-width="0" transform="translate(10.80 2.04) scale(0.88)"/><g transform="translate(0 0) scale(1)" class="detail"><path d="M155.6 86.2Q155.7 92.0 159.9 98.5Q164.2 105.0 151.0 109.0Q137.8 113.0 125.8 116.9Q113.7 120.8 98.0 120.6Q82.4 120.5 65.4 120.5Q48.4 120.5 35.7 115.8Q23.1 111.2 16.4 105.0Q9.8 98.7 11.0 92.1Q12.2 85.5 17.8 79.2Q23.5 72.9 38.4 69.9Q53.2 66.9 67.7 64.6Q82.1 62.2 98.6 61.9Q115.1 61.5 127.0 66.0Q138.9 70.6 147.2 75.5Q155.5 80.5 155.6 86.2Z" fill="none" stroke="#c2f5e4" stroke-width="1" transform="translate(-13.50 -3.80) scale(1.15)"/></g><g transform="translate(112 81) scale(1.25)" ><path d="M-2 1 L-2 -13 -10 -24 -7 -24 -1 -18 1 -32 3 -17 12 -23 3 -12 3 1Z" fill="#715336" stroke="none" stroke-width="1" /><circle cx="10" cy="-24" r="11" fill="#b95348"/><circle cx="-9" cy="-24" r="11" fill="#ed8b72"/><circle cx="0" cy="-31" r="13" fill="#ed8b72"/><circle cx="8" cy="-29" r="8" fill="#ed8b72"/><circle cx="-11" cy="-28" r="8" fill="#ffb99d"/><circle cx="-5" cy="-36" r="8" fill="#ffb99d"/><circle cx="4" cy="-36" r="6" fill="#ffb99d"/><path d="M-6 -20L-2 -16 4 -23" fill="none" stroke="#b95348" stroke-width="1.8" /></g><g transform="translate(55 83) scale(0.82)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><g transform="translate(83 89) scale(1.08)" ><rect x="-18" y="-26" width="36" height="28" rx="0" fill="#fbdf9f"/><rect x="-14" y="-16" width="10" height="12" rx="0" fill="#a64c32"/><rect x="3" y="-15" width="10" height="16" rx="0" fill="#573f36"/><rect x="8" y="-43" width="6" height="15" rx="0" fill="#b85d39"/><path d="M-25 -22L-3 -43 24 -23 21 -20H-22Z" fill="#c85436" stroke="none" stroke-width="1" /><path d="M-26 -22L-3 -43 3 -39 -16 -23Z" fill="#fa9c49" stroke="none" stroke-width="1" /><circle cx="0" cy="-29" r="3" fill="#ffeca0"/><path d="M12 -45C19 -51 7 -53 15 -58" fill="none" stroke="#fff9dc" stroke-width="3.8" /></g><g transform="translate(44 94) scale(0.71)" ><path d="M-2 1 L-2 -13 -10 -24 -7 -24 -1 -18 1 -32 3 -17 12 -23 3 -12 3 1Z" fill="#715336" stroke="none" stroke-width="1" /><circle cx="10" cy="-24" r="11" fill="#b95348"/><circle cx="-9" cy="-24" r="11" fill="#ed8b72"/><circle cx="0" cy="-31" r="13" fill="#ed8b72"/><circle cx="8" cy="-29" r="8" fill="#ed8b72"/><circle cx="-11" cy="-28" r="8" fill="#ffb99d"/><circle cx="-5" cy="-36" r="8" fill="#ffb99d"/><circle cx="4" cy="-36" r="6" fill="#ffb99d"/><path d="M-6 -20L-2 -16 4 -23" fill="none" stroke="#b95348" stroke-width="1.8" /></g><g transform="translate(136 99) scale(0.8)" ><path d="M-2 1 L-2 -13 -10 -24 -7 -24 -1 -18 1 -32 3 -17 12 -23 3 -12 3 1Z" fill="#715336" stroke="none" stroke-width="1" /><circle cx="10" cy="-24" r="11" fill="#b95348"/><circle cx="-9" cy="-24" r="11" fill="#ed8b72"/><circle cx="0" cy="-31" r="13" fill="#ed8b72"/><circle cx="8" cy="-29" r="8" fill="#ed8b72"/><circle cx="-11" cy="-28" r="8" fill="#ffb99d"/><circle cx="-5" cy="-36" r="8" fill="#ffb99d"/><circle cx="4" cy="-36" r="6" fill="#ffb99d"/><path d="M-6 -20L-2 -16 4 -23" fill="none" stroke="#b95348" stroke-width="1.8" /></g><path d="M88 90 Q101 99 84 111" fill="none" stroke="#f8dd9b" stroke-width="7" /><g transform="translate(59 105) scale(0.51)" ><path d="M0 2L-3 -18 3 -4 7 -26 8 -6 17 -19 14 1Z" fill="#527440" stroke="none" stroke-width="1" /><path d="M3 1L-5 -22M7 2L10 -24M9 -1L18 -15" fill="none" stroke="#d0ba53" stroke-width="1.5" /><path d="M-4 -19l-2 -6M10 -22l1 -6M17 -13l3 -5" fill="none" stroke="#a65d32" stroke-width="3.5" /></g><g class="detail"><ellipse cx="25" cy="99" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="119" cy="113" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="151" cy="103" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="31" cy="102" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="152" cy="101" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="128" cy="116" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="50" cy="111" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="96" cy="118" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="90" cy="117" rx="4" ry="1.9500000000000002" fill="#b9915b"/></g></svg><span class="landtag"><i></i>暖巢岛<small>灰雀</small></span></button><button type="button" class="island" data-code="EX-LA" data-name="望星岛" style="--x:61%;--y:28%;--mx:83%;--my:17.4%;" aria-label="望星岛 · 戴胜导师 EX-LA"><span class="wake"></span><svg class="land" aria-hidden="true" viewBox="0 0 180 137" stroke-linecap="round" stroke-linejoin="round"><path d="M166.2 85.5Q168.5 92.0 167.2 98.7Q165.9 105.3 152.1 109.3Q138.4 113.2 126.5 117.5Q114.5 121.8 98.7 120.3Q82.9 118.7 66.7 118.8Q50.6 118.9 43.6 113.1Q36.6 107.3 31.2 102.4Q25.8 97.4 18.0 91.3Q10.2 85.3 20.9 80.3Q31.6 75.3 43.5 71.8Q55.5 68.4 68.7 65.1Q81.9 61.7 96.2 64.4Q110.5 67.0 122.6 69.7Q134.7 72.4 149.3 75.7Q163.8 79.0 166.2 85.5Z" fill="#73ceba" stroke="none" stroke-width="0" transform="translate(-10.80 -5.04) scale(1.12)"/><path d="M166.2 85.5Q168.5 92.0 167.2 98.7Q165.9 105.3 152.1 109.3Q138.4 113.2 126.5 117.5Q114.5 121.8 98.7 120.3Q82.9 118.7 66.7 118.8Q50.6 118.9 43.6 113.1Q36.6 107.3 31.2 102.4Q25.8 97.4 18.0 91.3Q10.2 85.3 20.9 80.3Q31.6 75.3 43.5 71.8Q55.5 68.4 68.7 65.1Q81.9 61.7 96.2 64.4Q110.5 67.0 122.6 69.7Q134.7 72.4 149.3 75.7Q163.8 79.0 166.2 85.5Z" fill="none" stroke="#e0f5db" stroke-width="1.6" transform="translate(-6.30 -1.44) scale(1.07)"/><path d="M166.2 85.5Q168.5 92.0 167.2 98.7Q165.9 105.3 152.1 109.3Q138.4 113.2 126.5 117.5Q114.5 121.8 98.7 120.3Q82.9 118.7 66.7 118.8Q50.6 118.9 43.6 113.1Q36.6 107.3 31.2 102.4Q25.8 97.4 18.0 91.3Q10.2 85.3 20.9 80.3Q31.6 75.3 43.5 71.8Q55.5 68.4 68.7 65.1Q81.9 61.7 96.2 64.4Q110.5 67.0 122.6 69.7Q134.7 72.4 149.3 75.7Q163.8 79.0 166.2 85.5Z" fill="#3d8c84" stroke="none" stroke-width="0" transform="translate(-0.90 4.08) scale(1.01)"/><path d="M166.2 85.5Q168.5 92.0 167.2 98.7Q165.9 105.3 152.1 109.3Q138.4 113.2 126.5 117.5Q114.5 121.8 98.7 120.3Q82.9 118.7 66.7 118.8Q50.6 118.9 43.6 113.1Q36.6 107.3 31.2 102.4Q25.8 97.4 18.0 91.3Q10.2 85.3 20.9 80.3Q31.6 75.3 43.5 71.8Q55.5 68.4 68.7 65.1Q81.9 61.7 96.2 64.4Q110.5 67.0 122.6 69.7Q134.7 72.4 149.3 75.7Q163.8 79.0 166.2 85.5Z" fill="#dea45c" stroke="none" stroke-width="0" transform="translate(-0.90 0.08) scale(1.01)"/><path d="M166.2 85.5Q168.5 92.0 167.2 98.7Q165.9 105.3 152.1 109.3Q138.4 113.2 126.5 117.5Q114.5 121.8 98.7 120.3Q82.9 118.7 66.7 118.8Q50.6 118.9 43.6 113.1Q36.6 107.3 31.2 102.4Q25.8 97.4 18.0 91.3Q10.2 85.3 20.9 80.3Q31.6 75.3 43.5 71.8Q55.5 68.4 68.7 65.1Q81.9 61.7 96.2 64.4Q110.5 67.0 122.6 69.7Q134.7 72.4 149.3 75.7Q163.8 79.0 166.2 85.5Z" fill="#ffdfa0" stroke="none" stroke-width="0" transform="translate(0.00 -2.00) scale(1)"/><path d="M166.2 85.5Q168.5 92.0 167.2 98.7Q165.9 105.3 152.1 109.3Q138.4 113.2 126.5 117.5Q114.5 121.8 98.7 120.3Q82.9 118.7 66.7 118.8Q50.6 118.9 43.6 113.1Q36.6 107.3 31.2 102.4Q25.8 97.4 18.0 91.3Q10.2 85.3 20.9 80.3Q31.6 75.3 43.5 71.8Q55.5 68.4 68.7 65.1Q81.9 61.7 96.2 64.4Q110.5 67.0 122.6 69.7Q134.7 72.4 149.3 75.7Q163.8 79.0 166.2 85.5Z" fill="#628b4d" stroke="none" stroke-width="0" transform="translate(9.00 3.20) scale(0.9)"/><path d="M166.2 85.5Q168.5 92.0 167.2 98.7Q165.9 105.3 152.1 109.3Q138.4 113.2 126.5 117.5Q114.5 121.8 98.7 120.3Q82.9 118.7 66.7 118.8Q50.6 118.9 43.6 113.1Q36.6 107.3 31.2 102.4Q25.8 97.4 18.0 91.3Q10.2 85.3 20.9 80.3Q31.6 75.3 43.5 71.8Q55.5 68.4 68.7 65.1Q81.9 61.7 96.2 64.4Q110.5 67.0 122.6 69.7Q134.7 72.4 149.3 75.7Q163.8 79.0 166.2 85.5Z" fill="#bbbf86" stroke="none" stroke-width="0" transform="translate(10.80 2.04) scale(0.88)"/><g transform="translate(0 0) scale(1)" class="detail"><path d="M166.2 85.5Q168.5 92.0 167.2 98.7Q165.9 105.3 152.1 109.3Q138.4 113.2 126.5 117.5Q114.5 121.8 98.7 120.3Q82.9 118.7 66.7 118.8Q50.6 118.9 43.6 113.1Q36.6 107.3 31.2 102.4Q25.8 97.4 18.0 91.3Q10.2 85.3 20.9 80.3Q31.6 75.3 43.5 71.8Q55.5 68.4 68.7 65.1Q81.9 61.7 96.2 64.4Q110.5 67.0 122.6 69.7Q134.7 72.4 149.3 75.7Q163.8 79.0 166.2 85.5Z" fill="none" stroke="#c2f5e4" stroke-width="1" transform="translate(-13.50 -3.80) scale(1.15)"/></g><g transform="translate(112 84) scale(0.779 0.549)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#5c8270" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#9cab77" stroke="none" stroke-width="1" /></g><g transform="translate(47 90) scale(0.79)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><g transform="translate(133 92) scale(0.59)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><g transform="translate(89 89) scale(1.12)" ><rect x="-23" y="-26" width="46" height="28" rx="0" fill="#fff0c6"/><rect x="6" y="-24" width="15" height="25" rx="0" fill="#e0b56c"/><rect x="-7" y="-15" width="14" height="16" rx="6" fill="#394b5f"/><rect x="-25" y="-3" width="51" height="5" rx="0" fill="#685543"/><path d="M-25 -24A25 25 0 0 1 25 -24Z" fill="#36748b" stroke="none" stroke-width="1" /><path d="M-23 -24 Q-21 -46 0 -48Q-10 -39 -8 -24Z" fill="#84bdba" stroke="none" stroke-width="1" /><path d="M4 -37L29 -56" fill="none" stroke="#6a422f" stroke-width="9" /><path d="M4 -38L29 -57" fill="none" stroke="#e19940" stroke-width="5" /><path d="M26 -61L33 -52" fill="none" stroke="#523d37" stroke-width="4" /><path d="M-27 -24H27" fill="none" stroke="#b25931" stroke-width="4" /></g><g transform="translate(121 98) scale(0.42)" ><path d="M-2 1 L-2 -13 -10 -24 -7 -24 -1 -18 1 -32 3 -17 12 -23 3 -12 3 1Z" fill="#715336" stroke="none" stroke-width="1" /><circle cx="10" cy="-24" r="11" fill="#4e8248"/><circle cx="-9" cy="-24" r="11" fill="#85a73d"/><circle cx="0" cy="-31" r="13" fill="#85a73d"/><circle cx="8" cy="-29" r="8" fill="#85a73d"/><circle cx="-11" cy="-28" r="8" fill="#c2cf6b"/><circle cx="-5" cy="-36" r="8" fill="#c2cf6b"/><circle cx="4" cy="-36" r="6" fill="#c2cf6b"/><path d="M-6 -20L-2 -16 4 -23" fill="none" stroke="#4e8248" stroke-width="1.8" /></g><path d="M80 104H111 M88 109H100" fill="none" stroke="#e5cf8d" stroke-width="3" /><circle cx="54" cy="35" r="3" fill="#fff6be"/><path d="M50 19V30 M44 25H56" fill="none" stroke="#fffcdc" stroke-width="2" /><g class="detail"><ellipse cx="107" cy="116" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="159" cy="98" rx="2" ry="0.65" fill="#b9915b"/><ellipse cx="25" cy="99" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="35" cy="104" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="128" cy="111" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="47" cy="110" rx="2" ry="0.65" fill="#b9915b"/><ellipse cx="21" cy="99" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="128" cy="110" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="99" cy="122" rx="4" ry="1.9500000000000002" fill="#b9915b"/></g></svg><span class="landtag"><i></i>望星岛<small>戴胜</small></span></button><button type="button" class="island" data-code="ST-CT" data-name="书塔岛" style="--x:59.8%;--y:75%;--mx:50%;--my:82%;" aria-label="书塔岛 · 林鸮导师 ST-CT"><span class="wake"></span><svg class="land" aria-hidden="true" viewBox="0 0 180 137" stroke-linecap="round" stroke-linejoin="round"><path d="M161.0 86.6Q170.6 92.0 162.0 97.6Q153.3 103.1 146.8 108.6Q140.3 114.0 126.3 116.6Q112.4 119.2 97.3 120.3Q82.2 121.4 67.2 119.6Q52.2 117.9 41.3 113.5Q30.5 109.1 27.7 103.3Q24.9 97.5 24.6 92.0Q24.2 86.5 26.6 80.5Q29.0 74.5 41.7 71.1Q54.4 67.7 68.5 66.0Q82.6 64.2 98.8 62.9Q115.1 61.5 124.7 67.0Q134.4 72.5 142.9 76.9Q151.4 81.2 161.0 86.6Z" fill="#73ceba" stroke="none" stroke-width="0" transform="translate(-10.80 -5.04) scale(1.12)"/><path d="M161.0 86.6Q170.6 92.0 162.0 97.6Q153.3 103.1 146.8 108.6Q140.3 114.0 126.3 116.6Q112.4 119.2 97.3 120.3Q82.2 121.4 67.2 119.6Q52.2 117.9 41.3 113.5Q30.5 109.1 27.7 103.3Q24.9 97.5 24.6 92.0Q24.2 86.5 26.6 80.5Q29.0 74.5 41.7 71.1Q54.4 67.7 68.5 66.0Q82.6 64.2 98.8 62.9Q115.1 61.5 124.7 67.0Q134.4 72.5 142.9 76.9Q151.4 81.2 161.0 86.6Z" fill="none" stroke="#e0f5db" stroke-width="1.6" transform="translate(-6.30 -1.44) scale(1.07)"/><path d="M161.0 86.6Q170.6 92.0 162.0 97.6Q153.3 103.1 146.8 108.6Q140.3 114.0 126.3 116.6Q112.4 119.2 97.3 120.3Q82.2 121.4 67.2 119.6Q52.2 117.9 41.3 113.5Q30.5 109.1 27.7 103.3Q24.9 97.5 24.6 92.0Q24.2 86.5 26.6 80.5Q29.0 74.5 41.7 71.1Q54.4 67.7 68.5 66.0Q82.6 64.2 98.8 62.9Q115.1 61.5 124.7 67.0Q134.4 72.5 142.9 76.9Q151.4 81.2 161.0 86.6Z" fill="#3d8c84" stroke="none" stroke-width="0" transform="translate(-0.90 4.08) scale(1.01)"/><path d="M161.0 86.6Q170.6 92.0 162.0 97.6Q153.3 103.1 146.8 108.6Q140.3 114.0 126.3 116.6Q112.4 119.2 97.3 120.3Q82.2 121.4 67.2 119.6Q52.2 117.9 41.3 113.5Q30.5 109.1 27.7 103.3Q24.9 97.5 24.6 92.0Q24.2 86.5 26.6 80.5Q29.0 74.5 41.7 71.1Q54.4 67.7 68.5 66.0Q82.6 64.2 98.8 62.9Q115.1 61.5 124.7 67.0Q134.4 72.5 142.9 76.9Q151.4 81.2 161.0 86.6Z" fill="#dea45c" stroke="none" stroke-width="0" transform="translate(-0.90 0.08) scale(1.01)"/><path d="M161.0 86.6Q170.6 92.0 162.0 97.6Q153.3 103.1 146.8 108.6Q140.3 114.0 126.3 116.6Q112.4 119.2 97.3 120.3Q82.2 121.4 67.2 119.6Q52.2 117.9 41.3 113.5Q30.5 109.1 27.7 103.3Q24.9 97.5 24.6 92.0Q24.2 86.5 26.6 80.5Q29.0 74.5 41.7 71.1Q54.4 67.7 68.5 66.0Q82.6 64.2 98.8 62.9Q115.1 61.5 124.7 67.0Q134.4 72.5 142.9 76.9Q151.4 81.2 161.0 86.6Z" fill="#ffdfa0" stroke="none" stroke-width="0" transform="translate(0.00 -2.00) scale(1)"/><path d="M161.0 86.6Q170.6 92.0 162.0 97.6Q153.3 103.1 146.8 108.6Q140.3 114.0 126.3 116.6Q112.4 119.2 97.3 120.3Q82.2 121.4 67.2 119.6Q52.2 117.9 41.3 113.5Q30.5 109.1 27.7 103.3Q24.9 97.5 24.6 92.0Q24.2 86.5 26.6 80.5Q29.0 74.5 41.7 71.1Q54.4 67.7 68.5 66.0Q82.6 64.2 98.8 62.9Q115.1 61.5 124.7 67.0Q134.4 72.5 142.9 76.9Q151.4 81.2 161.0 86.6Z" fill="#628b4d" stroke="none" stroke-width="0" transform="translate(9.00 3.20) scale(0.9)"/><path d="M161.0 86.6Q170.6 92.0 162.0 97.6Q153.3 103.1 146.8 108.6Q140.3 114.0 126.3 116.6Q112.4 119.2 97.3 120.3Q82.2 121.4 67.2 119.6Q52.2 117.9 41.3 113.5Q30.5 109.1 27.7 103.3Q24.9 97.5 24.6 92.0Q24.2 86.5 26.6 80.5Q29.0 74.5 41.7 71.1Q54.4 67.7 68.5 66.0Q82.6 64.2 98.8 62.9Q115.1 61.5 124.7 67.0Q134.4 72.5 142.9 76.9Q151.4 81.2 161.0 86.6Z" fill="#c7ca68" stroke="none" stroke-width="0" transform="translate(10.80 2.04) scale(0.88)"/><g transform="translate(0 0) scale(1)" class="detail"><path d="M161.0 86.6Q170.6 92.0 162.0 97.6Q153.3 103.1 146.8 108.6Q140.3 114.0 126.3 116.6Q112.4 119.2 97.3 120.3Q82.2 121.4 67.2 119.6Q52.2 117.9 41.3 113.5Q30.5 109.1 27.7 103.3Q24.9 97.5 24.6 92.0Q24.2 86.5 26.6 80.5Q29.0 74.5 41.7 71.1Q54.4 67.7 68.5 66.0Q82.6 64.2 98.8 62.9Q115.1 61.5 124.7 67.0Q134.4 72.5 142.9 76.9Q151.4 81.2 161.0 86.6Z" fill="none" stroke="#c2f5e4" stroke-width="1" transform="translate(-13.50 -3.80) scale(1.15)"/></g><g transform="translate(69 82) scale(0.895 0.561)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#517452" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#87b572" stroke="none" stroke-width="1" /></g><g transform="translate(42 92) scale(0.74)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><g transform="translate(130 87) scale(0.84)" ><path d="M-2 1 L-2 -13 -10 -24 -7 -24 -1 -18 1 -32 3 -17 12 -23 3 -12 3 1Z" fill="#715336" stroke="none" stroke-width="1" /><circle cx="10" cy="-24" r="11" fill="#4e8248"/><circle cx="-9" cy="-24" r="11" fill="#85a73d"/><circle cx="0" cy="-31" r="13" fill="#85a73d"/><circle cx="8" cy="-29" r="8" fill="#85a73d"/><circle cx="-11" cy="-28" r="8" fill="#c2cf6b"/><circle cx="-5" cy="-36" r="8" fill="#c2cf6b"/><circle cx="4" cy="-36" r="6" fill="#c2cf6b"/><path d="M-6 -20L-2 -16 4 -23" fill="none" stroke="#4e8248" stroke-width="1.8" /></g><g transform="translate(88 95) scale(0.95)" ><ellipse cx="0" cy="0" rx="28" ry="5" fill="#527042"/><rect x="-22" y="-3" width="44" height="5" rx="0" fill="#783a2b"/><rect x="-24.0" y="-22" width="48" height="20" rx="0" fill="#ad492c"/><rect x="-22.0" y="-20" width="44" height="15" rx="0" fill="#ffd789"/><rect x="-14.7" y="-18" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="-2.7" y="-18" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="9.3" y="-18" width="5.4" height="13" rx="0" fill="#39474b"/><path d="M-27.0 -3H27.0" fill="none" stroke="#af422d" stroke-width="3" /><g transform="translate(0 -21) scale(0.8375)" ><path d="M-40 2 Q-12 -1 0 -19 Q12 -1 40 2 L35 6 L-35 6Z" fill="#2c5b60" stroke="none" stroke-width="1" /><path d="M0 -19 Q-5 -5 -11 2 L-40 2 Q-12 -1 0 -19Z" fill="#51877a" stroke="none" stroke-width="1" /><path d="M-41 0 Q-34 5 0 4 Q34 5 41 0" fill="none" stroke="#163e42" stroke-width="2.3" /><path d="M-36 6 L36 6" fill="none" stroke="#f2b95d" stroke-width="2" /></g><rect x="-19.0" y="-44" width="38" height="20" rx="0" fill="#ad492c"/><rect x="-17.0" y="-42" width="34" height="15" rx="0" fill="#ffd789"/><rect x="-12.2" y="-40" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="-2.7" y="-40" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="6.8" y="-40" width="5.4" height="13" rx="0" fill="#39474b"/><path d="M-22.0 -25H22.0" fill="none" stroke="#af422d" stroke-width="3" /><g transform="translate(0 -43) scale(0.7125)" ><path d="M-40 2 Q-12 -1 0 -19 Q12 -1 40 2 L35 6 L-35 6Z" fill="#2c5b60" stroke="none" stroke-width="1" /><path d="M0 -19 Q-5 -5 -11 2 L-40 2 Q-12 -1 0 -19Z" fill="#51877a" stroke="none" stroke-width="1" /><path d="M-41 0 Q-34 5 0 4 Q34 5 41 0" fill="none" stroke="#163e42" stroke-width="2.3" /><path d="M-36 6 L36 6" fill="none" stroke="#f2b95d" stroke-width="2" /></g><rect x="-13.5" y="-66" width="27" height="20" rx="0" fill="#ad492c"/><rect x="-11.5" y="-64" width="23" height="15" rx="0" fill="#ffd789"/><rect x="-9.45" y="-62" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="-2.7" y="-62" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="4.05" y="-62" width="5.4" height="13" rx="0" fill="#39474b"/><path d="M-16.5 -47H16.5" fill="none" stroke="#af422d" stroke-width="3" /><g transform="translate(0 -65) scale(0.575)" ><path d="M-40 2 Q-12 -1 0 -19 Q12 -1 40 2 L35 6 L-35 6Z" fill="#2c5b60" stroke="none" stroke-width="1" /><path d="M0 -19 Q-5 -5 -11 2 L-40 2 Q-12 -1 0 -19Z" fill="#51877a" stroke="none" stroke-width="1" /><path d="M-41 0 Q-34 5 0 4 Q34 5 41 0" fill="none" stroke="#163e42" stroke-width="2.3" /><path d="M-36 6 L36 6" fill="none" stroke="#f2b95d" stroke-width="2" /></g><rect x="-1.4" y="-81" width="2.8" height="10" rx="0" fill="#775338"/><circle cx="0" cy="-80" r="2.4" fill="#ffda72"/></g><g transform="translate(114 103) scale(0.5)" ><path d="M-2 1 L-2 -13 -10 -24 -7 -24 -1 -18 1 -32 3 -17 12 -23 3 -12 3 1Z" fill="#715336" stroke="none" stroke-width="1" /><circle cx="10" cy="-24" r="11" fill="#4e8248"/><circle cx="-9" cy="-24" r="11" fill="#85a73d"/><circle cx="0" cy="-31" r="13" fill="#85a73d"/><circle cx="8" cy="-29" r="8" fill="#85a73d"/><circle cx="-11" cy="-28" r="8" fill="#c2cf6b"/><circle cx="-5" cy="-36" r="8" fill="#c2cf6b"/><circle cx="4" cy="-36" r="6" fill="#c2cf6b"/><path d="M-6 -20L-2 -16 4 -23" fill="none" stroke="#4e8248" stroke-width="1.8" /></g><g transform="translate(56 103) scale(0.43)" ><path d="M-26 1H14L19 -5H-21Z" fill="#9b7040" stroke="none" stroke-width="1" /><rect x="-17" y="-15" width="26" height="11" rx="0" fill="#d79350"/><rect x="-21" y="-29" width="36" height="14" rx="0" fill="#f6d788"/><rect x="-28" y="-42" width="37" height="15" rx="0" fill="#c2603d"/><path d="M-15 -10H3M-16 -21H10M-20 -36H1" fill="none" stroke="#f7e6bd" stroke-width="2" /></g><g class="detail"><ellipse cx="55" cy="117" rx="3" ry="1.3" fill="#fff0b4"/><ellipse cx="138" cy="112" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="98" cy="116" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="87" cy="116" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="155" cy="101" rx="2" ry="0.65" fill="#b9915b"/><ellipse cx="147" cy="105" rx="2" ry="0.65" fill="#b9915b"/><ellipse cx="41" cy="106" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="131" cy="109" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="157" cy="104" rx="4" ry="1.9500000000000002" fill="#b9915b"/></g></svg><span class="landtag"><i></i>书塔岛<small>林鸮</small></span></button><button type="button" class="island" data-code="FR-CD" data-name="风帆岛" style="--x:83.8%;--y:68%;--mx:83%;--my:82%;" aria-label="风帆岛 · 犀鸟导师 FR-CD"><span class="wake"></span><svg class="land" aria-hidden="true" viewBox="0 0 180 137" stroke-linecap="round" stroke-linejoin="round"><path d="M154.4 86.6Q157.6 92.0 159.1 98.2Q160.6 104.4 150.6 109.3Q140.6 114.2 127.6 118.0Q114.5 121.8 98.7 120.1Q83.0 118.5 67.3 118.3Q51.7 118.2 42.6 113.2Q33.6 108.2 28.2 102.9Q22.8 97.6 24.4 92.1Q26.1 86.6 25.6 80.0Q25.2 73.4 40.7 71.1Q56.2 68.9 69.5 67.0Q82.9 65.2 97.2 65.5Q111.6 65.7 122.8 69.2Q134.0 72.7 142.6 77.0Q151.2 81.2 154.4 86.6Z" fill="#73ceba" stroke="none" stroke-width="0" transform="translate(-10.80 -5.04) scale(1.12)"/><path d="M154.4 86.6Q157.6 92.0 159.1 98.2Q160.6 104.4 150.6 109.3Q140.6 114.2 127.6 118.0Q114.5 121.8 98.7 120.1Q83.0 118.5 67.3 118.3Q51.7 118.2 42.6 113.2Q33.6 108.2 28.2 102.9Q22.8 97.6 24.4 92.1Q26.1 86.6 25.6 80.0Q25.2 73.4 40.7 71.1Q56.2 68.9 69.5 67.0Q82.9 65.2 97.2 65.5Q111.6 65.7 122.8 69.2Q134.0 72.7 142.6 77.0Q151.2 81.2 154.4 86.6Z" fill="none" stroke="#e0f5db" stroke-width="1.6" transform="translate(-6.30 -1.44) scale(1.07)"/><path d="M154.4 86.6Q157.6 92.0 159.1 98.2Q160.6 104.4 150.6 109.3Q140.6 114.2 127.6 118.0Q114.5 121.8 98.7 120.1Q83.0 118.5 67.3 118.3Q51.7 118.2 42.6 113.2Q33.6 108.2 28.2 102.9Q22.8 97.6 24.4 92.1Q26.1 86.6 25.6 80.0Q25.2 73.4 40.7 71.1Q56.2 68.9 69.5 67.0Q82.9 65.2 97.2 65.5Q111.6 65.7 122.8 69.2Q134.0 72.7 142.6 77.0Q151.2 81.2 154.4 86.6Z" fill="#3d8c84" stroke="none" stroke-width="0" transform="translate(-0.90 4.08) scale(1.01)"/><path d="M154.4 86.6Q157.6 92.0 159.1 98.2Q160.6 104.4 150.6 109.3Q140.6 114.2 127.6 118.0Q114.5 121.8 98.7 120.1Q83.0 118.5 67.3 118.3Q51.7 118.2 42.6 113.2Q33.6 108.2 28.2 102.9Q22.8 97.6 24.4 92.1Q26.1 86.6 25.6 80.0Q25.2 73.4 40.7 71.1Q56.2 68.9 69.5 67.0Q82.9 65.2 97.2 65.5Q111.6 65.7 122.8 69.2Q134.0 72.7 142.6 77.0Q151.2 81.2 154.4 86.6Z" fill="#dea45c" stroke="none" stroke-width="0" transform="translate(-0.90 0.08) scale(1.01)"/><path d="M154.4 86.6Q157.6 92.0 159.1 98.2Q160.6 104.4 150.6 109.3Q140.6 114.2 127.6 118.0Q114.5 121.8 98.7 120.1Q83.0 118.5 67.3 118.3Q51.7 118.2 42.6 113.2Q33.6 108.2 28.2 102.9Q22.8 97.6 24.4 92.1Q26.1 86.6 25.6 80.0Q25.2 73.4 40.7 71.1Q56.2 68.9 69.5 67.0Q82.9 65.2 97.2 65.5Q111.6 65.7 122.8 69.2Q134.0 72.7 142.6 77.0Q151.2 81.2 154.4 86.6Z" fill="#ffdfa0" stroke="none" stroke-width="0" transform="translate(0.00 -2.00) scale(1)"/><path d="M154.4 86.6Q157.6 92.0 159.1 98.2Q160.6 104.4 150.6 109.3Q140.6 114.2 127.6 118.0Q114.5 121.8 98.7 120.1Q83.0 118.5 67.3 118.3Q51.7 118.2 42.6 113.2Q33.6 108.2 28.2 102.9Q22.8 97.6 24.4 92.1Q26.1 86.6 25.6 80.0Q25.2 73.4 40.7 71.1Q56.2 68.9 69.5 67.0Q82.9 65.2 97.2 65.5Q111.6 65.7 122.8 69.2Q134.0 72.7 142.6 77.0Q151.2 81.2 154.4 86.6Z" fill="#628b4d" stroke="none" stroke-width="0" transform="translate(9.00 3.20) scale(0.9)"/><path d="M154.4 86.6Q157.6 92.0 159.1 98.2Q160.6 104.4 150.6 109.3Q140.6 114.2 127.6 118.0Q114.5 121.8 98.7 120.1Q83.0 118.5 67.3 118.3Q51.7 118.2 42.6 113.2Q33.6 108.2 28.2 102.9Q22.8 97.6 24.4 92.1Q26.1 86.6 25.6 80.0Q25.2 73.4 40.7 71.1Q56.2 68.9 69.5 67.0Q82.9 65.2 97.2 65.5Q111.6 65.7 122.8 69.2Q134.0 72.7 142.6 77.0Q151.2 81.2 154.4 86.6Z" fill="#dbb36a" stroke="none" stroke-width="0" transform="translate(10.80 2.04) scale(0.88)"/><g transform="translate(0 0) scale(1)" class="detail"><path d="M154.4 86.6Q157.6 92.0 159.1 98.2Q160.6 104.4 150.6 109.3Q140.6 114.2 127.6 118.0Q114.5 121.8 98.7 120.1Q83.0 118.5 67.3 118.3Q51.7 118.2 42.6 113.2Q33.6 108.2 28.2 102.9Q22.8 97.6 24.4 92.1Q26.1 86.6 25.6 80.0Q25.2 73.4 40.7 71.1Q56.2 68.9 69.5 67.0Q82.9 65.2 97.2 65.5Q111.6 65.7 122.8 69.2Q134.0 72.7 142.6 77.0Q151.2 81.2 154.4 86.6Z" fill="none" stroke="#c2f5e4" stroke-width="1" transform="translate(-13.50 -3.80) scale(1.15)"/></g><g transform="translate(61 82) scale(0.74)" ><rect x="-18" y="-26" width="36" height="28" rx="0" fill="#fbdf9f"/><rect x="-14" y="-16" width="10" height="12" rx="0" fill="#a64c32"/><rect x="3" y="-15" width="10" height="16" rx="0" fill="#573f36"/><rect x="8" y="-43" width="6" height="15" rx="0" fill="#b85d39"/><path d="M-25 -22L-3 -43 24 -23 21 -20H-22Z" fill="#c85436" stroke="none" stroke-width="1" /><path d="M-26 -22L-3 -43 3 -39 -16 -23Z" fill="#fa9c49" stroke="none" stroke-width="1" /><circle cx="0" cy="-29" r="3" fill="#ffeca0"/><path d="M12 -45C19 -51 7 -53 15 -58" fill="none" stroke="#fff9dc" stroke-width="3.8" /></g><g transform="translate(87 80) scale(0.72)" ><rect x="-18" y="-26" width="36" height="28" rx="0" fill="#fbdf9f"/><rect x="-14" y="-16" width="10" height="12" rx="0" fill="#a64c32"/><rect x="3" y="-15" width="10" height="16" rx="0" fill="#573f36"/><rect x="8" y="-43" width="6" height="15" rx="0" fill="#b85d39"/><path d="M-25 -22L-3 -43 24 -23 21 -20H-22Z" fill="#c85436" stroke="none" stroke-width="1" /><path d="M-26 -22L-3 -43 3 -39 -16 -23Z" fill="#fa9c49" stroke="none" stroke-width="1" /><circle cx="0" cy="-29" r="3" fill="#ffeca0"/><path d="M12 -45C19 -51 7 -53 15 -58" fill="none" stroke="#fff9dc" stroke-width="3.8" /></g><g transform="translate(134 88) scale(0.59)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><path d="M64 88H140L147 99H68Z" fill="#9f6742" stroke="none" stroke-width="1" /><rect x="70" y="89" width="7" height="9" rx="0" fill="#dda560"/><rect x="79" y="89" width="7" height="9" rx="0" fill="#dda560"/><rect x="88" y="89" width="7" height="9" rx="0" fill="#dda560"/><rect x="97" y="89" width="7" height="9" rx="0" fill="#dda560"/><rect x="106" y="89" width="7" height="9" rx="0" fill="#dda560"/><rect x="115" y="89" width="7" height="9" rx="0" fill="#dda560"/><rect x="124" y="89" width="7" height="9" rx="0" fill="#dda560"/><rect x="133" y="89" width="7" height="9" rx="0" fill="#dda560"/><g transform="translate(107 109) scale(1.15)" ><path d="M-27 -6L27 -6 17 3 -17 3Z" fill="#6b4141" stroke="none" stroke-width="1" /><path d="M-26 -6H26" fill="none" stroke="#eda84f" stroke-width="3" /><rect x="-1" y="-52" width="2" height="49" rx="0" fill="#6f4434"/><path d="M-3 -46L-4 -11 -22 -10Q-13 -22 -3 -46Z" fill="#fff7d2" stroke="none" stroke-width="1" /><path d="M2 -43Q18 -31 23 -11L3 -12Z" fill="#d9613c" stroke="none" stroke-width="1" /><path d="M4 -38Q12 -30 15 -25L4 -25Z" fill="#ffbd67" stroke="none" stroke-width="1" /><path d="M1 -52H-13L0 -46Z" fill="#b43428" stroke="none" stroke-width="1" /></g><g transform="translate(55 106) scale(0.58)" ><path d="M-27 -6L27 -6 17 3 -17 3Z" fill="#6b4141" stroke="none" stroke-width="1" /><path d="M-26 -6H26" fill="none" stroke="#eda84f" stroke-width="3" /><rect x="-1" y="-52" width="2" height="49" rx="0" fill="#6f4434"/><path d="M-3 -46L-4 -11 -22 -10Q-13 -22 -3 -46Z" fill="#fff7d2" stroke="none" stroke-width="1" /><path d="M2 -43Q18 -31 23 -11L3 -12Z" fill="#d9613c" stroke="none" stroke-width="1" /><path d="M4 -38Q12 -30 15 -25L4 -25Z" fill="#ffbd67" stroke="none" stroke-width="1" /><path d="M1 -52H-13L0 -46Z" fill="#b43428" stroke="none" stroke-width="1" /></g><g class="detail"><ellipse cx="100" cy="116" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="83" cy="117" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="138" cy="108" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="149" cy="102" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="95" cy="117" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="141" cy="105" rx="2" ry="0.65" fill="#b9915b"/><ellipse cx="133" cy="108" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="98" cy="116" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="97" cy="117" rx="4" ry="1.9500000000000002" fill="#b9915b"/></g></svg><span class="landtag"><i></i>风帆岛<small>犀鸟</small></span></button><button type="button" class="island" data-code="OP-VL" data-name="远岚岛" style="--x:84%;--y:23%;--mx:73%;--my:50%;" aria-label="远岚岛 · 寿带导师 OP-VL"><span class="wake"></span><svg class="land" aria-hidden="true" viewBox="0 0 180 137" stroke-linecap="round" stroke-linejoin="round"><path d="M162.0 86.0Q165.2 92.0 165.2 98.6Q165.2 105.2 155.4 110.8Q145.7 116.4 130.1 119.1Q114.5 121.8 98.0 122.9Q81.5 123.9 67.9 120.2Q54.2 116.5 45.3 111.9Q36.4 107.4 29.0 102.6Q21.6 97.7 17.6 91.7Q13.5 85.6 19.8 79.6Q26.0 73.6 37.2 68.6Q48.5 63.6 65.8 64.8Q83.1 66.1 97.3 66.0Q111.4 66.0 124.7 68.5Q138.1 70.9 148.4 75.4Q158.8 79.9 162.0 86.0Z" fill="#73ceba" stroke="none" stroke-width="0" transform="translate(-10.80 -5.04) scale(1.12)"/><path d="M162.0 86.0Q165.2 92.0 165.2 98.6Q165.2 105.2 155.4 110.8Q145.7 116.4 130.1 119.1Q114.5 121.8 98.0 122.9Q81.5 123.9 67.9 120.2Q54.2 116.5 45.3 111.9Q36.4 107.4 29.0 102.6Q21.6 97.7 17.6 91.7Q13.5 85.6 19.8 79.6Q26.0 73.6 37.2 68.6Q48.5 63.6 65.8 64.8Q83.1 66.1 97.3 66.0Q111.4 66.0 124.7 68.5Q138.1 70.9 148.4 75.4Q158.8 79.9 162.0 86.0Z" fill="none" stroke="#e0f5db" stroke-width="1.6" transform="translate(-6.30 -1.44) scale(1.07)"/><path d="M162.0 86.0Q165.2 92.0 165.2 98.6Q165.2 105.2 155.4 110.8Q145.7 116.4 130.1 119.1Q114.5 121.8 98.0 122.9Q81.5 123.9 67.9 120.2Q54.2 116.5 45.3 111.9Q36.4 107.4 29.0 102.6Q21.6 97.7 17.6 91.7Q13.5 85.6 19.8 79.6Q26.0 73.6 37.2 68.6Q48.5 63.6 65.8 64.8Q83.1 66.1 97.3 66.0Q111.4 66.0 124.7 68.5Q138.1 70.9 148.4 75.4Q158.8 79.9 162.0 86.0Z" fill="#3d8c84" stroke="none" stroke-width="0" transform="translate(-0.90 4.08) scale(1.01)"/><path d="M162.0 86.0Q165.2 92.0 165.2 98.6Q165.2 105.2 155.4 110.8Q145.7 116.4 130.1 119.1Q114.5 121.8 98.0 122.9Q81.5 123.9 67.9 120.2Q54.2 116.5 45.3 111.9Q36.4 107.4 29.0 102.6Q21.6 97.7 17.6 91.7Q13.5 85.6 19.8 79.6Q26.0 73.6 37.2 68.6Q48.5 63.6 65.8 64.8Q83.1 66.1 97.3 66.0Q111.4 66.0 124.7 68.5Q138.1 70.9 148.4 75.4Q158.8 79.9 162.0 86.0Z" fill="#dea45c" stroke="none" stroke-width="0" transform="translate(-0.90 0.08) scale(1.01)"/><path d="M162.0 86.0Q165.2 92.0 165.2 98.6Q165.2 105.2 155.4 110.8Q145.7 116.4 130.1 119.1Q114.5 121.8 98.0 122.9Q81.5 123.9 67.9 120.2Q54.2 116.5 45.3 111.9Q36.4 107.4 29.0 102.6Q21.6 97.7 17.6 91.7Q13.5 85.6 19.8 79.6Q26.0 73.6 37.2 68.6Q48.5 63.6 65.8 64.8Q83.1 66.1 97.3 66.0Q111.4 66.0 124.7 68.5Q138.1 70.9 148.4 75.4Q158.8 79.9 162.0 86.0Z" fill="#ffdfa0" stroke="none" stroke-width="0" transform="translate(0.00 -2.00) scale(1)"/><path d="M162.0 86.0Q165.2 92.0 165.2 98.6Q165.2 105.2 155.4 110.8Q145.7 116.4 130.1 119.1Q114.5 121.8 98.0 122.9Q81.5 123.9 67.9 120.2Q54.2 116.5 45.3 111.9Q36.4 107.4 29.0 102.6Q21.6 97.7 17.6 91.7Q13.5 85.6 19.8 79.6Q26.0 73.6 37.2 68.6Q48.5 63.6 65.8 64.8Q83.1 66.1 97.3 66.0Q111.4 66.0 124.7 68.5Q138.1 70.9 148.4 75.4Q158.8 79.9 162.0 86.0Z" fill="#628b4d" stroke="none" stroke-width="0" transform="translate(9.00 3.20) scale(0.9)"/><path d="M162.0 86.0Q165.2 92.0 165.2 98.6Q165.2 105.2 155.4 110.8Q145.7 116.4 130.1 119.1Q114.5 121.8 98.0 122.9Q81.5 123.9 67.9 120.2Q54.2 116.5 45.3 111.9Q36.4 107.4 29.0 102.6Q21.6 97.7 17.6 91.7Q13.5 85.6 19.8 79.6Q26.0 73.6 37.2 68.6Q48.5 63.6 65.8 64.8Q83.1 66.1 97.3 66.0Q111.4 66.0 124.7 68.5Q138.1 70.9 148.4 75.4Q158.8 79.9 162.0 86.0Z" fill="#8dc192" stroke="none" stroke-width="0" transform="translate(10.80 2.04) scale(0.88)"/><g transform="translate(0 0) scale(1)" class="detail"><path d="M162.0 86.0Q165.2 92.0 165.2 98.6Q165.2 105.2 155.4 110.8Q145.7 116.4 130.1 119.1Q114.5 121.8 98.0 122.9Q81.5 123.9 67.9 120.2Q54.2 116.5 45.3 111.9Q36.4 107.4 29.0 102.6Q21.6 97.7 17.6 91.7Q13.5 85.6 19.8 79.6Q26.0 73.6 37.2 68.6Q48.5 63.6 65.8 64.8Q83.1 66.1 97.3 66.0Q111.4 66.0 124.7 68.5Q138.1 70.9 148.4 75.4Q158.8 79.9 162.0 86.0Z" fill="none" stroke="#c2f5e4" stroke-width="1" transform="translate(-13.50 -3.80) scale(1.15)"/></g><g transform="translate(95 88) scale(1.047 0.976)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#457862" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#8daf74" stroke="none" stroke-width="1" /><path d="M-15 -54 Q-5 -67 0 -82 L13 -54 L4 -62 -1 -53 -4 -63Z" fill="#f6edcc" stroke="none" stroke-width="1" /></g><g transform="translate(127 90) scale(0.756 0.646)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#477d64" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#7dae73" stroke="none" stroke-width="1" /></g><g transform="translate(63 92) scale(0.802 0.720)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#527961" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#8db477" stroke="none" stroke-width="1" /></g><path d="M84 64 Q90 81 74 105L97 107Q102 78 91 64Z" fill="#b9e6de" stroke="none" stroke-width="1" /><path d="M88 65 Q95 78 81 103" fill="none" stroke="#fcfaf2" stroke-width="3" /><ellipse cx="84" cy="104" rx="24" ry="4" fill="#77bcbc"/><g transform="translate(41 94) scale(0.51)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><g transform="translate(123 97) scale(0.76)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><g class="detail"><ellipse cx="19" cy="103" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="95" cy="117" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="87" cy="118" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="86" cy="122" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="131" cy="111" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="158" cy="100" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="68" cy="115" rx="3" ry="1.3" fill="#fff0b4"/><ellipse cx="41" cy="108" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="116" cy="115" rx="4" ry="1.9500000000000002" fill="#b9915b"/></g></svg><span class="landtag"><i></i>远岚岛<small>寿带</small></span></button><button type="button" class="island" data-code="PR-HP" data-name="鸣钟岛" style="--x:14%;--y:26%;--mx:17%;--my:17.4%;" aria-label="鸣钟岛 · 苍鹭导师 PR-HP"><span class="wake"></span><svg class="land" aria-hidden="true" viewBox="0 0 180 137" stroke-linecap="round" stroke-linejoin="round"><path d="M162.8 86.1Q168.2 92.0 161.8 97.8Q155.5 103.5 147.2 108.5Q138.9 113.4 127.0 117.9Q115.0 122.4 98.8 121.0Q82.7 119.5 68.1 118.2Q53.6 116.9 42.3 112.9Q31.1 108.9 25.9 103.4Q20.8 97.8 16.2 91.6Q11.5 85.4 21.4 80.3Q31.3 75.2 43.1 71.6Q54.9 68.0 68.8 66.1Q82.6 64.2 96.8 65.3Q111.0 66.4 124.3 68.8Q137.6 71.1 147.6 75.6Q157.5 80.1 162.8 86.1Z" fill="#73ceba" stroke="none" stroke-width="0" transform="translate(-10.80 -5.04) scale(1.12)"/><path d="M162.8 86.1Q168.2 92.0 161.8 97.8Q155.5 103.5 147.2 108.5Q138.9 113.4 127.0 117.9Q115.0 122.4 98.8 121.0Q82.7 119.5 68.1 118.2Q53.6 116.9 42.3 112.9Q31.1 108.9 25.9 103.4Q20.8 97.8 16.2 91.6Q11.5 85.4 21.4 80.3Q31.3 75.2 43.1 71.6Q54.9 68.0 68.8 66.1Q82.6 64.2 96.8 65.3Q111.0 66.4 124.3 68.8Q137.6 71.1 147.6 75.6Q157.5 80.1 162.8 86.1Z" fill="none" stroke="#e0f5db" stroke-width="1.6" transform="translate(-6.30 -1.44) scale(1.07)"/><path d="M162.8 86.1Q168.2 92.0 161.8 97.8Q155.5 103.5 147.2 108.5Q138.9 113.4 127.0 117.9Q115.0 122.4 98.8 121.0Q82.7 119.5 68.1 118.2Q53.6 116.9 42.3 112.9Q31.1 108.9 25.9 103.4Q20.8 97.8 16.2 91.6Q11.5 85.4 21.4 80.3Q31.3 75.2 43.1 71.6Q54.9 68.0 68.8 66.1Q82.6 64.2 96.8 65.3Q111.0 66.4 124.3 68.8Q137.6 71.1 147.6 75.6Q157.5 80.1 162.8 86.1Z" fill="#3d8c84" stroke="none" stroke-width="0" transform="translate(-0.90 4.08) scale(1.01)"/><path d="M162.8 86.1Q168.2 92.0 161.8 97.8Q155.5 103.5 147.2 108.5Q138.9 113.4 127.0 117.9Q115.0 122.4 98.8 121.0Q82.7 119.5 68.1 118.2Q53.6 116.9 42.3 112.9Q31.1 108.9 25.9 103.4Q20.8 97.8 16.2 91.6Q11.5 85.4 21.4 80.3Q31.3 75.2 43.1 71.6Q54.9 68.0 68.8 66.1Q82.6 64.2 96.8 65.3Q111.0 66.4 124.3 68.8Q137.6 71.1 147.6 75.6Q157.5 80.1 162.8 86.1Z" fill="#dea45c" stroke="none" stroke-width="0" transform="translate(-0.90 0.08) scale(1.01)"/><path d="M162.8 86.1Q168.2 92.0 161.8 97.8Q155.5 103.5 147.2 108.5Q138.9 113.4 127.0 117.9Q115.0 122.4 98.8 121.0Q82.7 119.5 68.1 118.2Q53.6 116.9 42.3 112.9Q31.1 108.9 25.9 103.4Q20.8 97.8 16.2 91.6Q11.5 85.4 21.4 80.3Q31.3 75.2 43.1 71.6Q54.9 68.0 68.8 66.1Q82.6 64.2 96.8 65.3Q111.0 66.4 124.3 68.8Q137.6 71.1 147.6 75.6Q157.5 80.1 162.8 86.1Z" fill="#ffdfa0" stroke="none" stroke-width="0" transform="translate(0.00 -2.00) scale(1)"/><path d="M162.8 86.1Q168.2 92.0 161.8 97.8Q155.5 103.5 147.2 108.5Q138.9 113.4 127.0 117.9Q115.0 122.4 98.8 121.0Q82.7 119.5 68.1 118.2Q53.6 116.9 42.3 112.9Q31.1 108.9 25.9 103.4Q20.8 97.8 16.2 91.6Q11.5 85.4 21.4 80.3Q31.3 75.2 43.1 71.6Q54.9 68.0 68.8 66.1Q82.6 64.2 96.8 65.3Q111.0 66.4 124.3 68.8Q137.6 71.1 147.6 75.6Q157.5 80.1 162.8 86.1Z" fill="#628b4d" stroke="none" stroke-width="0" transform="translate(9.00 3.20) scale(0.9)"/><path d="M162.8 86.1Q168.2 92.0 161.8 97.8Q155.5 103.5 147.2 108.5Q138.9 113.4 127.0 117.9Q115.0 122.4 98.8 121.0Q82.7 119.5 68.1 118.2Q53.6 116.9 42.3 112.9Q31.1 108.9 25.9 103.4Q20.8 97.8 16.2 91.6Q11.5 85.4 21.4 80.3Q31.3 75.2 43.1 71.6Q54.9 68.0 68.8 66.1Q82.6 64.2 96.8 65.3Q111.0 66.4 124.3 68.8Q137.6 71.1 147.6 75.6Q157.5 80.1 162.8 86.1Z" fill="#b1b66a" stroke="none" stroke-width="0" transform="translate(10.80 2.04) scale(0.88)"/><g transform="translate(0 0) scale(1)" class="detail"><path d="M162.8 86.1Q168.2 92.0 161.8 97.8Q155.5 103.5 147.2 108.5Q138.9 113.4 127.0 117.9Q115.0 122.4 98.8 121.0Q82.7 119.5 68.1 118.2Q53.6 116.9 42.3 112.9Q31.1 108.9 25.9 103.4Q20.8 97.8 16.2 91.6Q11.5 85.4 21.4 80.3Q31.3 75.2 43.1 71.6Q54.9 68.0 68.8 66.1Q82.6 64.2 96.8 65.3Q111.0 66.4 124.3 68.8Q137.6 71.1 147.6 75.6Q157.5 80.1 162.8 86.1Z" fill="none" stroke="#c2f5e4" stroke-width="1" transform="translate(-13.50 -3.80) scale(1.15)"/></g><g transform="translate(62 86) scale(0.814 0.634)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#667365" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#9eaa68" stroke="none" stroke-width="1" /></g><g transform="translate(110 87) scale(1.070 0.768)"><path d="M-43 1 Q-18 -37 -7 -73 Q-2 -88 4 -80 C15 -57 18 -40 43 1Z" fill="#777564" stroke="none" stroke-width="1" /><path d="M0 -82 Q-6 -52 -11 -46 L-6 -48 Q-13 -22 -28 -4 L-43 1 Q-18 -37 -7 -73 Q-3 -86 0 -82Z" fill="#bbaa79" stroke="none" stroke-width="1" /><path d="M-15 -54 Q-5 -67 0 -82 L13 -54 L4 -62 -1 -53 -4 -63Z" fill="#f6edcc" stroke="none" stroke-width="1" /></g><g transform="translate(134 94) scale(0.7)" ><rect x="-2" y="-25" width="4" height="26" rx="0" fill="#745032"/><path d="M0 -54 Q-6 -40 -13 -31 L-8 -32 -18 -18 L-12 -18 -21 -8 Q-6 -3 0 -7 Q9 -3 19 -9 L11 -19 15 -20 7 -33 11 -33Z" fill="#286451" stroke="none" stroke-width="1" /><path d="M0 -54 L-13 -31 -8 -32 -18 -18 -12 -18 -21 -8 -2 -11 3 -17 -5 -17 1 -29 -4 -28Z" fill="#76a14f" stroke="none" stroke-width="1" /></g><g transform="translate(87 92) scale(1.14)" ><ellipse cx="0" cy="0" rx="28" ry="5" fill="#527042"/><rect x="-22" y="-3" width="44" height="5" rx="0" fill="#783a2b"/><rect x="-24.0" y="-22" width="48" height="20" rx="0" fill="#ad492c"/><rect x="-22.0" y="-20" width="44" height="15" rx="0" fill="#ffd789"/><rect x="-14.7" y="-18" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="-2.7" y="-18" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="9.3" y="-18" width="5.4" height="13" rx="0" fill="#39474b"/><path d="M-27.0 -3H27.0" fill="none" stroke="#af422d" stroke-width="3" /><g transform="translate(0 -21) scale(0.8375)" ><path d="M-40 2 Q-12 -1 0 -19 Q12 -1 40 2 L35 6 L-35 6Z" fill="#ba4734" stroke="none" stroke-width="1" /><path d="M0 -19 Q-5 -5 -11 2 L-40 2 Q-12 -1 0 -19Z" fill="#51877a" stroke="none" stroke-width="1" /><path d="M-41 0 Q-34 5 0 4 Q34 5 41 0" fill="none" stroke="#163e42" stroke-width="2.3" /><path d="M-36 6 L36 6" fill="none" stroke="#f2b95d" stroke-width="2" /></g><rect x="-21.0" y="-44" width="42" height="20" rx="0" fill="#ad492c"/><rect x="-19.0" y="-42" width="38" height="15" rx="0" fill="#ffd789"/><rect x="-13.2" y="-40" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="-2.7" y="-40" width="5.4" height="13" rx="0" fill="#39474b"/><rect x="7.8" y="-40" width="5.4" height="13" rx="0" fill="#39474b"/><path d="M-24.0 -25H24.0" fill="none" stroke="#af422d" stroke-width="3" /><g transform="translate(0 -43) scale(0.7625)" ><path d="M-40 2 Q-12 -1 0 -19 Q12 -1 40 2 L35 6 L-35 6Z" fill="#ba4734" stroke="none" stroke-width="1" /><path d="M0 -19 Q-5 -5 -11 2 L-40 2 Q-12 -1 0 -19Z" fill="#51877a" stroke="none" stroke-width="1" /><path d="M-41 0 Q-34 5 0 4 Q34 5 41 0" fill="none" stroke="#163e42" stroke-width="2.3" /><path d="M-36 6 L36 6" fill="none" stroke="#f2b95d" stroke-width="2" /></g><rect x="-13" y="-23" width="26" height="21" rx="0" fill="#56363a"/><path d="M-10 -6 Q-7 -9 -7 -14 Q0 -26 7 -14 Q7 -9 10 -6Z" fill="#f8b945" stroke="none" stroke-width="1" /><path d="M-6 -9H6" fill="none" stroke="#ffe49b" stroke-width="2" /><circle cx="0" cy="-4" r="2" fill="#c1833e"/><rect x="-1.4" y="-62" width="2.8" height="10" rx="0" fill="#775338"/><circle cx="0" cy="-61" r="2.4" fill="#ffda72"/></g><g transform="translate(44 94) scale(0.65)" ><path d="M-2 1 L-2 -13 -10 -24 -7 -24 -1 -18 1 -32 3 -17 12 -23 3 -12 3 1Z" fill="#715336" stroke="none" stroke-width="1" /><circle cx="10" cy="-24" r="11" fill="#b95348"/><circle cx="-9" cy="-24" r="11" fill="#ed8b72"/><circle cx="0" cy="-31" r="13" fill="#ed8b72"/><circle cx="8" cy="-29" r="8" fill="#ed8b72"/><circle cx="-11" cy="-28" r="8" fill="#ffb99d"/><circle cx="-5" cy="-36" r="8" fill="#ffb99d"/><circle cx="4" cy="-36" r="6" fill="#ffb99d"/><path d="M-6 -20L-2 -16 4 -23" fill="none" stroke="#b95348" stroke-width="1.8" /></g><g transform="translate(120 101) scale(0.52)" ><path d="M-2 1 L-2 -13 -10 -24 -7 -24 -1 -18 1 -32 3 -17 12 -23 3 -12 3 1Z" fill="#715336" stroke="none" stroke-width="1" /><circle cx="10" cy="-24" r="11" fill="#4e8248"/><circle cx="-9" cy="-24" r="11" fill="#85a73d"/><circle cx="0" cy="-31" r="13" fill="#85a73d"/><circle cx="8" cy="-29" r="8" fill="#85a73d"/><circle cx="-11" cy="-28" r="8" fill="#c2cf6b"/><circle cx="-5" cy="-36" r="8" fill="#c2cf6b"/><circle cx="4" cy="-36" r="6" fill="#c2cf6b"/><path d="M-6 -20L-2 -16 4 -23" fill="none" stroke="#4e8248" stroke-width="1.8" /></g><path d="M81 96H93L100 111H73Z" fill="#f0ce89" stroke="none" stroke-width="1" /><path d="M77 103H96M74 108H99" fill="none" stroke="#bc935a" stroke-width="2" /><g class="detail"><ellipse cx="95" cy="117" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="133" cy="109" rx="2" ry="0.65" fill="#b9915b"/><ellipse cx="124" cy="117" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="54" cy="112" rx="4" ry="1.9500000000000002" fill="#fff0b4"/><ellipse cx="42" cy="107" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="34" cy="104" rx="4" ry="1.9500000000000002" fill="#b9915b"/><ellipse cx="123" cy="113" rx="2" ry="0.65" fill="#fff0b4"/><ellipse cx="69" cy="114" rx="3" ry="1.3" fill="#b9915b"/><ellipse cx="137" cy="107" rx="3" ry="1.3" fill="#b9915b"/></g></svg><span class="landtag"><i></i>鸣钟岛<small>苍鹭</small></span></button>
+     <div class="ship" aria-hidden="true"><svg viewBox="0 0 44 46"><ellipse cx="22" cy="39" rx="21" ry="4" fill="#217b7d" opacity=".54"/><path d="M3 31H41L33 40H10Z" fill="#773c27"/><path d="M5 31H39L35 36H9Z" fill="#de6440"/><path d="M18 3V31" stroke="#803e25" stroke-width="2.3"/><path fill="#fdf2c3" d="M20 6L36 28H19Z"/><path fill="#fff" d="M16 11L5 28H16Z"/><path fill="#d04026" d="M18 2V9L5 5Z"/></svg></div>
+    </div>
+   </div>
+   <div id="mentorCard" class="mentor">
+    <div class="seal" aria-hidden="true" id="seal"></div>
+    <div class="bio">
+     <div class="eyebrow"><strong id="place"></strong><span id="kind"></span><span id="code" class="mono"></span></div>
+     <h3><span id="mentorName"></span><i> · </i><span id="style"></span></h3>
+     <p id="clue"></p>
+    </div>
+    <div class="visitButtons">
+     <button id="detail" class="textual" type="button">导师档案 <span>↗</span></button>
+     <button class="jumps" id="toActions">本周行动 ↓</button><button id="travel" type="button" class="primary" hidden>确认换导师</button>
+     <button id="cancel" type="button" hidden>暂不换</button>
+    </div>
+    <div class="tip" hidden><span id="tip"></span></div>
+   </div>
+   <div id="harbor" class="harbor">
+    <div class="postcard" id="postcard" aria-hidden="true"></div>
+    <div class="nextCopy"><strong id="harborTitle"></strong><span id="harborText"></span></div>
+    <button id="plan" class="planBtn">安排休养</button>
+   </div>
+  </section>
+  <section class="student" aria-labelledby="studentTitle">
+   <div class="identity">
+    <div id="bird" aria-hidden="true"></div>
+    <div class="namebox"><div class="who">
+     <h2 id="studentTitle">学生</h2>
+     <label class="switcher"><select id="slot" aria-label="切换演示学生"></select><span aria-hidden="true">⌄</span></label>
+    </div><span id="weekline" class="muted"></span></div>
+    <div class="saved" id="saveState" title="独立演示档，仅保存在当前浏览器"></div>
+   </div>
+   <div id="warning" class="warning" role="alert" hidden></div>
+   <div id="workbench">
+    <div class="topMetrics">
+     <div><div class="metricName">工作效率</div><div class="large"><b id="capacity">100</b><span>%</span></div></div>
+     <div><div class="metricName">课题进度</div><div class="large"><b id="progress">0</b><span>点</span></div></div>
+     <div id="condition" class="condition"></div>
+    </div>
+    <div id="meters" class="meters"></div>
+    <div class="residue">
+     <div class="lagrow"><span>恢复阻力</span><div id="dots" aria-hidden="true"></div><b id="lag"></b></div>
+     <p id="lagNote"></p>
+     <div class="miniLinks"><button id="why">效率怎么算？</button><button id="seePlan">休养计划 ↗</button></div>
+    </div>
+    <div class="sectionTitle"><h3>这一周怎么过？</h3><span id="workshop"></span><button class="jumps" id="toSea">换导师 ↑</button></div>
+    <div class="actions" id="actions"></div>
+    <div class="feedback" id="event" role="status" aria-live="polite" aria-atomic="true"></div>
+   </div>
+  </section>
+ </div>
+ <div class="below">
+  <div><strong>随手记</strong><span> 本次打开期间</span></div>
+  <button id="logbutton" aria-expanded="false" aria-controls="log">查看变化 <span id="count">0</span> 条　⌄</button>
+ </div>
+ <ol id="log" hidden></ol>
+ <footer><span>博士快跑　/　潮汐手记　/　参数试玩</span><span>原版开局三选一。八岛自由换导师仅在本试作中开放。</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle">
+ <div class="dialoghead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div class="dialogcopy" id="copy"></div>
+</dialog>
+<script>
+globalThis.BrookBalance={"start":{"stress":20,"confidence":74,"energy":84},"capacity":{"stressFree":20,"confidenceGoal":70,"energyGoal":70,"burdenDivisor":3,"energyMultiplier":2,"lagPenalty":7,"ready":80,"low":25},"carry":{"maxLag":6,"setbackLag":2,"ease":1,"benefitDivisor":2,"workStress":65,"workEnergy":20,"workLag":1},"bonuses":{"RS-HD":{"maxStress":35,"extra":3},"FR-CD":{"minConfidence":75,"extra":4},"EX-LA":{"minEnergy":60,"confidence":8},"ST-CT":{"pressureWithLag":0}},"mentors":{"CL-AU":{"style":"拆题答疑","tip":"求助不耗精力，减压和重拾信心的效果最强。","base":12,"work":[6,4,-12],"ask":[-16,16,0],"rest":[-14,6,24],"setback":[18,-12,-10]},"RS-HD":{"style":"清单交付","tip":"压力不超过 35 时，推进的基础进度多 3 点，消耗 16 点精力。","base":14,"work":[10,4,-16],"ask":[-12,8,-4],"rest":[-10,4,24],"setback":[24,-18,-14]},"WM-LG":{"style":"每周复盘","tip":"求助还能补 6 点精力，休整也能慢慢找回信心。","base":11,"work":[6,4,-10],"ask":[-12,12,6],"rest":[-14,10,24],"setback":[18,-12,-12]},"EX-LA":{"style":"跨域试做","tip":"精力达到 60 时，推进带来的信心增量从 2 升至 8。","base":13,"work":[6,2,-16],"ask":[-10,14,-2],"rest":[-14,6,22],"setback":[18,-14,-12]},"ST-CT":{"style":"分步练习","tip":"有阻力时，分步推进不再加压。高压下耗尽精力仍会累积阻力。","base":12,"work":[8,6,-10],"ask":[-14,14,-2],"rest":[-12,6,20],"setback":[20,-14,-12]},"FR-CD":{"style":"职业实战","tip":"信心达到 75 时，推进的基础进度多 4 点，消耗 18 点精力。","base":16,"work":[12,4,-18],"ask":[-10,14,-6],"rest":[-8,4,22],"setback":[24,-20,-16]},"OP-VL":{"style":"自主研习","tip":"休整最能补充精力。若想集中减压，可以换个地方请教。","base":10,"work":[4,4,-10],"ask":[-6,6,0],"rest":[-12,4,32],"setback":[16,-14,-10]},"PR-HP":{"style":"短程冲刺","tip":"单周推进点数高，也更费精力。看一眼压力和精力，再决定是否赶工。","base":22,"work":[16,2,-24],"ask":[-8,10,-6],"rest":[-8,4,18],"setback":[26,-20,-18]}}};
+// Pure weekly model. A journey, adviser transfer and visual quality are not actions.
+(function(root,build){
+  'use strict';
+  if(typeof module==='object' && module.exports) module.exports=build(require('./balance.json'));
+  else root.BrookStudent=build(root.BrookBalance);
+})(globalThis,function make(balance){
+  'use strict';
+  const int=Number.isSafeInteger;
+  const range=(n,max=100,min=0)=>int(n)&&n>=min&&n<=max;
+  const check=(cond,key)=>{if(!cond)throw new TypeError('参数不合法 '+key)};
+  const freeze=object=>{
+    for(const value of Object.values(object)) if(typeof value==='object'&&value)freeze(value);
+    return Object.freeze(object);
+  };
+  const cfg=freeze(JSON.parse(JSON.stringify(balance)));
+  const {mentors:rules,capacity:C,carry:L,bonuses:B,start}=cfg;
+  const actions=['work','ask','rest','setback'];
+  const codes=['CL-AU','RS-HD','WM-LG','EX-LA','ST-CT','FR-CD','OP-VL','PR-HP'];
+  check(Object.keys(rules).sort().join()===codes.slice().sort().join(),'mentors');
+  check(Object.keys(start).sort().join()==='confidence,energy,stress'&&Object.values(start).every(n=>range(n)),'start');
+  check(['stressFree','confidenceGoal','energyGoal','lagPenalty','low'].every(k=>range(C[k]))&&
+    ['burdenDivisor','energyMultiplier','ready'].every(k=>range(C[k],100,1))&&C.low<C.ready,'capacity');
+  check(range(L.maxLag,12,2)&&range(L.ease,L.maxLag,1)&&range(L.setbackLag,L.maxLag,L.ease+1)&&
+    range(L.benefitDivisor,8,1)&&range(L.workStress)&&range(L.workEnergy)&&range(L.workLag,L.maxLag),'carry');
+  for(const code of codes){
+    const r=rules[code];
+    check(range(r.base,1000,1)&&typeof r.style==='string'&&typeof r.tip==='string',code);
+    for(const k of actions){
+      check(Array.isArray(r[k])&&r[k].length===3&&r[k].every(n=>range(n,100,-100)),code+'/'+k);
+    }
+    check(r.rest[0]<0&&r.rest[1]>0&&r.rest[2]>0&&r.work[2]<0,code+'/recovery');
+  }
+  for(const [code,keys]of Object.entries({'RS-HD':['maxStress','extra'],'FR-CD':['minConfidence','extra'],
+    'EX-LA':['minEnergy','confidence'],'ST-CT':['pressureWithLag']})){
+    check(keys.every(k=>range(B[code][k])),code+'/bonus');
+  }
+  const idOK=id=>typeof id==='string'&&/^[a-z][a-z0-9_-]{0,23}$/.test(id);
+  const clamp=x=>Math.max(0,Math.min(100,x));
+  const create=(id='mi')=>{
+    if(!idOK(id))throw new TypeError('学生编号无效');
+    return {v:1,id,turn:0,stress:start.stress,confidence:start.confidence,energy:start.energy,lag:0,progress:0};
+  };
+  const fields=Object.keys(create());
+  function valid(s){
+    if(!s||typeof s!=='object'||Array.isArray(s)||Reflect.ownKeys(s).length!==fields.length)return false;
+    for(const key of fields){
+      const desc=Object.getOwnPropertyDescriptor(s,key);
+      if(!desc||!desc.enumerable||!('value' in desc))return false;
+    }
+    return s.v===1&&idOK(s.id)&&range(s.turn,Number.MAX_SAFE_INTEGER)&&range(s.progress,Number.MAX_SAFE_INTEGER)
+      &&range(s.stress)&&range(s.confidence)&&range(s.energy)&&range(s.lag,L.maxLag);
+  }
+  function explain(s){
+    if(!valid(s))throw new TypeError('学生记录无效');
+    const pressure=Math.max(0,s.stress-C.stressFree),confidence=Math.max(0,C.confidenceGoal-s.confidence),
+          energy=Math.max(0,C.energyGoal-s.energy),lagPenalty=C.lagPenalty*s.lag;
+    const burdenPenalty=Math.ceil((pressure+confidence+energy)/C.burdenDivisor);
+    const limit=Math.min(100,s.energy*C.energyMultiplier),potential=Math.max(0,100-burdenPenalty-lagPenalty);
+    return {pressure,confidence,energy,lagPenalty,burdenPenalty,limit,potential,capacity:Math.min(limit,potential)};
+  }
+  function status(s){
+    const {capacity}=explain(s),ready=s.lag===0&&capacity>=C.ready;
+    return {label:ready?'正常推进':capacity<C.low?'先歇一歇':s.lag?'找回节奏':'放慢节奏',capacity,ready};
+  }
+  function step(s,code,key){
+    const {capacity}=status(s);
+    if(typeof code!=='string'||!Object.prototype.hasOwnProperty.call(rules,code))throw new RangeError('未知导师');
+    if(!actions.includes(key))throw new RangeError('未知行动');
+    const r=rules[code],special=B[code];
+    let [stress,confidence,energy]=r[key],lag=s.lag,gain=0;
+    if(key==='work'){
+      let base=r.base;
+      if(code==='RS-HD'&&s.stress<=special.maxStress)base+=special.extra;
+      if(code==='FR-CD'&&s.confidence>=special.minConfidence)base+=special.extra;
+      if(code==='EX-LA'&&s.energy>=special.minEnergy)confidence=special.confidence;
+      if(code==='ST-CT'&&s.lag>0)stress=special.pressureWithLag;
+      gain=Math.floor(base*capacity/100);
+      if(!gain)confidence=0;
+    }else if(key==='setback')lag+=L.setbackLag;
+    else lag=Math.max(0,lag-L.ease);
+    if(s.lag>0){
+      if(stress<0)stress=-Math.floor(-stress/L.benefitDivisor);
+      if(confidence>0)confidence=Math.floor(confidence/L.benefitDivisor);
+    }
+    const out={v:1,id:s.id,turn:s.turn+1,stress:clamp(s.stress+stress),confidence:clamp(s.confidence+confidence),
+      energy:clamp(s.energy+energy),lag:Math.min(L.maxLag,lag),progress:s.progress+gain};
+    if(key==='work'&&gain>0&&out.stress>=L.workStress&&out.energy<=L.workEnergy)out.lag=Math.min(L.maxLag,out.lag+L.workLag);
+    if(!int(out.turn)||!int(out.progress))throw new RangeError('回合或进度超出可保存范围');
+    return out;
+  }
+  return Object.freeze({create,valid,status,explain,step,rules,config:cfg,withBalance:make});
+});
+
+// Recovery is a forecast on disposable copies, never a batch action.
+(function(root,build){
+  'use strict';
+  if(typeof module==='object'&&module.exports)module.exports=build(require('./state.js'));
+  else root.BrookGuide=build(root.BrookStudent);
+})(globalThis,function guide(S){
+  'use strict';
+  const actions=['work','ask','rest','setback'];
+  const codes=Object.keys(S.rules);
+  const {carry:L,capacity:C}=S.config;
+  const days=24; // Forecast horizon in game weeks. Never used to advance storage.
+  const key=s=>[s.stress,s.confidence,s.energy,s.lag].join(',');
+  function predict(s,code,action){
+    try{return S.step(s,code,action)}
+    catch(e){if(e instanceof RangeError&&codes.includes(code)&&actions.includes(action))return null;throw e}
+  }
+  function delta(s,next){
+    return {pressure:next.stress-s.stress,confidence:next.confidence-s.confidence,energy:next.energy-s.energy,
+      progress:next.progress-s.progress,lag:next.lag-s.lag,efficiency:S.status(next).capacity-S.status(s).capacity};
+  }
+  // Same mentor only. A shortest path among ask/rest choices. More immediate
+  // capacity, then energy and finally rest break equal-length ties.
+  function path(s,code){
+    if(!codes.includes(code))throw new RangeError('未知导师');
+    if(S.status(s).ready)return [];
+    let layer=[{state:s,path:[]}];
+    const seen=new Set([key(s)]);
+    for(let i=0;i<days&&layer.length;i++){
+      const newer=[];
+      for(const cur of layer){
+        const next=['rest','ask'].map(action=>({action,after:predict(cur.state,code,action)}))
+          .filter(a=>a.after).map(a=>({...a,status:S.status(a.after)}))
+          .sort((a,b)=>b.status.capacity-a.status.capacity||b.after.energy-a.after.energy);
+        for(const cand of next){
+          const t=key(cand.after);
+          if(seen.has(t))continue;
+          seen.add(t);
+          const steps=cur.path.concat(cand.action);
+          if(cand.status.ready)return steps;
+          newer.push({state:cand.after,path:steps});
+        }
+      }
+      if(newer.length>4096)return null;
+      layer=newer;
+    }
+    return null;
+  }
+  function details(s,code){
+    const plan=path(s,code);
+    const effects=Object.fromEntries(actions.map(k=>{
+      const state=predict(s,code,k);
+      if(!state)return [k,null];
+      const status=S.status(state);
+      return [k,{state,status,diff:delta(s,state)}];
+    }));
+    let now=s;
+    const trace=(plan||[]).map(k=>{
+      now=S.step(now,code,k);
+      return {action:k,state:now,status:S.status(now)};
+    });
+    return {plan,trace,effects};
+  }
+  function direction(s){
+    const e=S.explain(s);
+    if(S.status(s).ready)return 'ready';
+    if(!s.energy||e.limit<=e.potential&&s.energy<C.energyGoal)return 'energy';
+    if(s.lag)return 'lag';
+    if(e.confidence>Math.max(e.pressure,e.energy))return 'confidence';
+    return e.energy>e.pressure?'energy':'pressure';
+  }
+  function overload(s,out){
+    return !!out&&out.progress>s.progress&&out.stress>=L.workStress&&out.energy<=L.workEnergy&&L.workLag>0;
+  }
+  return Object.freeze({path,predict,delta,details,direction,overload,horizon:days,forEngine:guide});
+});
+
+/* E / Student 02. Only explicit, namespaced sidecars. No access to the game's key. */
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../engine/state.js'));
+  else root.BrookRecords = factory(root.BrookStudent);
+})(globalThis, function (S) {
+  'use strict';
+  const PREFIX = 'beatgarden.doctor-run.v1.islands.e02.';
+  const DEFAULT = 'PR-HP';
+  const actions = ['work', 'ask', 'rest', 'setback'];
+  const codes = Object.keys(S.rules);
+  const fail = code => { const e = new Error(code); e.code = code; throw e; };
+  function ident(id) {
+    if (typeof id !== 'string' || !/^[a-z][a-z0-9_-]{0,23}$/.test(id)) fail('BAD_ID');
+    return id;
+  }
+  const key = id => PREFIX + 'student.' + ident(id);
+  const routeKey = id => PREFIX + 'mentor.' + ident(id);
+  const isPlain = o => o !== null && typeof o === 'object' && !Array.isArray(o)
+    && Object.getPrototypeOf(o) === Object.prototype;
+  const isCode = code => typeof code === 'string' && codes.includes(code);
+  const same = (a,b) => isPlain(a) && isPlain(b) && Object.keys(a).length === Object.keys(b).length
+    && Object.keys(a).every(k => Object.prototype.hasOwnProperty.call(b,k) && b[k]===a[k]);
+  const read = (db,k) => { try { return db.getItem(k); } catch { fail('READ_BLOCKED'); } };
+  function write(db,k,text) {
+    try { db.setItem(k,text); } catch { fail('WRITE_BLOCKED'); }
+    if (read(db,k) !== text) fail('WRITE_UNVERIFIED');
+    return true;
+  }
+  function decode(id, raw) {
+    if (raw === null) return {id,kind:'empty',state:S.create(id),raw};
+    let parsed;
+    try { if (typeof raw === 'string' && raw.length <= 2048) parsed=JSON.parse(raw); } catch {}
+    if (isPlain(parsed)) {
+      if (Number.isSafeInteger(parsed.v) && parsed.v > 1)
+        return {id,kind:'future',state:null,raw};
+      if (parsed.id === id && S.valid(parsed)) return {id,kind:'ok',state:parsed,raw};
+    }
+    return {id,kind:'corrupt',state:null,raw};
+  }
+  function load(db,id) {
+    const k=key(id);
+    let raw;
+    try { raw=db.getItem(k); } catch { return {id,kind:'unavailable',state:null,raw:null}; }
+    return decode(id,raw);
+  }
+  function route(db,id) {
+    const raw=read(db,routeKey(id));
+    if (raw === null) return DEFAULT;
+    if (!isCode(raw)) fail('BAD_ROUTE');
+    return raw;
+  }
+  function travel(db,id,oldCode,newCode) {
+    if (!isCode(oldCode) || !isCode(newCode)) fail('BAD_CODE');
+    if (route(db,id)!==oldCode) fail('STALE_ROUTE');
+    if (newCode === oldCode) return true;
+    return write(db,routeKey(id),newCode);
+  }
+  function commit(db,prior,next,expectCode) {
+    if (!isPlain(prior) || !['ok','empty'].includes(prior.kind)) fail('READ_ONLY');
+    const id=ident(prior.id), old=decode(id,prior.raw);
+    if (old.kind!==prior.kind || !old.state || !same(old.state, prior.state)) fail('BAD_SNAPSHOT');
+    if (!S.valid(next) || next.id!==id || next.turn!==old.state.turn+1) fail('BAD_NEXT');
+    if (expectCode!==undefined && !isCode(expectCode)) fail('BAD_CODE');
+    const allowed=expectCode === undefined ? codes : [expectCode];
+    let encoded;
+    for (const code of allowed) {
+      for (const action of actions) {
+        let candidate;
+        try { candidate=S.step(old.state,code,action); }
+        catch (e) { if (e instanceof RangeError) continue; throw e; }
+        if (same(candidate,next)) { encoded=JSON.stringify(candidate); break; }
+      }
+      if (encoded) break;
+    }
+    if (!encoded) fail('UNREACHABLE');
+    if (expectCode!==undefined && route(db,id)!==expectCode) fail('STALE_ROUTE');
+    const k=key(id);
+    if (read(db,k)!==prior.raw) fail('STALE_STATE');
+    return write(db,k,encoded);
+  }
+  // Only an explicitly supplied copy, never a browser storage handle.
+  function previewLegacy(raw,id) {
+    ident(id);
+    if (raw!==null) {
+      if (typeof raw!=='string' || raw.length>65536) fail('BAD_LEGACY');
+      let doc;
+      try {doc=JSON.parse(raw);} catch {fail('BAD_LEGACY');}
+      if (!isPlain(doc)) fail('BAD_LEGACY');
+      if (['v','student','students','studentState','stress','confidence','energy','progress','lag'].some(
+          k=>Object.prototype.hasOwnProperty.call(doc,k))) fail('AMBIGUOUS_LEGACY');
+    }
+    return {original:raw,state:S.create(id)};
+  }
+  function rollback(preview) {
+    if (!isPlain(preview) || !Object.prototype.hasOwnProperty.call(preview,'original') ||
+        !(preview.original===null || typeof preview.original==='string')) fail('BAD_PREVIEW');
+    return preview.original;
+  }
+  return Object.freeze({key,routeKey,load,route,travel,commit,previewLegacy,rollback});
+});
+
+
+(function () {
+'use strict';
+const source={"roster":[{"code":"CL-AU","clues":"讲得清 · 给自主 · 易沟通","values":[82,43,88,70],"type":"支持型","kind":"溪鸭","path":"M110 84 Q93 39 135 29 Q159 24 172 49 Q179 56 193 55 C206 54 211 61 202 65 Q191 71 169 69 L164 73 Q185 79 196 100 L233 105 Q259 99 282 111 L267 112 Q287 118 293 132 L278 127 Q290 141 287 148 L272 140 Q281 153 276 159 L263 148 Q268 163 263 166 L251 155 Q249 171 242 168 L235 162 Q236 181 213 178 Q203 198 175 202 L174 212 L194 219 L159 220 L158 204 L125 204 L122 213 L140 222 L97 222 L112 212 L111 201 Q84 197 72 184 Q51 184 48 165 L40 168 L36 157 Q29 169 24 163 L26 151 Q11 160 12 152 L18 140 Q5 151 5 138 L13 126 L4 127 Q12 111 35 109 L23 105 Q53 97 70 101 L96 96 Z","palette":["375848","889783","E6D4B9"]},{"code":"RS-HD","clues":"资源多 · 有章法 · 要求高","values":[72,65,52,44],"type":"紧凑型","kind":"松鸦","path":"M118 71 L109 76 L111 61 L101 65 L109 48 L100 52 L113 36 Q137 9 167 21 Q180 25 186 40 Q213 41 221 51 L188 56 Q178 63 178 72 L216 91 Q222 94 221 108 Q241 137 212 205 L207 187 Q193 201 176 202 L177 217 L197 224 L161 223 L163 204 L141 204 L139 214 L151 224 L113 224 L129 214 L126 202 Q105 200 92 191 L79 212 L76 187 L71 200 Q60 123 80 106 Q80 89 91 85 Z","palette":["343445","9D663F","6184A0"]},{"code":"WM-LG","clues":"每周见 · 重培养 · 稳定","values":[70,44,72,65],"type":"支持型","kind":"灰雀","path":"M106 73 L96 67 L106 61 Q119 32 158 38 Q193 40 200 76 L207 80 L210 91 Q239 111 232 159 L236 177 Q230 190 218 187 Q206 209 176 211 L177 218 L194 224 L157 224 L160 212 L140 212 L141 218 L152 224 L112 224 L129 216 L127 210 Q91 207 81 191 Q64 190 63 174 L69 149 Q64 120 91 94 L92 85 Z","palette":["9D5542","D87E65","E3C6A1"]},{"code":"EX-LA","clues":"爱探索 · 给自主 · 跨领域","values":[63,38,91,66],"type":"支持型","kind":"戴胜","path":"M156 73 L146 62 Q111 64 109 54 Q106 46 138 47 Q101 36 112 29 Q117 25 145 36 Q116 12 135 15 L158 28 Q136 3 153 8 Q163 12 174 28 Q161 0 178 9 L197 34 Q193 5 207 20 L213 47 Q224 35 226 47 Q230 60 228 70 Q259 73 282 109 Q248 79 220 79 L203 96 L197 119 Q248 132 257 190 L246 175 L250 191 L238 181 L234 186 Q207 165 195 150 L182 164 L187 179 L170 182 Q174 201 211 219 L230 223 L195 225 L158 187 L129 190 L116 218 L133 222 L94 223 L107 215 L108 191 L112 180 Q47 222 18 203 L29 191 L19 194 L94 138 L108 119 L90 111 Q51 124 22 132 L29 121 L15 124 L21 107 L11 112 Q30 70 81 73 L92 70 Q134 91 156 73 Z","palette":["38334B","CE8A41","EEC89B"]},{"code":"ST-CT","clues":"有章法 · 讲得清 · 重培养","values":[77,49,63,66],"type":"常规型","kind":"林鸮","path":"M107 89 C78 16 157 -1 191 42 Q206 55 196 89 Q222 92 227 110 L218 111 Q235 114 240 126 L228 128 Q241 133 251 143 L240 146 Q255 162 255 173 L240 166 Q233 173 216 169 L222 178 L213 180 Q198 204 175 208 L177 214 L198 222 L158 222 L160 209 L143 209 L144 222 L101 222 L128 214 L124 208 Q98 201 86 180 L77 178 L80 168 Q59 174 59 165 L45 173 Q46 155 59 144 L47 143 Q56 131 67 129 L57 125 Q62 115 80 111 L68 109 Q74 96 107 89 Z","palette":["6D7451","BD905F","EDDFC5"]},{"code":"FR-CD","clues":"资源多 · 重职业 · 要求高","values":[68,72,32,29],"type":"紧凑型","kind":"犀鸟","path":"M82 77 Q63 56 77 37 L62 44 Q69 29 85 27 Q99 9 130 13 Q156 14 163 39 C186 39 209 59 213 87 C196 66 157 61 136 63 Q127 72 140 88 L170 95 L185 106 Q214 95 235 94 L267 91 L258 100 L290 96 L282 106 L297 108 L273 121 L285 123 Q275 133 254 133 L262 137 Q250 150 215 147 L192 150 L198 179 L184 177 L179 198 L183 214 L204 223 L162 223 L164 202 L120 204 L119 217 L134 224 L91 224 L105 214 L104 197 Q91 190 90 179 Q31 226 14 204 L54 167 L44 145 Q35 103 53 91 L50 82 Z","palette":["7E3522","CC863B","4F5940"]},{"code":"OP-VL","clues":"给自主 · 爱探索 · 少碰面","values":[51,31,94,74],"type":"支持型","kind":"寿带","path":"M100 44 L85 42 L103 37 Q108 25 125 25 L158 13 L145 26 Q167 22 175 12 Q169 28 150 35 L167 32 L149 43 Q154 52 136 62 L141 77 Q158 87 156 104 Q178 123 182 178 L155 143 L153 156 L142 154 Q150 185 188 197 C216 211 270 169 291 193 C265 178 227 226 176 202 C211 231 275 194 295 209 C254 199 190 260 131 169 L123 174 L126 216 L141 222 L113 222 L119 216 L112 174 L103 172 L99 216 L112 222 L80 222 L94 216 L96 169 L86 151 L74 147 L81 131 L55 175 Q59 138 79 103 Q83 86 100 79 L109 65 Q94 58 100 44 Z","palette":["27374A","96A9AA","E6D7C6"]},{"code":"PR-HP","clues":"声望高 · 资源多 · 节奏快","values":[75,75,29,27],"type":"紧凑型","kind":"苍鹭","path":"M145 43 L104 55 L144 32 Q150 11 171 10 Q190 10 209 25 L191 20 L213 38 L188 25 C215 73 133 64 165 86 L192 90 C210 118 216 162 202 190 L194 178 L188 194 L180 177 L172 174 L173 212 L199 222 L158 221 L165 214 L162 175 L148 171 L139 214 L155 220 L112 223 L134 213 L142 171 L122 159 L126 134 Q106 160 88 139 L79 142 L75 129 L70 130 L66 112 L59 114 L59 95 L52 96 L55 77 L51 65 L64 69 L57 46 Q82 63 90 81 Q92 104 116 101 L143 86 Q129 70 152 57 Q179 48 171 35 Z","palette":["44435B","82443D","D9B17B"]}],"students":[{"name":"米团","id":"mi","svg":"\u003csvg viewBox=\"0 0 84 64\" class=\"bird\" aria-hidden=\"true\"\u003e\u003cg stroke=\"none\"\u003e\u003cellipse cx=\"42\" cy=\"55\" rx=\"32\" ry=\"5\" fill=\"#653328\" opacity=\".15\"/\u003e\u003cellipse cx=\"42\" cy=\"50\" rx=\"23\" ry=\"10\" fill=\"#368572\"/\u003e\u003cpath d=\"M16 43C12 6 37 13 38 10Q31 -3 45 7Q56 2 52 12Q71 15 69 42C66 61 20 61 16 43Z\" fill=\"#ffdf73\"/\u003e\u003cellipse cx=\"42\" cy=\"44\" rx=\"23\" ry=\"12\" fill=\"#ffefc3\"/\u003e\u003cg fill=\"#492a22\"\u003e\u003cellipse cx=\"30\" cy=\"36\" rx=\"4\" ry=\"6\"/\u003e\u003cellipse cx=\"54\" cy=\"36\" rx=\"4\" ry=\"6\"/\u003e\u003c/g\u003e\u003cg fill=\"white\"\u003e\u003ccircle cx=\"29\" cy=\"34\" r=\"1.6\"/\u003e\u003ccircle cx=\"53\" cy=\"34\" r=\"1.6\"/\u003e\u003c/g\u003e\u003cellipse cx=\"42\" cy=\"43\" rx=\"6.5\" ry=\"4\" fill=\"#e38120\"/\u003e\u003cellipse cx=\"42\" cy=\"41\" rx=\"7\" ry=\"3\" fill=\"#ffb031\"/\u003e\u003cg fill=\"#f59b72\"\u003e\u003cellipse cx=\"23\" cy=\"42\" rx=\"4.5\" ry=\"2.5\"/\u003e\u003cellipse cx=\"61\" cy=\"42\" rx=\"4.5\" ry=\"2.5\"/\u003e\u003c/g\u003e\u003c/g\u003e\u003c/svg\u003e"},{"name":"柑橘","id":"ju","svg":"\u003csvg viewBox=\"0 0 84 64\" class=\"bird\" aria-hidden=\"true\"\u003e\u003cg stroke=\"none\"\u003e\u003cellipse cx=\"42\" cy=\"55\" rx=\"32\" ry=\"5\" fill=\"#653328\" opacity=\".15\"/\u003e\u003cellipse cx=\"42\" cy=\"50\" rx=\"23\" ry=\"10\" fill=\"#c83e28\"/\u003e\u003cpath d=\"M16 43C12 6 37 13 38 10Q31 -3 45 7Q56 2 52 12Q71 15 69 42C66 61 20 61 16 43Z\" fill=\"#ff9b47\"/\u003e\u003cellipse cx=\"42\" cy=\"44\" rx=\"23\" ry=\"12\" fill=\"#ffefc3\"/\u003e\u003cpath d=\"M18 23Q42 29 67 23L68 28Q42 34 16 28Z\" fill=\"#b93720\"/\u003e\u003cg fill=\"#492a22\"\u003e\u003cellipse cx=\"30\" cy=\"36\" rx=\"4\" ry=\"6\"/\u003e\u003cellipse cx=\"54\" cy=\"36\" rx=\"4\" ry=\"6\"/\u003e\u003c/g\u003e\u003cg fill=\"white\"\u003e\u003ccircle cx=\"29\" cy=\"34\" r=\"1.6\"/\u003e\u003ccircle cx=\"53\" cy=\"34\" r=\"1.6\"/\u003e\u003c/g\u003e\u003cellipse cx=\"42\" cy=\"43\" rx=\"6.5\" ry=\"4\" fill=\"#e38120\"/\u003e\u003cellipse cx=\"42\" cy=\"41\" rx=\"7\" ry=\"3\" fill=\"#ffb031\"/\u003e\u003cg fill=\"#f59b72\"\u003e\u003cellipse cx=\"23\" cy=\"42\" rx=\"4.5\" ry=\"2.5\"/\u003e\u003cellipse cx=\"61\" cy=\"42\" rx=\"4.5\" ry=\"2.5\"/\u003e\u003c/g\u003e\u003c/g\u003e\u003c/svg\u003e"},{"name":"青豆","id":"dou","svg":"\u003csvg viewBox=\"0 0 84 64\" class=\"bird\" aria-hidden=\"true\"\u003e\u003cg stroke=\"none\"\u003e\u003cellipse cx=\"42\" cy=\"55\" rx=\"32\" ry=\"5\" fill=\"#653328\" opacity=\".15\"/\u003e\u003cellipse cx=\"42\" cy=\"50\" rx=\"23\" ry=\"10\" fill=\"#2b6682\"/\u003e\u003cpath d=\"M16 43C12 6 37 13 38 10Q31 -3 45 7Q56 2 52 12Q71 15 69 42C66 61 20 61 16 43Z\" fill=\"#69c6d9\"/\u003e\u003cellipse cx=\"42\" cy=\"44\" rx=\"23\" ry=\"12\" fill=\"#ffefc3\"/\u003e\u003cpath d=\"M33 14Q36 29 39 14M41 14Q44 34 47 14M49 14Q52 29 55 14\" fill=\"#2f7489\"/\u003e\u003cg fill=\"#492a22\"\u003e\u003cellipse cx=\"30\" cy=\"36\" rx=\"4\" ry=\"6\"/\u003e\u003cellipse cx=\"54\" cy=\"36\" rx=\"4\" ry=\"6\"/\u003e\u003c/g\u003e\u003cg fill=\"white\"\u003e\u003ccircle cx=\"29\" cy=\"34\" r=\"1.6\"/\u003e\u003ccircle cx=\"53\" cy=\"34\" r=\"1.6\"/\u003e\u003c/g\u003e\u003cellipse cx=\"42\" cy=\"43\" rx=\"6.5\" ry=\"4\" fill=\"#e38120\"/\u003e\u003cellipse cx=\"42\" cy=\"41\" rx=\"7\" ry=\"3\" fill=\"#ffb031\"/\u003e\u003cg fill=\"#f59b72\"\u003e\u003cellipse cx=\"23\" cy=\"42\" rx=\"4.5\" ry=\"2.5\"/\u003e\u003cellipse cx=\"61\" cy=\"42\" rx=\"4.5\" ry=\"2.5\"/\u003e\u003c/g\u003e\u003c/g\u003e\u003c/svg\u003e"}],"offers":["CL-AU","PR-HP","OP-VL"]};
+const book=[{"id":"pressure","title":"赶潮画海图","seed":20481,"brief":"春潮前要交一张浅滩图。带着退回的图纸换岛，先补精力，还是先问清返工范围？","steps":[{"code":"PR-HP","action":"work","chapter":"追着潮水跑","note":"趁退潮描出第一片浅滩。"},{"code":"PR-HP","action":"work","chapter":"追着潮水跑","note":"赶在涨潮前标下暗礁。"},{"code":"PR-HP","action":"setback","chapter":"追着潮水跑","note":"礁石的标记和旧图对不上。"},{"code":"PR-HP","action":"rest","chapter":"追着潮水跑","note":"把测绳晾上木架，歇一班潮。"},{"code":"PR-HP","action":"work","chapter":"追着潮水跑","note":"沿滩头再量一遍水深。"},{"code":"PR-HP","action":"setback","chapter":"追着潮水跑","note":"潮尺刻度有误，测点要重查。"},{"code":"CL-AU","action":"rest","chapter":"摊开旧图","note":"靠岸先收好图筒，留一周休息。"},{"code":"CL-AU","action":"ask","chapter":"摊开旧图","note":"和溪鸭一起圈出有疑问的刻度。"},{"code":"WM-LG","action":"ask","chapter":"摊开旧图","note":"请灰雀帮忙排重测的先后。"},{"code":"WM-LG","action":"rest","chapter":"摊开旧图","note":"把早班船让给同伴，睡个好觉。"},{"code":"WM-LG","action":"ask","chapter":"摊开旧图","note":"见面时再核一次潮汐表。"},{"code":"WM-LG","action":"work","chapter":"摊开旧图","note":"只画码头旁的一小段水线。"},{"code":"ST-CT","action":"work","chapter":"一段一段量","note":"从栈桥到白石，先量一小段。"},{"code":"ST-CT","action":"rest","chapter":"一段一段量","note":"在桥边喝茶，今天不下滩。"},{"code":"ST-CT","action":"ask","chapter":"一段一段量","note":"请林鸮示范怎样核对两段水线。"},{"code":"ST-CT","action":"work","chapter":"一段一段量","note":"把桥头的水线接到湾口。"},{"code":"ST-CT","action":"rest","chapter":"一段一段量","note":"收起晒热的画板，回船歇脚。"},{"code":"ST-CT","action":"work","chapter":"一段一段量","note":"把三段测点描到一张纸上。"},{"code":"RS-HD","action":"work","chapter":"封图前一晚","note":"照清单补上北岸的礁石符号。"},{"code":"RS-HD","action":"rest","chapter":"封图前一晚","note":"把图压平，空一周等墨干。"},{"code":"RS-HD","action":"work","chapter":"封图前一晚","note":"比照实测水深，涂出浅滩的边。"},{"code":"RS-HD","action":"rest","chapter":"封图前一晚","note":"收起绘图笔，去码头吹风。"},{"code":"RS-HD","action":"ask","chapter":"封图前一晚","note":"请松鸦复核装订前的清单。"},{"code":"RS-HD","action":"work","chapter":"封图前一晚","note":"封图前给渡船标出进湾的线。"}],"pivots":[6,10,22]},{"id":"changes","title":"漂来的灯标","seed":32769,"brief":"同一盏灯标辗转几座岛。几次试航都遇到新麻烦，下一周该试做，还是留给休整？","steps":[{"code":"RS-HD","action":"work","chapter":"捞起旧灯","note":"把漂来的旧灯标拆开清点。"},{"code":"RS-HD","action":"work","chapter":"捞起旧灯","note":"照图纸配一圈新浮木。"},{"code":"RS-HD","action":"setback","chapter":"捞起旧灯","note":"水线高过了清单上的刻痕。"},{"code":"RS-HD","action":"ask","chapter":"捞起旧灯","note":"请松鸦核对浮木的重量。"},{"code":"RS-HD","action":"rest","chapter":"捞起旧灯","note":"等浮木晾干，去林间散步。"},{"code":"RS-HD","action":"work","chapter":"捞起旧灯","note":"换上轻一点的灯座。"},{"code":"FR-CD","action":"work","chapter":"借船试灯","note":"在渡船边架起试灯台。"},{"code":"FR-CD","action":"setback","chapter":"借船试灯","note":"船尾的浪打湿了灯芯。"},{"code":"FR-CD","action":"rest","chapter":"借船试灯","note":"把试航往后挪，先回岸上休息。"},{"code":"FR-CD","action":"setback","chapter":"借船试灯","note":"第二次试航，灯罩内壁起了雾。"},{"code":"EX-LA","action":"rest","chapter":"借船试灯","note":"让灯罩自然风干，自己也歇歇。"},{"code":"EX-LA","action":"work","chapter":"借船试灯","note":"借温室的通风法试做一只灯罩。"},{"code":"ST-CT","action":"work","chapter":"一盏灯三道关","note":"先在浅水里单试底座。"},{"code":"ST-CT","action":"ask","chapter":"一盏灯三道关","note":"请林鸮把试灯拆成三道检查。"},{"code":"ST-CT","action":"rest","chapter":"一盏灯三道关","note":"卸下背包，等下一班渡船。"},{"code":"ST-CT","action":"setback","chapter":"一盏灯三道关","note":"侧风一吹，挂灯的细绳缠上了轴。"},{"code":"ST-CT","action":"work","chapter":"一盏灯三道关","note":"只试绑绳，不急着整灯下水。"},{"code":"ST-CT","action":"ask","chapter":"一盏灯三道关","note":"拿着绳结请教松紧的分寸。"},{"code":"OP-VL","action":"rest","chapter":"等风再试","note":"留一周住在背风的小木屋。"},{"code":"OP-VL","action":"work","chapter":"等风再试","note":"自己编一张查风向的小表。"},{"code":"OP-VL","action":"ask","chapter":"等风再试","note":"趁寿带来访，问起风向和灯绳。"},{"code":"OP-VL","action":"rest","chapter":"等风再试","note":"等大风过去，给自己放个短假。"},{"code":"EX-LA","action":"work","chapter":"等风再试","note":"把风筝的转环装到挂灯处。"},{"code":"EX-LA","action":"work","chapter":"等风再试","note":"带着新灯标去湾口试航。"}],"pivots":[8,12,20]},{"id":"return","title":"再上观潮台","seed":57345,"brief":"观潮台的夜班接连出岔子。把复盘和休整排进日程，再决定何时接回大潮观测。","steps":[{"code":"FR-CD","action":"work","chapter":"夜班交接","note":"接手夜里的潮位记录。"},{"code":"FR-CD","action":"setback","chapter":"夜班交接","note":"交接本里少了一次换班时间。"},{"code":"PR-HP","action":"work","chapter":"夜班交接","note":"赶在晨会前对照旧班表。"},{"code":"PR-HP","action":"setback","chapter":"夜班交接","note":"两台钟的报时错开了半刻。"},{"code":"RS-HD","action":"setback","chapter":"夜班交接","note":"复查又发现一页模糊的读数。"},{"code":"OP-VL","action":"rest","chapter":"夜班交接","note":"交出夜班钥匙，先补几晚觉。"},{"code":"OP-VL","action":"rest","chapter":"白天的课表","note":"暂缓出海，在木廊晒太阳。"},{"code":"OP-VL","action":"rest","chapter":"白天的课表","note":"留一周空白，去海边慢慢走。"},{"code":"CL-AU","action":"ask","chapter":"白天的课表","note":"请溪鸭讲讲怎样校准两台钟。"},{"code":"WM-LG","action":"rest","chapter":"白天的课表","note":"把周末留给自己，暂不值班。"},{"code":"CL-AU","action":"ask","chapter":"白天的课表","note":"对着模糊的读数，问清补记办法。"},{"code":"WM-LG","action":"ask","chapter":"白天的课表","note":"约灰雀商量从哪一班开始。"},{"code":"ST-CT","action":"work","chapter":"从白班试起","note":"先接一小段白天的读表。"},{"code":"CL-AU","action":"ask","chapter":"从白班试起","note":"带着试记的表格去答疑。"},{"code":"ST-CT","action":"work","chapter":"从白班试起","note":"把读表和报时接在一起练。"},{"code":"OP-VL","action":"rest","chapter":"从白班试起","note":"在海堤边看一场日落。"},{"code":"EX-LA","action":"work","chapter":"从白班试起","note":"试把潮位和月相画在一页。"},{"code":"WM-LG","action":"rest","chapter":"从白班试起","note":"给换班前的这周留出整晚睡眠。"},{"code":"FR-CD","action":"work","chapter":"重接大潮","note":"给接班的船员演示新表格。"},{"code":"PR-HP","action":"work","chapter":"重接大潮","note":"重上观潮台，接一轮密集观测。"},{"code":"RS-HD","action":"setback","chapter":"重接大潮","note":"一阵横雨打湿了交班页。"},{"code":"WM-LG","action":"ask","chapter":"重接大潮","note":"约灰雀复盘雨天的记录办法。"},{"code":"OP-VL","action":"rest","chapter":"重接大潮","note":"让同伴替一班，回屋避雨休息。"},{"code":"PR-HP","action":"work","chapter":"重接大潮","note":"带上防水夹，再接大潮夜班。"}],"pivots":[7,13,21]}];
+const baseline=[[[100,0,0],[91,22,0],[72,42,0],[36,42,2],[60,42,1],[24,55,1],[0,55,3],[37,55,2],[48,55,1],[60,55,0],[79,55,0],[85,55,0],[80,64,0],[74,73,0],[85,73,0],[89,73,0],[83,83,0],[93,83,0],[87,94,0],[79,106,0],[90,106,0],[81,118,0],[91,118,0],[95,118,0],[87,134,0]],[[100,0,0],[96,17,0],[87,33,0],[58,33,2],[67,33,1],[85,33,0],[76,44,0],[48,56,0],[16,56,2],[51,56,1],[23,56,3],[41,56,2],[34,61,2],[20,65,2],[16,65,1],[56,65,0],[32,65,2],[12,68,2],[8,68,1],[62,68,0],[52,74,0],[52,74,0],[81,74,0],[74,84,0],[52,93,0]],[[100,0,0],[94,16,0],[63,16,2],[50,29,2],[15,29,4],[0,29,6],[13,29,5],[34,29,4],[47,29,3],[59,29,2],[70,29,1],[82,29,0],[90,29,0],[90,39,0],[96,39,0],[94,50,0],[100,50,0],[98,63,0],[100,63,0],[98,83,0],[89,104,0],[62,104,2],[73,104,1],[90,104,0],[81,123,0]]];
+// Generated into the single file, no external resources or runtime imports.
+const S=globalThis.BrookStudent,R=globalThis.BrookRecords;
+const $=id=>document.getElementById(id);
+const text=(id,v)=>{$(id).textContent=v};
+const many=q=>Array.from(document.querySelectorAll(q));
+const ids=source.students.map(p=>p.id),byCode=Object.fromEntries(source.roster.map(p=>[p.code,p]));
+const islands=many('button.island'),places=Object.fromEntries(islands.map(b=>[b.dataset.code,b.dataset.name]));
+const birds=Object.fromEntries(source.students.map(p=>[p.id,p]));
+const here=code=>places[code]+' · '+byCode[code].kind;
+const format=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
+const actions=[
+ ['work','推进课题','M4 16L16 4L20 8 8 20 3 21Z M13 7L17 11M12 20H21'],
+ ['ask','请教导师','M5 4H19Q22 4 22 8V14Q22 17 18 17H11L5 21V17Q2 17 2 14V8Q2 4 5 4ZM8 9H16 M8 13H13'],
+ ['rest','休整一周','M3 9H18V14Q18 19 12 19H9Q3 19 3 13ZM18 10H20Q24 10 21 14H18 M4 22H19 M7 6Q10 5 7 2M13 6Q16 4 13 2'],
+ ['setback','模拟退稿','M8 5H19Q21 5 21 7V18Q21 20 19 20H8M6 9L2 13 6 17M2 13H12Q16 13 16 9']
+];
+const meterSpecs=[['stress','压力','#cf6641'],['confidence','信心','#1d8475'],['energy','精力','#d09b2b']];
+const pref={slot:'beatgarden.doctor-run.v1.islands.e02.lastStudent',quality:'beatgarden.doctor-run.v1.islands.e02.mapDetail'};
+const notes=Object.fromEntries(ids.map(id=>[id,[]]));
+const memory=()=>{const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v))}};
+// Installed inside E02's local page scope. E01 stays read-only here.
+// Each import is one validated, immutable snapshot. Actual E02 writes shadow
+// only the fields they own. The original student and adviser never change.
+const P1='beatgarden.doctor-run.v1.islands.e01.';
+const seedKey=id=>'beatgarden.doctor-run.v1.islands.e02.start.'+id;
+function validSeed(st,id){
+ const raw=st.getItem(seedKey(id));
+ if(raw===null)return null;
+ if(typeof raw!=='string'||raw.length>4096) throw Error('BAD_SEED');
+ const a=JSON.parse(raw);
+ if(!a||a.v!==1||Object.keys(a).sort().join()!=='mentor,student,v'||typeof a.student!=='string'||
+    typeof a.mentor!=='string'||!Object.hasOwn(S.rules,a.mentor)||
+    R.load({getItem:()=>a.student},id).kind!=='ok')throw Error('BAD_SEED');
+ return a;
+}
+function branch(st){
+ const field=k=>{
+  for(const id of ids){
+   if(k===R.key(id))return [id,'student'];
+   if(k===R.routeKey(id))return [id,'mentor'];
+  }
+  if(k!==pref.slot&&k!==pref.quality)throw Error('BAD_KEY');
+ };
+ return {
+  getItem(k){
+   const pair=field(k);
+   const start=pair&&validSeed(st,pair[0]);
+   return st.getItem(k)??(start?start[pair[1]]:null)
+  },
+  setItem(k,v){
+   const pair=field(k);
+   if(pair)validSeed(st,pair[0]);
+   st.setItem(k,String(v))
+  }
+ };
+}
+let db,temporary=false;
+try{db=branch(window.localStorage);db.getItem(pref.slot)}catch{db=memory();temporary=true}
+const getPref=k=>{try{return db.getItem(pref[k])}catch{return null}};
+const setPref=(k,v)=>{try{db.setItem(pref[k],v);return db.getItem(pref[k])===v}catch{return false}};
+let slot=getPref('slot');if(!ids.includes(slot))slot='mi';
+let quality=getPref('quality')==='low'?'low':'high';
+let current,mentor,selected=null,lockIssue='',commandBusy=false,example=-1,feedback='',previous=null,visitFallback=false;
+const errorMessage={
+  'WRITE_BLOCKED':'浏览器拒绝保存，本次操作未生效。可先看示范，或在允许本地存储的浏览器里打开。',
+  'READ_BLOCKED':'暂时无法读取演示档。请允许本地存储后重开。',
+  'WRITE_UNVERIFIED':'无法核实写入结果，已重新读取记录。请检查页面显示的周数。',
+  'STALE_STATE':'另一个页面已更新这名学生。已读回最新进度，本次操作没有重复扣除。',
+  'STALE_ROUTE':'另一个页面换了导师。已更新地点，请重新选择本周安排。',
+  'BAD_ROUTE':'这名学生的导师记录异常。学生档保留，暂时只能查看。',
+  'READ_ONLY':'当前记录处于只读状态。'
+};
+const sceneSequence=[
+ [null,'先看米团的起点','跟随苍鹭导师。示范使用临时副本，退出后恢复你的页面。'],
+ ['setback','第一周，稿件被退回','压力增加，信心、精力下降。米团下一周能完成的工作也少了。'],
+ ['setback','再退一次，影响会累积','连续退稿会累积阻力。留意这一周的效率和阻力。'],
+ ['CL-AU','换到芦湾岛，请溪鸭带教','压力、信心、精力都保留。换导师不占一周。'],
+ ['ask','先和溪鸭拆开难题','每次请教都有代价和收益。阻力未清时，减压和信心增益会打折。'],
+ ['WM-LG','再出发，拜访暖巢岛的灰雀','更换第二位导师，仍是同一个米团，阻力不变。'],
+ ['rest','休整一周，补回精力','灰雀带教的休整能兼顾信心。看看精力和阻力各变了多少。'],
+ ['CL-AU','带着原来的进度返回芦湾岛','重访同一位导师不会读回上次离岛时的旧状态。'],
+ ['ask','再请教一次','留意阻力值。每次请教或休整都会消减阻力。'],
+ ['ask','第四次恢复行动','看看阻力和效率是否都达到正常推进的要求。'],
+ ['PR-HP','带着好转的状态回鸣钟岛','回到原导师身边，效率不会自动回落。'],
+ ['setback','新的退稿仍会影响下一周','退稿仍会影响下一周。每次换导师都只改变下一次互动的规则。']
+];
+let scenes=[];
+{
+ let s=S.create('mi'),code='PR-HP';
+ for (const [key,title,description]of sceneSequence) {
+   const old=s;
+   if(key && Object.hasOwn(byCode,key))code=key;
+   else if(key)s=S.step(s,code,key);
+   scenes.push({s,code,old,title,description});
+ }
+}
+const briefScenes=scenes;
+const watching=()=>example>=0;
+const active=()=>watching()?scenes[example].code:mentor;
+const data=()=>watching()?scenes[example].s:current.state;
+function readStudent(){
+ current=R.load(db,slot);lockIssue='';visitFallback=false;
+ const issues={future:'此档来自更新的版本，已锁定以保护原数据。',corrupt:'此演示档缺项或超出范围，已锁定并保留原数据。',unavailable:'本次无法读取演示档，记录保持原样。'};
+ if(issues[current.kind])lockIssue=issues[current.kind];
+ try{mentor=R.route(db,slot)}
+ catch{mentor='PR-HP';lockIssue=lockIssue||errorMessage.BAD_ROUTE;visitFallback=true}
+ selected=null;previous=null;
+}
+function setup(){
+ $('slot').replaceChildren(...source.students.map(p=>new Option(p.name,p.id)));
+ $('actions').innerHTML=actions.map(([k,title,icon])=>'<button class="action '+k+'" data-action="'+k+'"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>'+title+'</span><small></small><span class="consequence"></span></button>').join('');
+ $('meters').innerHTML=meterSpecs.map(([k,title,tone])=>'<div class="meter" style="--tone:'+tone+'"><span class="title">'+title+'</span><span class="track" id="'+k+'Bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="'+title+'"><i></i></span><b id="'+k+'"></b><span class="change" id="'+k+'Change"></span></div>').join('');
+ $('dots').innerHTML='<i></i>'.repeat(S.config.carry.maxLag);
+ $('dots').style.gridTemplateColumns='repeat('+S.config.carry.maxLag+',minmax(0,1fr))';
+}
+function forecast(s,code,key){
+ try{return S.step(s,code,key)}catch(e){if(e instanceof RangeError)return null;throw e}
+}
+function forecastText(k,a,b){
+ if(!b)return '已到记录上限';
+ const d=field=>format(b[field]-a[field]);
+ if(k==='work')return '进度 '+d('progress')+' · 精力 '+d('energy');
+ if(k==='ask')return '压力 '+d('stress')+' · 信心 '+d('confidence');
+ if(k==='rest')return '精力 '+d('energy')+' · 压力 '+d('stress');
+ return '压力 '+d('stress')+' · 信心 '+d('confidence');
+}
+function renderMap(){
+ const code=active(), preview=selected&&selected!==code, choice=preview?selected:code;
+ const m=byCode[choice],rule=S.rules[choice], shade=m.palette;
+ document.documentElement.dataset.quality=quality;
+ for(const b of many('button[data-quality]'))b.setAttribute('aria-pressed',String(b.dataset.quality===quality));
+ for(const b of islands){
+  const k=b.dataset.code, at=k===code&&(!visitFallback||watching());
+  b.setAttribute('aria-pressed',String(k===choice));
+  b.setAttribute('aria-current',String(at));b.disabled=(watching()&&!journey)||commandBusy;
+  if(at){
+   const ship=document.querySelector('.ship');
+   for(const f of ['--x','--y','--mx','--my'])ship.style.setProperty(f,b.style.getPropertyValue(f));
+  }
+ }
+ document.querySelector('.ship').hidden=visitFallback&&!watching();
+ $('seal').style.background='linear-gradient(140deg,#'+shade[2]+'55,#'+shade[1]+'55)';
+ $('seal').innerHTML='<svg viewBox="0 0 300 240"><path fill="#'+shade[0]+'" d="'+m.path+'"/></svg>';
+ $('mentorCard').classList.toggle('pending',!!preview);
+ text('place',(preview?'预览 · ':visitFallback&&!watching()?'参考 · ':'所在 · ')+places[choice]);
+ $('place').classList.toggle('preview',!!preview);
+ text('kind',m.type);text('code',choice);text('mentorName',m.kind+'导师');text('style',rule.style);text('clue',m.clues);text('tip',rule.tip);
+ $('travel').hidden=!preview||watching();$('cancel').hidden=!preview;
+ text('cancel',watching()?'结束预览':'暂不换');
+ $('travel').disabled=!!lockIssue||commandBusy||watching();
+ $('cancel').disabled=commandBusy;
+ renderHarbor(choice,!!preview);
+ $('toActions').hidden=watching()||!!lockIssue;$('toSea').hidden=watching();$('detail').textContent=preview?'看档案':'导师档案 ↗';
+}
+function renderStudent(){
+ const s=data(),demo=watching(),code=active(),id=demo?'mi':slot;
+ $('bird').innerHTML=birds[id].svg;
+ $('slot').value=id;$('slot').disabled=demo||commandBusy;
+ text('weekline',(s?'已过 '+s.turn+' 周':'档案受保护')+' · '+(visitFallback&&!demo?'导师待核实':places[code]));
+ const notice=demo?'':lockIssue?lockIssue+' 可切换其他学生或查看示范。':temporary?'浏览器未开放本地存储，仅本页可用，关闭后不会保留。':'';
+ $('warning').hidden=!notice;text('warning',notice);
+ text('saveState',demo?(journey?'试走中':'示范中'):lockIssue?'只读':temporary?'仅本页':current.kind==='empty'?'初始状态':'本机已存');
+ $('saveState').classList.toggle('problem',!demo&&!!(lockIssue||temporary));
+ $('workbench').hidden=!s;if(!s)return;
+ const stat=S.status(s),old=demo?scenes[example].old:previous;
+ text('capacity',stat.capacity);text('progress',s.progress);$('progress').classList.toggle('long',s.progress>9999);
+ text('condition',stat.label);$('condition').classList.toggle('slow',!stat.ready);
+ for(const [k]of meterSpecs) {
+  const val=s[k],delta=old?val-old[k]:0;
+  text(k,val);$(k+'Bar').setAttribute('aria-valuenow',val);$(k+'Bar').firstElementChild.style.width=val+'%';
+  text(k+'Change',delta?format(delta):'—');$(k+'Change').className='change'+(!delta?'':(delta>0)===(k!=='stress')?' up':' down');
+ }
+ many('#dots i').forEach((n,i)=>n.classList.toggle('on',i<s.lag));
+ text('lag',s.lag+' / '+S.config.carry.maxLag);
+ text('lagNote',reason(s,code));
+ $('workshop').dataset.current=byCode[code].kind+'导师';text('workshop',byCode[code].kind+'导师 · 1 次 1 周');
+ many('[data-action]').forEach(b=>{
+   const k=b.dataset.action,next=forecast(s,code,k);
+   b.querySelector('small').textContent=forecastText(k,s,next);
+   b.querySelector('.consequence').textContent=consequence(s,next,k);
+   b.classList.toggle('risky',!!(k==='work'&&next&&next.lag>s.lag));
+   b.disabled=!!(selected||demo||commandBusy||lockIssue||!next||k==='work'&&s.progress===next.progress);
+ });
+ const msg=selected?'预览中，仍跟随'+byCode[code].kind+'导师。确认换导师或暂不换，才能安排下一周。':
+  feedback||(!s.turn?'点一座岛看下周的选择，或从上方「三条航线」开始。换导师不占一周。':'已接上第 '+s.turn+' 周。关闭页面不会让时间流逝，继续时从这里开始。');
+ text('event',demo?scenes[example].description:msg);
+}
+function renderLog(){
+ const log=notes[slot];text('count',log.length);
+ $('log').replaceChildren();
+ if(!log.length){const t=document.createElement('li');t.textContent='还没有记录';$('log').append(t)}
+ for(const [turn,line]of log){
+  const li=document.createElement('li'),b=document.createElement('b'),span=document.createElement('span');
+  b.textContent='第 '+turn+' 周';span.textContent=line;li.append(b,span);$('log').append(li)
+ }
+}
+function render(){
+ const demo=watching();
+ document.documentElement.dataset.replay=demo?'yes':'no';
+ renderCourse();
+ $('story').hidden=!demo||!!journey;$('demo').disabled=commandBusy;
+ text('demotitle',demo?'回到学生':'看示范');
+ $('demo').setAttribute('aria-pressed',String(demo));
+ if(demo&&!journey){
+  const scene=scenes[example];$('live').innerHTML='<b>效率 '+S.status(scene.s).capacity+'%</b><span>压力 '+scene.s.stress+'</span><span>信心 '+scene.s.confidence+'</span><span>精力 '+scene.s.energy+'</span><span>阻力 '+scene.s.lag+'</span>';text('storyStep','示范 '+(example+1)+' / '+scenes.length+' · 不写档');
+  text('storyTitle',scene.title);text('storyText',scene.description);
+  $('prev').disabled=example===0;text('next',example===scenes.length-1?'回到开头':'下一步');
+ }
+ renderMap();renderStudent();renderLog();refreshCopy();
+ document.querySelector('.below').hidden=demo;if(demo){$('log').hidden=true;$('logbutton').setAttribute('aria-expanded','false')}
+}
+function setDemo(n){
+ if(commandBusy)return;
+ selected=null;
+ example=n;if(!watching()) {readStudent();feedback='已回到学生。示范和试走没有改动你的进度。'}
+ render();
+}
+function record(message,log){
+ feedback=message;
+ if(log){notes[slot].unshift([current.state.turn,log]);notes[slot].length=Math.min(40,notes[slot].length)}
+}
+function transact(task){
+ if(watching()||commandBusy||lockIssue)return;
+ commandBusy=true;
+ const before=current,who=slot,oldMentor=mentor;
+ const run=()=>{
+  try {
+   const now=R.load(db,who);
+   if(now.kind!==before.kind||now.raw!==before.raw)throw Object.assign(new Error(),{code:'STALE_STATE'});
+   task(before,oldMentor,who);
+  }catch(e){
+   readStudent();feedback=errorMessage[e.code]||'操作没有完成，请核对当前记录。';
+  }
+ };
+ const finish=()=>{commandBusy=false;render();if(mentor!==oldMentor&&!lockIssue&&matchMedia('(max-width:1000px)').matches)document.querySelector('.student').scrollIntoView({block:'end'})};
+ // Serialise same-origin pilot tabs where Web Locks is supported. Never request a game lock.
+ if(!temporary&&navigator.locks&&typeof navigator.locks.request==='function'){
+  let began=false;
+  navigator.locks.request(R.key(who),()=>{began=true;run()}).catch(()=>{if(!began)run()}).finally(finish)
+ }else{run();finish()}
+}
+function act(key){
+ if(selected)return;
+ transact((prior,code,id)=>{
+  const a=prior.state,b=S.step(a,code,key);
+  if(key==='work'&&a.progress===b.progress){feedback='暂时没有进度可得。先安排休养，未扣周数。';return}
+  R.commit(db,prior,b,code);
+  current=R.load(db,id);mentor=code;previous=a;
+  const d=S.status(a).capacity+'% → '+S.status(b).capacity+'%';
+  const title=actions.find(x=>x[0]===key)[1];
+  const line='第 '+b.turn+' 周 · '+title+'，效率 '+d+'。';
+  const outcome={work:b.progress===a.progress?'这周没能推进，可以先休整。':'课题进度增加 '+(b.progress-a.progress)+' 点。',
+   setback:'压力会跟着学生一起换岛。',ask:'导师给出了反馈。',rest:'这一周留给自己。'}[key];
+  record(line+outcome+aftercare(a,b,code,key),here(code)+' · '+title+'，效率 '+d+'，压力 '+a.stress+'→'+b.stress+'，信心 '+a.confidence+'→'+b.confidence+'，精力 '+a.energy+'→'+b.energy+'，阻力 '+a.lag+'→'+b.lag+'，进度 '+a.progress+'→'+b.progress+'。');
+ });
+}
+function switchMentor(){
+ const code=selected;if(!code||code===mentor)return;
+ transact((before,old,id)=>{
+   R.travel(db,id,old,code);
+   const s=before.state;
+   mentor=code;selected=null;previous=null;
+   const msg='从'+places[old]+'到'+places[code]+'。保留压力 '+s.stress+'、信心 '+s.confidence+'、精力 '+s.energy+'、阻力 '+s.lag+'。';
+   record(msg,msg+' 周数与进度不变。');
+ });
+}
+
+
+// Only projections are cached. A tap that spends a week always rechecks the slot.
+const G=globalThis.BrookGuide,L=S.config.carry,C=S.config.capacity;
+const outings={
+ 'CL-AU':['桥边拆题','芦湾散步'],'RS-HD':['对照清单','林阶小憩'],
+ 'WM-LG':['围炉复盘','树下补眠'],'EX-LA':['讨论新法','观星散心'],
+ 'ST-CT':['拆分步骤','塔下品茶'],'FR-CD':['请教实操','码头看帆'],
+ 'OP-VL':['预约答疑','山涧听泉'],'PR-HP':['核对重点','钟楼听潮']
+};
+const label=k=>actions.find(a=>a[0]===k)[1];
+const outing=(code,k)=>outings[code][k==='ask'?0:1];
+const arrow=(a,b)=>a+' → '+b;
+let lensOverride=null,lensAtStart=null,projectionKey='',projections=new Map(),booked=null;
+function planFor(s,code){
+ const k=JSON.stringify(s);
+ if(projectionKey!==k){projectionKey=k;projections.clear()}
+ if(!projections.has(code))projections.set(code,G.details(s,code));
+ return projections.get(code)
+}
+function reason(s,code){
+ const status=S.status(s),e=S.explain(s),p=planFor(s,code);
+ if(!p.effects.rest)return '已到周数上限，演示记录保持原状。';
+ if(s.energy===0)return '精力已用尽。'+(p.effects.ask.state.energy===0?'只请教补不回精力，先歇一周。':'先休整，或请教这位能帮你补充精力的导师。');
+ if(status.ready)return '压力达到 '+L.workStress+' 且精力剩 '+L.workEnergy+' 或更少时，赶出进度会多积 '+L.workLag+' 格阻力。';
+ if(s.lag)return '请教或休整每周消 '+L.ease+' 格。减压和信心增益暂按 1/'+L.benefitDivisor+' 计算。'+(e.limit<e.potential?'先补精力。':'');
+ if(e.limit<e.potential)return '阻力已清。精力让效率最高只有 '+e.limit+'%，休整能把上限抬回来。';
+ return '阻力已清，效率还差 '+(C.ready-status.capacity)+' 个百分点才能正常推进。';
+}
+function consequence(s,next,k){
+ if(!next)return '本次无法结算';
+ if(k==='work'&&next.progress===s.progress)return '先休养 · 不扣周数';
+ const n=S.status(next).capacity;
+ const delta=next.lag-s.lag;
+ return '效率 '+n+'%'+(delta?' · 阻力 '+format(delta):'');
+}
+function aftercare(a,b,code,k){
+ if(k==='work'&&b.lag>a.lag)return '赶工后阻力增加 '+(b.lag-a.lag)+' 格。';
+ if(!b.energy)return '精力已空，可去'+outing(code,'rest')+'。';
+ if(a.lag&&!b.lag&&!S.status(b).ready)return '阻力已清，还要把效率提到 '+C.ready+'%。';
+ if(!S.status(a).ready&&S.status(b).ready)return '现在可以正常推进了。';
+ if(b.lag<a.lag)return '阻力还剩 '+b.lag+' 格。';
+ return '';
+}
+function coast(s){
+ const cap=S.status(s).capacity;
+ const sun=Math.round(55-0.41*cap),tide=Math.round(66-s.energy*.20),cx=91;
+ const shade=cap<30?'#6e91a0':cap<80?'#77b5ac':'#82c7b5';
+ const cloud=cap<80?'<path d="M53 34Q54 24 66 26Q72 8 85 19Q95 12 101 25Q116 23 120 34Z" fill="#fffced" opacity=".87"/>':'';
+ return '<svg viewBox="0 0 132 80" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="132" height="80" fill="'+(cap<30?'#cededc':cap<80?'#f2ddba':'#ffe6ad')+'"/>'+
+ '<circle cx="'+cx+'" cy="'+sun+'" r="15" fill="#f9924a"/>'+cloud+
+ '<path d="M0 47L24 26L41 43L53 34L81 52L110 32L132 45V80H0" fill="#92b49b"/>'+
+ '<path d="M0 36Q12 28 34 41L68 54L102 49L132 37V80H0" fill="#517f70"/>'+
+ '<rect y="'+tide+'" width="132" height="38" fill="'+shade+'"/>'+
+ '<g transform="translate(0 '+tide+')"><path d="M7 1H49M75 7H103M93 11H108M104 2H123M43 17H65M12 12H28" stroke="#f1ffeb" stroke-width="1.6" stroke-linecap="round"/>'+
+ '<path d="M37 0H70L63 6H43Z" fill="#80462e"/><path d="M53 -26V1" stroke="#623d29" stroke-width="2"/>'+
+ '<path fill="#fff8da" d="M51 -22V-3H37ZM55 -19L70 -3H55Z"/><path d="M53 -26L64 -23L53 -20Z" fill="#d85c34"/></g>'+
+ '<path fill="#22594d" d="M0 79V56Q4 50 18 55L45 81Z"/><path d="M14 54V19M14 29L8 39M14 33L22 45" stroke="#885037" stroke-width="2"/>'+
+ '<path d="M14 8L3 32H8L0 46H29L20 32H25Z" fill="#276757"/></svg>';
+}
+function renderHarbor(code,preview){
+ const s=data(),stat=s&&S.status(s),ready=stat&&stat.ready;
+ const lens=s?(lensOverride||(ready?'mentor':'care')):'mentor';
+ const muted=!watching()&&!!lockIssue;
+ document.documentElement.dataset.tide=!s?'still':ready?'sun':stat.capacity<30?'rain':'dawn';
+ for(const b of many('[data-lens]')){
+   b.setAttribute('aria-pressed',String(lens===b.dataset.lens));
+   b.disabled=!s;
+ }
+ $('autoLens').hidden=!lensOverride||!s;
+ const captions={mentor:journey?'点岛预览其他导师。试走时不会换岛。':'选岛看导师，确认后才换岛。',care:ready?'已可正常推进，岛上数字为休整补回的精力。':'留在各岛，请教或休整到正常推进的最短周数。',yield:'以当前效率，在各岛推进一周能得到的点数。'};
+ text('seaTitle',s?captions[lens]:'记录受保护，暂时只显示导师。');
+ for(const b of islands){
+   const c=b.dataset.code,m=byCode[c];
+   let word=m.kind,aria=m.kind+'导师';
+   if(lens==='care'){
+    const z=planFor(s,c);
+    if(ready){word=z.effects.rest?format(z.effects.rest.diff.energy):'—';aria='休整补精力 '+word}
+    else {word=z.plan?z.plan.length+'周':'—';aria='最快恢复 '+word}
+   } else if(lens==='yield'){
+    const gain=planFor(s,c).effects.work?.diff.progress;
+    word=gain===undefined?'—':gain+'点';aria='可推进 '+word;
+   }
+   b.querySelector('small').textContent=word;
+   b.setAttribute('aria-label',b.dataset.name+' · '+m.kind+' '+c+'，'+aria);
+ }
+ $('harbor').hidden=!s;
+ if(!s)return;
+ const projection=planFor(s,code),steps=projection.plan;
+ const tag=preview?'预览 · ':'';
+ $('postcard').innerHTML=coast(s);
+ const k=steps&&steps[0]||'rest';
+ const a=projection.effects[k];
+ const out=outing(code,k);
+ text('harborTitle',(ready?tag+'本岛休养 · '+out:steps?places[code]+' · 最快 '+steps.length+' 周恢复':'本岛休养 · 暂无完整预测'));
+ text('harborText',!a?'无法预估下一周。':ready?'休整一周，精力 '+format(a.diff.energy)+'，压力 '+format(a.diff.pressure)+'。':
+  '先试试「'+out+'」，精力 '+arrow(s.energy,a.state.energy)+'，效率 '+arrow(stat.capacity+'%',a.status.capacity+'%')+'。');
+ text('plan',watching()||preview||muted?'查看计划':'安排休养');
+ $('plan').disabled=!s;
+}
+function showWhy(){
+ const s=data();if(!s)return;
+ const e=S.explain(s);
+ openInfo('效率从哪里来？','<p class="equation">本周效率 <b>'+e.capacity+'%</b></p>'+
+ '<p>压力高出 '+C.stressFree+' 的部分是 '+e.pressure+'，信心距 '+C.confidenceGoal+' 还差 '+e.confidence+'，精力距 '+C.energyGoal+' 还差 '+e.energy+'。三项相加后除以 '+C.burdenDivisor+' 并向上取整，共扣 '+e.burdenPenalty+' 点。</p>'+
+ '<p>恢复阻力 '+s.lag+' 格，每格再扣 '+C.lagPenalty+' 点。扣完后预计为 '+e.potential+'%。精力又把上限卡在 '+e.limit+'%，取两者较低值。</p>'+
+ '<p>阻力清零、效率达到 '+C.ready+'% 才算正常推进。效率会影响实际进度，换导师和翻看地图都不推进时间。</p>'+
+ '<h3>赶工的代价</h3><p>推进得到点数后，若压力至少 '+L.workStress+' 且精力最多 '+L.workEnergy+'，额外增加 '+L.workLag+' 格阻力。计划里的数值已按本周状态计算。</p>');
+}
+function showPlan(){
+ const s=data(),code=selected||active();
+ if(!s)return;
+ const d=planFor(s,code),steps=d.plan,viewing=watching()||!!selected||!!lockIssue;
+ const intro=steps===null?'当前记录无法给出完整路线。':steps.length===0?'已经能正常推进。你也可以留一周调整状态。':'留在这里，最快 '+steps.length+' 周回到正常推进。';
+ const headline='<p>'+intro+'<br><small>只比较本岛的请教和休整。中途换导师、赶工或受挫，都会重新估算。</small></p>';
+ const reasonText='<p class="callout">'+reason(s,code)+'</p>';
+ let lines='';
+ if(steps&&steps.length){
+  lines+='<ol class="pathList">';
+  for(const [i,t]of d.trace.entries()){
+    lines+='<li><b>+'+(i+1)+' 周</b><span>'+outing(code,t.action)+'</span><span>阻力 '+t.state.lag+'</span><strong>'+t.status.capacity+'%</strong></li>';
+  }
+  lines+='</ol>';
+ }
+ const picks=['rest','ask'].map(k=>{
+   const a=d.effects[k];if(!a)return '';
+   const z=a.diff,n=a.state;
+   const cost=steps&&steps[0]===k?' · 建议先做':'';
+   return '<button data-care="'+k+'" class="carePick" '+(viewing?'disabled':'')+'>'+
+    '<strong>'+outing(code,k)+' <small>'+label(k).replace('一周','').replace('导师','')+cost+'</small></strong>'+
+    '<span>精力 '+format(z.energy)+'　信心 '+format(z.confidence)+'　压力 '+format(z.pressure)+'</span>'+
+    '<span>效率 '+a.status.capacity+'%　阻力 '+n.lag+' 格</span></button>';
+ }).join('');
+ let footer=viewing?(selected&&!watching()?'正在预览。确认换导师后，再来安排本周行动。':watching()?'航线仅供查看。可在航线顶部改选某一周。':'档案只读。'):'点选行动即结算一周，后续由你决定。';
+ openInfo(places[code]+' · 休养计划',headline+reasonText+lines+'<h3>这一周怎么过？</h3><p>'+footer+'</p><div class="careRows">'+picks+'</div>');
+ booked={id:slot,code,raw:current.raw};
+ for(const b of many('[data-care]'))b.onclick=()=>{
+   if(b.disabled||viewing||watching()||commandBusy||selected||lockIssue)return;
+   $('dialog').close();
+   if(!booked||booked.id!==slot||booked.raw!==current.raw||booked.code!==mentor){
+     feedback='学生或导师已经变化，请重新查看计划。';render();return;
+   }
+   act(b.dataset.care);
+ };
+}
+function wireGuide(){
+ for(const btn of many('[data-lens]'))btn.onclick=()=>{lensOverride=btn.dataset.lens;renderMap()};
+ $('autoLens').onclick=()=>{lensOverride=null;renderMap()};
+ $('plan').onclick=$('seePlan').onclick=showPlan;
+ $('why').onclick=showWhy;
+ wireCourse();
+}
+
+
+// Each course runs on a new, anonymous demo copy. No route cursor enters the three slots.
+let journey=null;
+function traceRoute(route,branch){
+ let s=S.create('mi');
+ const out=[{s,old:s,code:'PR-HP',description:route.brief,title:route.title}];
+ route.steps.forEach((step,i)=>{
+  const old=s,code=step.code,changed=i===branch?.i;
+  const key=changed?branch.action:step.action;
+  s=S.step(s,code,key);
+  const note=changed?'改选了'+label(key)+'，之后仍按原事件顺序试走。':step.note;
+  const outcome=key==='work'&&s.progress===old.progress?' 这次计划中的推进没有收获。':'';
+  out.push({s,old,code,key,title:step.chapter,description:note+outcome});
+ });
+ return out;
+}
+const efficiency=point=>S.status(point.s).capacity;
+function curve(values,css){
+ return '<polyline class="'+css+'" points="'+values.map((v,i)=>[i*20,85-.78*v].join(',')).join(' ')+'" fill="none" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+}
+function plot(points,series,base,cursor,branch){
+ const orig=base.map(b=>b[0]),values=series.map(efficiency),t=points.map(efficiency);
+ const x=cursor*20,y=85-.78*t[cursor];
+ const marks=[0,6,12,18,24].map(i=>'<path d="M'+(i*20)+' 0V86" stroke="#c0ccbc" stroke-dasharray="3 3"/>').join('');
+ const bounds=85-C.ready*.78;
+ const bg='<path d="M0 '+bounds+'H480" stroke="#94b19a" stroke-width="1" stroke-dasharray="7 3"/>'+marks;
+ const line=curve(values,'candidate')+curve(orig,'frozen')+(branch?curve(t,'diverted'):'');
+ const area='<polygon points="0,86 '+t.map((v,i)=>[i*20,85-.78*v].join(',')).join(' ')+' 480,86" fill="#77baa4" opacity=".18"/>';
+ const marker='<path d="M'+x+' 0V86" stroke="#b45b28" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#b84d27" stroke="#fff7de" stroke-width="2"/>';
+ return '<svg viewBox="-5 -2 490 93" aria-hidden="true" preserveAspectRatio="none">'+bg+area+line+marker+'</svg>';
+}
+function updateRoute(index,week,branch=null){
+ const r=book[index],normal=traceRoute(r,null);
+ journey={r,index,normal,branch};
+ scenes=branch?traceRoute(r,branch):normal;
+ setDemo(week);
+}
+function openRoute(){
+ if(commandBusy)return;
+ if(journey){leaveDemo();return}
+ if(!watching()){qualityAtStart=quality;lensAtStart=lensOverride}
+ lensOverride=null;selected=null;
+ updateRoute(0,0);
+}
+function renderCourse(){
+ const viewing=!!journey;
+ $('voyage').hidden=!viewing;$('routes').disabled=commandBusy;
+ $('routes').setAttribute('aria-pressed',String(viewing));
+ text('routeTitle',viewing?'退出航线':'三条航线');
+ $('demo').hidden=viewing;
+ if(!viewing)return;
+ const {r,index,normal,branch}=journey,n=example,scene=scenes[n],a=scene.s,p=S.status(a),end=n===r.steps.length;
+ $('course').value=String(index);
+ text('seed','种子 '+r.seed);text('period','第 '+n+' / '+r.steps.length+' 周');
+ const next=r.steps[n],chapter=n?scene.title:'出发之前';
+ text('chapter',chapter);
+ text('weekEvent',(n?places[scene.code]+' · '+label(scene.key)+'　':'')+scene.description);
+ const cp='效率 '+p.capacity+'% · 进度 '+a.progress+' · 阻力 '+a.lag;
+ const hint=end?'旅程结束，可回看或另选。':(r.pivots.includes(n)?'选择点　':'下周　')+places[next.code]+' · '+label(branch?.i===n?branch.action:next.action);
+ text('weekChange',cp+'　'+hint);
+ $('seek').max=r.steps.length;$('seek').value=n;
+ $('seek').setAttribute('aria-valuetext','第 '+n+' 周，'+cp);
+ $('earlier').disabled=!n;text('later',end?'重新看':'下一周');
+ $('redirect').disabled=end;text('redirect','改选下周');
+ const frozen=baseline[index][n];
+ text('numbers',efficiency(normal[n])+'% / '+frozen[0]+'%'+(branch?' / '+p.capacity+'%':''));
+ $('trialKey').hidden=!branch;
+ $('trend').innerHTML=plot(scenes,normal,baseline[index],n,branch);
+ $('ticks').replaceChildren(...[0,6,12,18,24].map(w=>{
+   const b=document.createElement('button');
+   b.textContent=w?w+'周':'出发';b.dataset.week=w;b.setAttribute('aria-pressed',String(n===w));return b;
+ }));
+ $('detour').hidden=!branch;
+ if(branch){
+   const last=scenes.at(-1),b=normal.at(-1);
+   text('detourText','第 '+(branch.i+1)+' 周改为'+label(branch.action)+'，其余事件不变。末周进度 '+arrow(b.s.progress,last.s.progress)+' 点，效率 '+arrow(efficiency(b)+'%',efficiency(last)+'%')+'。');
+ }
+}
+function chooseNext(){
+ if(!journey||commandBusy||example>=journey.r.steps.length)return;
+ const {r,index,normal,branch}=journey;
+ const week=example,step=r.steps[week],start=normal[week].s,code=step.code;
+ const origin=normal.at(-1);
+ const screens=['work','ask','rest'].map(key=>{
+   const sc=traceRoute(r,{i:week,action:key}),now=sc[week+1],later=sc[Math.min(week+2,r.steps.length)],end=sc.at(-1);
+   const diff=G.delta(start,now.s),noGain=key==='work'&&!diff.progress;
+   const same=key===step.action;
+   return '<button class="routePick" data-alternative="'+key+'" '+(noGain?'disabled':'')+'>'+
+    '<strong>'+label(key)+(same?' · 原安排':key!=='work'?' · '+outing(code,key):'')+'</strong>'+
+    '<span>本周进度 '+format(diff.progress)+'，精力 '+format(diff.energy)+'，阻力 '+format(diff.lag)+'</span>'+
+    '<span>效率 '+efficiency(now)+'%'+(week+2<=r.steps.length?'，再过一周 '+efficiency(later)+'%':'')+'</span>'+
+    '<span class="endstat">第 24 周　进度 '+end.s.progress+' 点　效率 '+efficiency(end)+'%</span></button>';
+ }).join('');
+ openInfo('第 '+(week+1)+' 周 · '+places[code],'<p>'+step.note+'<br>原安排为'+label(step.action)+'，原路线末周得到 '+origin.s.progress+' 点进度。</p>'+
+   '<p class="callout">'+(branch?'重新选择会替换上一次改选。':'只替换本周，后续事件按原顺序继续。')+'从原航线第 '+week+' 周的状态试走，不写学生档。</p>'+
+   '<div class="alternatives">'+screens+'</div>');
+ for(const b of many('[data-alternative]'))b.onclick=()=>{
+   if(b.disabled)return;
+   const key=b.dataset.alternative;
+   $('dialog').close();
+   updateRoute(index,week+1,key===step.action?null:{i:week,action:key});
+ };
+}
+function wireCourse(){
+ $('course').replaceChildren(...book.map((r,i)=>new Option((i+1)+' · '+r.title,String(i))));
+ $('course').onchange=()=>updateRoute(Number($('course').value),0);
+ $('routes').onclick=openRoute;
+ $('returnHome').onclick=leaveDemo;
+ $('seek').oninput=e=>{if(journey)setDemo(Number(e.target.value))};
+ $('earlier').onclick=()=>{if(journey&&example>0)setDemo(example-1)};
+ $('later').onclick=()=>{if(journey)setDemo((example+1)%scenes.length)};
+ $('pivot').onclick=()=>{
+   if(!journey)return;
+   const a=journey.r.pivots;
+   setDemo(a.find(i=>i>example)??a[0]);
+ };
+ $('redirect').onclick=chooseNext;
+ $('clearChoice').onclick=()=>{if(journey)updateRoute(journey.index,example)};
+ $('ticks').onclick=e=>{
+   const b=e.target.closest('[data-week]');
+   if(journey&&b)setDemo(Number(b.dataset.week));
+ };
+}
+
+function openInfo(title,html){
+ text('modalTitle',title);$('copy').innerHTML=html;$('dialog').showModal();$('dialog').scrollTop=0;
+}
+function mentorInfo(){
+ const code=selected||active(),m=byCode[code],s=data();
+ const values=m.values.map((v,i)=>'<div>'+['反馈','压力','自主','边界'][i]+'<b>'+v+'</b></div>').join('');
+ const rows=s?actions.map(([k,label])=>{
+   const n=forecast(s,code,k);
+   return '<tr><th>'+label.replace('一周','').replace('模拟','').replace('课题','').replace('导师','')+'</th>'+
+      ['stress','confidence','energy','lag','progress'].map(f=>'<td>'+(n?format(n[f]-s[f]):'—')+'</td>').join('')+'</tr>';
+ }).join(''):'';
+ const table=s?'<h3>以当前学生试算一周</h3><table><thead><tr><th>行动</th><th>压力</th><th>信心</th><th>精力</th><th>阻力</th><th>进度</th></tr></thead><tbody>'+rows+'</tbody></table><small>表中每一行都从此刻的状态单独计算。数值已考虑上下限和恢复阻力。查看不会扣周数。</small>':'';
+ openInfo(here(code)+'导师','<p><strong>'+code+'　'+m.type+'</strong>　'+m.clues+'</p><div class="traits">'+values+'</div><small>上面四项取自原版导师卡，描述带教方式。学生的当前属性单独计算。</small><h3>'+S.rules[code].style+'</h3><p>'+S.rules[code].tip+'</p>'+table);
+}
+function instructions(){
+ openInfo('在群岛上研习','<h3>从鸣钟岛出发</h3><p>选一名学生，安排每一周。点岛屿预览带教风格，再点“确认换导师”。换岛不会消耗周数，也不会清除压力、信心、精力、恢复阻力或课题进度。</p>'+
+ '<h3>休养与赶工</h3><p>地图可切换三种标记。休养显示留在各岛请教或休整，到正常推进所需的最短周数。选岛后可预览计划。点“确认换导师”才换岛，点“本周”按钮才结算一周。已能正常推进时，休养标记改为实际能补回的精力。</p><p>若本周推进有收获，结算后压力至少 '+L.workStress+' 且精力不超过 '+L.workEnergy+'，会多 '+L.workLag+' 格阻力。推进预计为零时按钮会停用，休整仍可用。阻力未清时，当周减压和信心增长都按 1/'+L.benefitDivisor+' 计算。只有休整一定能补回精力，导师的请教效果各不相同。</p>'+
+ '<h3>三条航线</h3><p>每条 24 周。拖动时间线，或跳到另一个选择点。可在某一周试选别的行动，之后沿用同一串事件。重新改选会替换上一次分岔。航线不写学生档，退出或关闭后回到自己的槽位。</p>'+
+ '<h3>试试同一个米团</h3><p>先模拟两次退稿，再到芦湾岛请教溪鸭。换到暖巢岛休整，回芦湾岛再请教两周。观察效率如何逐渐回来。顶部“看示范”会用临时副本演一遍，不动你的进度。</p>'+
+ '<h3>效率为什么会变？</h3><p>只有推进课题能积累进度，实得点数按导师基础进度乘以当前效率向下取整。高压力、低信心、精力不足和恢复阻力都会影响效率。一次退稿加 '+L.setbackLag+' 格阻力，最多 '+L.maxLag+' 格。请教或休整每周减 '+L.ease+' 格。阻力为零且效率至少 '+C.ready+'% 时恢复正常推进。</p>'+
+ '<h3>演示档留在哪里？</h3><p>三位学生各有一个本机记录。使用同一浏览器和同一入口重开，才能继续读取。隐私模式、文件改名、移动路径或清除站点数据可能使记录不可用。随手记仅保留本次打开的最近 40 条。</p>'+
+ '<p>原版在第一年开局三选一，旧档只存设置。此处不读取或更新原版记录。八岛自由切换、演示槽和每周数值是候选规则，地图画质只改变这张示意图的细节。</p>'+
+ '<button id="oldDemo" type="button">验证旧档副本可还原</button><p id="oldResult" role="status"></p>');
+ $('oldDemo').onclick=()=>{
+   const copied='  {"bird":1, "seed":1116, "gentle":false, "lang":"zh"}\n';
+   const result=R.previewLegacy(copied,'mi');
+   text('oldResult',R.rollback(result)===copied?'模拟设置原文逐字一致。新建学生的初值为压力 '+result.state.stress+'、信心 '+result.state.confidence+'、精力 '+result.state.energy+'、阻力 0。本次只在内存里试算。':'验证失败。');
+   $('oldResult').scrollIntoView({block:'nearest'});
+ };
+}
+for(const b of islands)b.addEventListener('click',()=>{
+ if((watching()&&!journey)||commandBusy)return;
+ const choice=b.dataset.code;
+ selected=active()===choice?null:choice;
+ if(!selected&&!watching())feedback='仍在'+places[mentor]+'，周数和学生状态不变。';
+ render();
+ if(selected&&window.matchMedia('(max-width:700px)').matches){
+  const c=$('mentorCard');if(c.getBoundingClientRect().bottom>innerHeight-5)c.scrollIntoView({block:'nearest'});
+ }
+});
+$('toActions').onclick=()=>document.querySelector('.student').scrollIntoView({block:'center'});
+$('toSea').onclick=()=>document.querySelector('.chartcard').scrollIntoView({block:'start'});
+$('travel').onclick=switchMentor;
+$('cancel').onclick=()=>{if(commandBusy)return;selected=null;render()};
+$('slot').onchange=()=>{
+ const val=$('slot').value;
+ if(!ids.includes(val)||watching()||commandBusy)return;
+ slot=val;readStudent();feedback='';if(!setPref('slot',val))feedback='已切换学生。浏览器没有保存上次选择，重开时可手动选回。';
+ render();
+};
+$('actions').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');
+ if(b && !b.disabled && $('actions').contains(b))act(b.dataset.action);
+});
+for(const b of many('button[data-quality]'))b.onclick=()=>{
+ quality=b.dataset.quality;
+ if(!watching()&&!setPref('quality',quality)){feedback='只在本页调整地图画质，学生状态不变。';renderStudent()}
+ renderMap();
+};
+let qualityAtStart;
+function leaveDemo(){
+ if(!watching())return;
+ quality=qualityAtStart;journey=null;scenes=briefScenes;lensOverride=lensAtStart;setDemo(-1)
+}
+$('demo').onclick=()=>{if(watching())leaveDemo();else{qualityAtStart=quality;lensAtStart=lensOverride;lensOverride=null;setDemo(0)}};
+$('leave').onclick=leaveDemo;
+$('next').onclick=()=>{if(watching())setDemo((example+1)%scenes.length)};
+$('prev').onclick=()=>{if(example>0)setDemo(example-1)};
+$('detail').onclick=mentorInfo;$('help').onclick=instructions;$('close').onclick=()=>$('dialog').close();
+$('logbutton').onclick=()=>{
+ const show=$('log').hidden;$('log').hidden=!show;$('logbutton').setAttribute('aria-expanded',String(show));
+};
+window.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||$('dialog').open||commandBusy)return;
+ if(selected){selected=null;render()}else if(watching())leaveDemo()
+});
+function sync(){
+ if(temporary||watching()||commandBusy)return;
+ const raw=R.load(db,slot);let code;
+ try{code=R.route(db,slot)}catch{code=null}
+ if(raw.kind!==current.kind||raw.raw!==current.raw||code!==mentor||visitFallback){
+   readStudent();feedback='检测到其他页面的变化，已重新读取学生与导师。';render();
+ }
+}
+window.addEventListener('storage',e=>{if(e.key===null||[R.key(slot),R.routeKey(slot)].includes(e.key))sync()});
+window.addEventListener('pageshow',sync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+// Explicit, single-slot copy. A route change or a newer snapshot invalidates preview.
+let pending=null,copyBusy=false;
+function notice(s){text('copyInfo',s)}
+function resetCopy(s=''){
+ pending=null;$('copyConfirm').hidden=true;$('copyCancel').hidden=true;
+ if(s)notice(s)
+}
+function refreshCopy(){
+ const b=$('transfer');
+ b.hidden=watching();
+ if(pending&&(watching()||slot!==pending.id||selected))resetCopy();
+ if(!pending&&!copyBusy){
+  $('copyShow').disabled=temporary||!!lockIssue||!!selected||commandBusy;
+  if(temporary)notice('本页未开放本机存储，无法复制。');
+  else if(lockIssue)notice('此槽的潮汐记录需要检查，已停止复制。');
+  else if(selected)notice('请先完成或取消换岛。');
+  else{
+   try{
+    const snap=validSeed(window.localStorage,slot);
+    const own=current.kind==='ok'||window.localStorage.getItem(R.routeKey(slot))!==null;
+    $('copyShow').disabled=!!snap||own||commandBusy;
+    notice(snap?'当前学生从原群岛复制而来。此后两边各自保存。':own?'当前学生已有潮汐记录，保留此处进度。':'可将原群岛的同名学生与导师复制到这个空槽。原记录会保留。')
+   }catch{notice('无法确认当前档案，已停止复制。');$('copyShow').disabled=true}
+  }
+ }
+}
+function sourceSnapshot(id){
+ if(!ids.includes(id)||temporary||slot!==id||lockIssue||selected||watching()||commandBusy)throw Error('BUSY');
+ const st=window.localStorage;
+ if([seedKey(id),R.key(id),R.routeKey(id)].some(k=>st.getItem(k)!==null))throw Error('EXISTS');
+ const a=st.getItem(P1+'student.'+id);
+ const mentor=st.getItem(P1+'mentor.'+id)??'PR-HP';
+ if(a===null)throw Error('EMPTY');
+ if(R.load({getItem:()=>a},id).kind!=='ok'||!Object.hasOwn(S.rules,mentor))throw Error('INVALID');
+ return {v:1,student:a,mentor}
+}
+$('copyShow').onclick=()=>{
+ if(copyBusy)return;
+ try{
+  const prior=sourceSnapshot(slot),s=JSON.parse(prior.student);
+  if(!navigator.locks?.request)throw Error('LOCKS');
+  pending={id:slot,raw:JSON.stringify(prior)};
+  $('copyConfirm').hidden=false;$('copyCancel').hidden=false;
+  notice('准备复制'+birds[slot].name+'与'+places[prior.mentor]+'导师。已过 '+s.turn+' 周，压力 '+s.stress+'，信心 '+s.confidence+'，精力 '+s.energy+'，阻力 '+s.lag+'，进度 '+s.progress+'。确认后仅此空槽开始独立存档。')
+ }catch(e){resetCopy(e.message==='EMPTY'?'原群岛还没有这名学生的周记录。可先回原群岛行动一周。':e.message==='LOCKS'?'此浏览器不支持安全复制，可独立试玩潮汐。':'旧档无法读取、版本不兼容或目标已有记录。未复制。')}
+};
+$('copyCancel').onclick=()=>resetCopy('已取消。两边进度均无变化。');
+$('copyConfirm').onclick=async()=>{
+ if(!pending||copyBusy)return;
+ const hold=pending;copyBusy=true;
+ let ok=false,attempted=false;
+ try{
+  await navigator.locks.request(P1+'student.'+hold.id,()=>navigator.locks.request(R.key(hold.id),()=>{
+   if(pending!==hold||JSON.stringify(sourceSnapshot(hold.id))!==hold.raw)throw Error('STALE');
+   const st=window.localStorage;
+   st.setItem(seedKey(hold.id),hold.raw);attempted=true;
+   if(st.getItem(seedKey(hold.id))!==hold.raw)throw Error('VERIFY');
+   ok=true
+  }))
+ }catch{}
+ copyBusy=false;resetCopy();readStudent();render();
+ notice(ok?'已复制同一名学生和导师。两边从此各自保存。':attempted?'写入结果未确认，请重开核对。':'记录变动、目标已有进度或浏览器拒绝保存。未复制，请重新预览。')
+};
+window.addEventListener('storage',e=>{
+ if(e.key===seedKey(slot)){resetCopy();sync();refreshCopy()}
+ else if(pending&&(e.key===null||e.key===P1+'student.'+slot||e.key===P1+'mentor.'+slot))resetCopy('原群岛已改变，请重新预览。')
+});
+setup();wireGuide();readStudent();render();
+
+
+})();
+</script>
+</body>
+</html>

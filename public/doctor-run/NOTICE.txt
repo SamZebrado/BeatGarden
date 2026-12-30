@@ -1,0 +1,4 @@
+Doctor Run / 博士快跑 - early public preview, low quality
+This separate demo is based on the author's Brook3-I-28 game package. Low-tier geometry, characters, scenery, SVG icons and text were designed procedurally for the project. No high-tier binary model/texture bundle, prerecorded voices or music is included. Original sound effects use Web Audio oscillator synthesis.
+Third-party code and typeface included: Three.js (MIT; copyright 2010–2023 three.js authors), the embedded Google font (SIL Open Font License 1.1; copyright Google 2010–2012). Full original license notices are retained inside course/index.html.
+The game uses fictional mentor archetypes and fictional dialogue. The release is an early preview; the high-quality art, voices and mobile rendering optimization are under development.
