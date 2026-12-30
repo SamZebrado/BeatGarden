@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc --noEmit",
-    "size:check": "node tools/check_size_budget.mjs"
+    "size:check": "node --test tools/check_size_budget.test.mjs && node tools/check_size_budget.mjs"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",

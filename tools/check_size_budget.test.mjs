@@ -1,4 +1,4 @@
-import { test } from 'vitest';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,9 +10,9 @@ const budget = resolve('tools/check_size_budget.mjs');
 const prefix = 'doctor-run/course/assets/bgm/';
 const tracks = ['alpha', 'beta', 'gamma'].map((name) => `${prefix}guai-dao-${name}.mp3`);
 
-function withFixture(run: (root: string, put: (path: string, value: string | Buffer) => void, check: () => { status: number | null; output: string }) => void) {
+function withFixture(run) {
   const root = mkdtempSync(join(tmpdir(), 'beatgarden-size-'));
-  function put(path: string, value: string | Buffer) {
+  function put(path, value) {
     const dest = join(root, path);
     mkdirSync(dirname(dest), { recursive: true });
     writeFileSync(dest, value);
@@ -36,7 +36,7 @@ function withFixture(run: (root: string, put: (path: string, value: string | Buf
     rmSync(root, { recursive: true, force: true });
   }
 }
-function addTracks(put: (path: string, value: string | Buffer) => void, bytes = [4_193_110, 4_441_940, 4_441_942]) {
+function addTracks(put, bytes = [4_193_110, 4_441_940, 4_441_942]) {
   tracks.forEach((name, i) => put(`dist/${name}`, Buffer.alloc(bytes[i], 7 + i)));
 }
 
