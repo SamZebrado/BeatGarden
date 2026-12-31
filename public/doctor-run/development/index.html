@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#153f40">
+<meta name="description" content="博士快跑的公开试玩状态、后续世界设定和开发计划。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>施工中｜开发计划与当前进展 · 博士快跑</title>
+<style>
+:root{--ink:#183e3d;--dim:#506d60;--paper:#f9f7ed;--white:#fffef8;--green:#103f40;--mint:#dcebdc;--gold:#ffd278;--line:#d9dece;--link:#135d52;--warm:#805320}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+a{color:var(--link);text-decoration:underline;text-underline-offset:4px;touch-action:manipulation}a:focus-visible{outline:3px solid #cb5728;outline-offset:4px;border-radius:4px}a:hover{text-decoration-thickness:2px}
+nav,main,footer{width:min(1016px,92%);margin-inline:auto}nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:700}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav span{color:var(--dim);font-size:12px;letter-spacing:.1em}
+.hero{position:relative;overflow:hidden;background:var(--green);color:#fffcef;border-radius:28px;padding:34px clamp(22px,5%,50px);display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 200px;align-items:center}.eyebrow{font-weight:750;color:#f5ca73;letter-spacing:.1em;font-size:13px}.hero h1{font-size:clamp(31px,5.4vw,55px);line-height:1.18;letter-spacing:.015em;margin:7px 0 15px}.hero .lede{color:#e2eadc;max-width:39em;margin:0;font-size:17px}.hero-art{position:relative;display:grid;place-items:center;height:190px;isolation:isolate}.hero-art:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #d9f1cc36;border-radius:50%;z-index:-1;background:#559f9222;box-shadow:0 0 0 17px #559f9215}.hero-art svg{width:173px;display:block}
+.go{display:inline-flex;min-height:47px;align-items:center;justify-content:center;gap:9px;padding:10px 20px;border-radius:13px;background:var(--gold);color:var(--green);font-weight:780;text-decoration:none;margin:20px 0 0}.go:hover{background:#ffdf94}.go.alt{background:#e4efdf;color:#16493f;margin-top:0;font-size:14px}
+.release{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.release span,.pill{display:inline-flex;align-items:center;gap:6px;border-radius:100px;font-size:13px;font-weight:750;padding:5px 12px;line-height:1.5}.release span{background:#3c6b65;color:#fff9db}.release span:first-child{background:#f8d78d;color:#513610}
+.note{margin:12px 2px 22px;font-size:14px;color:var(--dim)}.toc{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 26px}.toc a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;background:#fffef8;border:1px solid var(--line);border-radius:16px;padding:7px 14px;font-size:14px;text-decoration:none;font-weight:700}
+section{margin-bottom:30px;scroll-margin-top:18px}section>h2{font-size:clamp(24px,3.5vw,32px);letter-spacing:.01em;line-height:1.3;margin:0 0 8px}section>p{max-width:65em;margin:0 0 15px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:21px;min-width:0}.card h3{font-size:19px;line-height:1.4;letter-spacing:.005em;margin:7px 0 8px}.card p{margin:0;color:#3d5c51}.card p+p{margin-top:10px}.card ul{margin:8px 0 0;padding-left:1.3em}.card li{padding:2px 0}.kicker{font-size:13px;letter-spacing:.09em;font-weight:750;color:#507466}
+.pill.now{background:#e5f0df;color:#285c3d}.pill.wip{background:#fae8bf;color:#765019}.pill.future{background:#e5eaf0;color:#345167}.mini{font-size:13px;color:var(--dim);margin-top:10px!important}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}.path>span{background:#e9f0e5;border-radius:10px;padding:5px 11px;font-size:14px;font-weight:740}.path b{font-size:15px;color:#4e796e}.path .alt-path{background:#f5ebd7;color:#795019}.diagram{margin:16px 0 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.diagram div{border-radius:10px;background:#edf3e7;display:flex;flex-direction:column;align-items:center;padding:9px 4px;line-height:1.4;font-weight:700}.diagram b{font-size:22px;color:#356c5f}.diagram span{font-size:12px;color:var(--dim);font-weight:600}
+.milestones{list-style:none;margin:6px 0;padding:0;display:grid;gap:11px}.milestones li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:15px 17px}.step{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#dcebdc;color:#27664e;font-weight:800;font-size:15px}.milestones h3{font-size:18px;line-height:1.45;margin:0 0 4px}.milestones p{font-size:15px;color:#3d5c51;margin:0}.feedback{padding:23px;background:#efe9d6;border:1px solid #dfd4b8;border-radius:22px}.feedback h2{margin:0;font-size:24px;line-height:1.4}.feedback p{margin:10px 0 0}.feedback a{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+footer{border-top:1px solid var(--line);padding:14px 0 max(26px,env(safe-area-inset-bottom));display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--dim)}footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+@media(max-width:680px){.hero{grid-template-columns:1fr;gap:0;padding:25px 21px;border-radius:21px}.hero .lede{font-size:15px}.hero-art{display:none}.grid{grid-template-columns:1fr;gap:12px}.card{padding:18px}nav{min-height:54px}section{margin-bottom:25px}.note{font-size:13px}.toc{margin:12px 0 23px}.toc a{padding:7px 12px}.feedback{padding:18px}.diagram{gap:6px}.diagram div{padding:8px 2px}}
+@media(max-width:360px){main,nav,footer{width:94%}.card{padding:15px}.hero{padding:21px 16px}.diagram b{font-size:19px}.diagram span{font-size:11px}}
+</style>
+</head>
+<body>
+<nav aria-label="返回"><a href="../">← 博士快跑试玩入口</a><span>BEATGARDEN · 研习群岛</span></nav>
+<main>
+<header class="hero">
+<div><div class="eyebrow">开发日志　/　施工中</div>
+<h1>开发计划<br>与当前进展</h1>
+<p class="lede">《博士快跑》想让玩家体验学徒入门时的艰辛与挑战。一路上既有新的知识、朋友与机会，也会遇到难做的题、误会和挫折。跑过去只是第一步，还要学会找到自己的节奏。</p>
+<div class="release"><span>初步试玩开放</span><span>正式版目标：2027 年 6 月</span></div>
+<a class="go" href="../">体验当前试玩 <span aria-hidden="true">→</span></a></div>
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg"><ellipse cx="90" cy="137" rx="74" ry="15" fill="#062f31"/><path d="M17 121 Q21 93 46 101 Q72 79 90 98 Q121 74 156 107 L165 122 Q90 151 17 121Z" fill="#76b38d"/><path d="M23 120Q90 143 159 118L145 133Q89 154 33 135Z" fill="#3b846d"/><path d="M24 119 Q77 110 94 132 Q119 136 158 120" fill="none" stroke="#e3ca8a" stroke-width="12" stroke-linecap="round"/><path d="M45 108 41 32M126 103 133 19M144 106 153 48" fill="none" stroke="#c8d881" stroke-width="5" stroke-linecap="round"/><path d="M42 53 23 44 40 49 56 43 47 56M43 77 22 67 42 73 58 62 49 78M132 43 112 33 133 40 151 33 140 47M130 67 109 55 131 61 152 53 139 70M149 81 137 67 151 75 165 65" fill="#8bbf88" stroke="none"/><circle cx="90" cy="76" r="26" fill="#ffda72"/><ellipse cx="87" cy="103" rx="31" ry="25" fill="#ffe696"/><path d="M76 76 56 82 74 89Z" fill="#e69e48"/><circle cx="83" cy="73" r="3.7" fill="#293b38"/><path d="M95 95Q109 83 117 96Q113 112 101 115" fill="#f7be62"/></svg>
+</div>
+</header>
+<p class="note">更新于 2026 年 12 月 31 日。本页把已上线内容、正在打磨的内容和未来设想分开列出；正式版日期与具体玩法仍可能随测试调整。</p>
+<div class="toc" aria-label="本页目录"><a href="#available">现在能玩</a><a href="#polish">正在打磨</a><a href="#future">未来规划</a><a href="#path">开发路线</a><a href="#feedback">反馈与投稿</a></div>
+
+<section id="available" aria-labelledby="available-title">
+<h2 id="available-title">现在能玩到什么？</h2>
+<p><span class="pill now">已开放</span> 这些功能已在当前公开试玩中，而不是预告里的未来功能。</p>
+<div class="grid">
+<article class="card"><div class="kicker">01　竹溪跑道</div><h3>四学年跑酷</h3><p>三条跑道、左右换道、跳跃、滑步与冥想。观察障碍，尝试连躲、收集灵感碎片、获得奖励，跑到下一学年。</p><p>八卦导师阵可以浏览八种导师，本局实际从三位可选导师中选择。<a href="../course/">进入跑道</a></p></article>
+<article class="card"><div class="kicker">02　研习群岛</div><h3>换导师，经历会留下</h3><p>群岛里的学生有压力、信心、精力、恢复阻力、效率和课题进度。可以选择推进、求助或休整；换岛时原有状态会保留，不会立即重置。</p><p class="mini">目前群岛周制与跑道结算分开，本机浏览器保存。<a href="../islands/">前往群岛</a></p></article>
+<article class="card"><div class="kicker">03　彩蛋技能</div><h3>练习有了新花样</h3><ul><li>闪身步：通过真正换道躲闪解锁，装备后有安全相邻道才瞬闪。</li><li>浪子踢球：通过实际跃过低栏解锁，装备后可踢开单一普通低栏。</li><li>铁山靠：灵感碎片兑换肩靠动作，目前仅演出，不加分。</li></ul><p class="mini">前两项每局一次，自动生效时不计原躲闪分；技能可选择开启。</p></article>
+<article class="card"><div class="kicker">04　潮汐手记</div><h3>停下来也有选择</h3><p>试走三条航线，观察休整前后的差别；潮汐与原群岛单独保存。导师文字支持多种字幕语言，本版保留文字与现有程序音效，角色对白配音仍未上线。</p><p class="mini">目前公开跑道仅开放低画质，高画质与手机体验还在优化。<a href="../tides/">打开潮汐手记</a></p></article>
+</div></section>
+
+<section id="polish" aria-labelledby="polish-title">
+<h2 id="polish-title">正在打磨什么？</h2>
+<p><span class="pill wip">制作与测试中</span> 以下工作尚未合入公开正式试玩。</p>
+<div class="grid">
+<article class="card"><h3>角色和表现</h3><p>重做角色体型、羽毛、服装与表情，改善跑、跳、转身和技能动作。不同导师不只换一套颜色，也要从剪影、姿态和说话方式看出区别。</p></article>
+<article class="card"><h3>岛屿与风景</h3><p>细化古建、竹溪、山水、植被和光影，逐步建立可辨识的群岛风貌。先让路、障碍物和角色动作清楚，再增加细节。</p></article>
+<article class="card"><h3>移动端与性能</h3><p>精细画质和轻量画质分别测试，兼顾手机触控、帧率及存档兼容。高画质候选通过实际测试后再开放。</p></article>
+<article class="card"><h3>角色、台词与声音</h3><p>完善原创人物的性格、长处、短处、做事方式和对话；准备合适的音乐、原创对白及音效。声音、动作和台词逐项验收，不把概念图当成正式画面。</p></article>
+</div></section>
+
+<section id="future" aria-labelledby="future-title">
+<h2 id="future-title">正式版想做成怎样的世界？</h2>
+<p><span class="pill future">规划，非当前已上线</span> 下面是未来方向，具体规则与数值会随着游玩反馈调整。</p>
+<div class="grid">
+<article class="card"><h3>八卦群岛，十六位导师</h3><p>用八卦建立八种不同的行为与互动风格，每类设两位接近不同性格端点的原创角色，共十六位。一端更偏向尊重、支持学生，另一端更可能控制、为自己打算。卦象用来组织世界和性格，不是人格好坏排行榜。</p>
+<div class="diagram" aria-label="八卦作为未来八类角色的世界图例"><div><b>乾</b><span>两种倾向</span></div><div><b>坤</b><span>两种倾向</span></div><div><b>震</b><span>两种倾向</span></div><div><b>巽</b><span>两种倾向</span></div><div><b>坎</b><span>两种倾向</span></div><div><b>离</b><span>两种倾向</span></div><div><b>艮</b><span>两种倾向</span></div><div><b>兑</b><span>两种倾向</span></div></div><p class="mini">有责任心的角色也可能判断失误；难相处的角色也可能有能力和经验。故事里的人和事件都是虚构的。</p></article>
+<article class="card"><h3>不止四学年，一条路之外还有路</h3><p>规划从学徒的本科阶段走起，选择本科四年后直博四至五年的路线，或不同的硕士、博士阶段组合。也可能遇到延期、转向、休整或重新出发的支线。</p><div class="path" aria-label="候选学段路线"><span>本科 4 年</span><b aria-hidden="true">→</b><span>直博 4–5 年</span><span class="alt-path">或硕士＋博士</span><b aria-hidden="true">→</b><span class="alt-path">可选支线</span></div><p class="mini">学段时长是游戏规划，不对应现实中的固定毕业期限。角色外观和动作能力计划随阶段成长变化。</p></article>
+<article class="card"><h3>遇到误会，怎样继续做事？</h3><p>探索复杂人际关系中的不同解释和应对：可以沟通、求助、改变做法，也可以暂时歇一歇。过去的挫折可能延续到别的岛，但玩家能逐步恢复，学习辨认自己的需要。</p><p>不同角色的判断有时会受环境影响，不把一次失误写成永远改不了的性格。</p></article>
+<article class="card"><h3>跑法多一点，选择再多一点</h3><p>尝试开发并行路线、墙面与顶部跑道、跳跃滞空等不同移动方式，增添有节奏、有辨识度的动作。</p><p>特技应有明确的使用条件、代价和限制，不靠一个万能技能清掉所有难题。新技能是否保留，以实际可玩性决定。</p></article>
+<article class="card"><h3>每年的记录，不只有最快</h3><p>计划增加年度评分、阶段性成长记录和“休闲高手”等不同玩法目标。可以追求高分和连躲，也可以研究路线、管理资源、找到适合自己的节奏。</p><p>游戏不设一种人人必须选择的成功方式；休息、恢复与长期成长也有意义。</p></article>
+<article class="card"><h3>一边制作，一边试跑</h3><p>逐步加入新导师、事件、地图区域和更多原创素材，优先把一个完整可玩的片段做扎实。合适的测试版本会不定期放出，保持原试玩入口，便于体验之后的更新。</p></article>
+</div></section>
+
+<section id="path" aria-labelledby="path-title">
+<h2 id="path-title">接下来怎么开发？</h2>
+<ol class="milestones">
+<li><span class="step">1</span><div><h3>完善当前试玩</h3><p>先修画面、动作、障碍辨识和触屏反馈，把已有跑酷与状态玩法做好。</p></div></li>
+<li><span class="step">2</span><div><h3>拓展群岛与人物</h3><p>让八类十六位原创导师逐渐有各自的事件、性格和成长互动；增加更多地图与学段路线。</p></div></li>
+<li><span class="step">3</span><div><h3>分批测试与整合</h3><p>真正试玩、排查性能、控制与保存的问题，根据反馈调整玩法和故事，不一次塞进所有设想。</p></div></li>
+<li><span class="step">4</span><div><h3>目标：2027 年 6 月正式版</h3><p>以六月为开发目标，而非固定上线承诺。正式开放内容以那时通过验收的版本为准。</p></div></li>
+</ol></section>
+
+<section id="feedback" class="feedback" aria-labelledby="feedback-title">
+<h2 id="feedback-title">欢迎来一起出主意</h2>
+<p>欢迎反馈跑酷、地图、人物互动，也欢迎投稿原创、匿名化的导师台词或剧情创意。可以在原发布视频评论区留言，或在现有的 <a href="https://github.com/SamZebrado/BeatGarden/issues" rel="noopener noreferrer">BeatGarden GitHub Issues</a> 中提出游戏建议。</p>
+<p>如果希望在作品里署名，请在投稿时直接写明<strong>同意署名</strong>和希望使用的昵称。创意被采用且明确同意后，署名将保留在项目致谢中；未同意则不公开署名。请勿提交可识别的真实师生或他人隐私资料。</p>
+<p>本页不设账号、表单或数据收集，也不会读写你的游戏存档。</p>
+</section>
+</main>
+<footer><a href="../">← 返回博士快跑试玩入口</a><span>BeatGarden · 开发中 · 设定及日期以实际更新为准</span></footer>
+</body>
+</html>
